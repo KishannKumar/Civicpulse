@@ -1,0 +1,8 @@
+complaint_id,description,category,latitude,longitude,created_at,status,resolved_at,data_origin
+SYN-001,Rubbish is blocking the roadside drain,blocked_drain,5.356,100.3,2026-11-25T08:00:00+08:00,submitted,,synthetic
+SYN-002,Water overflows onto the road near the drain,flooding,5.3562,100.3001,2026-11-25T10:00:00+08:00,submitted,,synthetic
+SYN-003,Strong smell coming from stagnant water by the drain,bad_odour,5.3561,100.3002,2026-11-25T12:00:00+08:00,submitted,,synthetic
+SYN-004,Deep hole in road surface,pothole,5.39,100.31,2026-11-25T14:00:00+08:00,submitted,,synthetic
+SYN-005,Streetlight does not switch on at night,streetlight_out,5.356,100.3003,2026-11-25T20:00:00+08:00,submitted,,synthetic
+SYN-006,Large pile of rubbish beside the drain,illegal_dumping,5.3563,100.3001,2026-11-25T09:00:00+08:00,submitted,,synthetic
+SYN-007,Drain previously blocked by rubbish,blocked_drain,5.356,100.3,2026-11-10T08:00:00+08:00,resolved,2026-11-12T08:00:00+08:00,synthetic

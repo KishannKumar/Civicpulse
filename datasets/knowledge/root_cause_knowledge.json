@@ -1,0 +1,22 @@
+[
+  {
+    "id": "KB001",
+    "category": "flooding",
+    "possible_cause": "Drainage obstruction",
+    "supporting_categories": [
+      "blocked_drain",
+      "illegal_dumping"
+    ],
+    "symptoms": [
+      "water overflow",
+      "visible rubbish"
+    ],
+    "potential_consequences": [
+      "localised flooding"
+    ],
+    "recommended_investigation": "Inspect drainage flow and check for obstruction.",
+    "possible_action": "Arrange authorised clearing if obstruction is verified.",
+    "reference_source": null,
+    "review_status": "draft_unverified"
+  }
+]

@@ -1,5 +1,10 @@
 torch
+torchvision
 transformers
 sentence-transformers
 Pillow
+numpy
 scikit-learn
+pandas
+matplotlib
+joblib

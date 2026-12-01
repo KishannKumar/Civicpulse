@@ -170,6 +170,84 @@ EVIDENCE_PROMPTS = {
 }
 
 
+# Improved visual prompts — Version 2
+
+EVIDENCE_PROMPTS.update({
+
+    "blocked_grate": (
+        "a metal storm drain grate with its metal bars "
+        "covered by rubbish and debris",
+        "an open concrete drain containing rubbish "
+        "without any visible metal grate"
+    ),
+
+    "standing_road_water": (
+        "water accumulated across a road surface "
+        "and surrounding vehicle wheels",
+        "a dry road surface without accumulated water"
+    ),
+
+    "muddy_water": (
+        "opaque brown muddy floodwater covering a street",
+        "clear transparent water covering a street"
+    ),
+
+    "household_bags": (
+        "discarded black and coloured plastic rubbish bags "
+        "in a roadside waste pile",
+        "a roadside waste pile containing loose debris "
+        "but no plastic rubbish bags"
+    ),
+
+    "bulky_furniture": (
+        "discarded wooden cabinets cupboards or furniture "
+        "among roadside rubbish",
+        "roadside rubbish consisting only of small loose items"
+    ),
+
+    "alligator_cracks": (
+        "a network of interconnected polygon-shaped "
+        "cracks resembling crocodile skin on asphalt",
+        "large isolated potholes and irregular broken asphalt "
+        "without a polygon-shaped crack network"
+    ),
+
+    "water_filled_pothole": (
+        "a deep hole in asphalt pavement containing "
+        "a visible pool of muddy brown rainwater",
+        "a dry pothole containing exposed stones "
+        "and no accumulated water"
+    ),
+
+    "failed_patch": (
+        "a clearly defined asphalt repair patch "
+        "with visibly deteriorated repair boundaries",
+        "ordinary damaged asphalt without a clearly "
+        "defined previous repair patch"
+    ),
+
+    "utility_patch": (
+        "a long narrow rectangular asphalt reinstatement "
+        "strip with straight parallel boundaries",
+        "irregular potholes without a clearly defined "
+        "rectangular asphalt strip"
+    ),
+
+    "single_dark_lamp": (
+        "one unlit streetlight against a dark nighttime "
+        "sky while surrounding lights are illuminated",
+        "an unlit streetlight photographed during daylight"
+    ),
+
+    "broken_lantern": (
+        "a physically damaged streetlight fixture with "
+        "broken glass or a shattered lamp cover",
+        "an intact streetlight fixture with an "
+        "undamaged lamp cover"
+    )
+
+})
+
 class VisualEvidenceExtractor:
 
     def __init__(self, threshold=0.65):

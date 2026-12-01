@@ -1,16 +1,210 @@
 [
- {"case_id":"R01","description":"After the contractor started levelling the hillside, a thick brown layer appeared along the bottom of the roadside channel.","category":"blocked_drain","labels":["sediment_in_drain","construction_site"],"proposed_ids":["BD02"],"reviewed_ids":null},
- {"case_id":"R02","description":"Even three sunny days later the ditch has a pool in the middle while both ends look open.","category":"blocked_drain","labels":["sunken_drain","stagnant_water"],"proposed_ids":["BD07","BD08"],"reviewed_ids":null},
- {"case_id":"R03","description":"Water came over the stream embankment and spread across the nearby houses.","category":"flooding","labels":["river_overbank","road_floodwater"],"proposed_ids":["FL04"],"reviewed_ids":null},
- {"case_id":"R04","description":"The coastal lane fills at around the same time as the sea level peaks, then drains later.","category":"flooding","labels":[],"proposed_ids":["FL05"],"reviewed_ids":null},
- {"case_id":"R05","description":"The repaired strip across the carriageway has dropped below the surrounding tarmac since the water utility dug there.","category":"pothole","labels":["utility_patch","road_depression"],"proposed_ids":["PH04"],"reviewed_ids":null},
- {"case_id":"R06","description":"The outer margin of the asphalt is disintegrating where the unpaved verge was washed away.","category":"pothole","labels":["broken_road_edge","eroded_shoulder"],"proposed_ids":["PH06"],"reviewed_ids":null},
- {"case_id":"R07","description":"There is a discarded bed and upholstered seating on the public footway.","category":"illegal_dumping","labels":["bulky_furniture"],"proposed_ids":["ID03","ID06"],"reviewed_ids":null},
- {"case_id":"R08","description":"Unidentified industrial-looking containers are lying on the bare ground and liquid is seeping out.","category":"illegal_dumping","labels":["chemical_drums","ground_staining"],"proposed_ids":["ID08"],"reviewed_ids":null},
- {"case_id":"R09","description":"A motorist struck the column yesterday; the column now angles toward the pavement.","category":"streetlight_out","labels":["bent_pole"],"proposed_ids":["SL06"],"reviewed_ids":null},
- {"case_id":"R10","description":"The shop interiors and the entire row of municipal lights went dark at the same instant.","category":"streetlight_out","labels":[],"proposed_ids":["SL04","SL03"],"reviewed_ids":null},
- {"case_id":"R11","description":"Black water is spilling from a road access chamber and several neighbouring bathrooms cannot discharge.","category":"bad_odour","labels":["overflowing_manhole"],"proposed_ids":["OD02"],"reviewed_ids":null},
- {"case_id":"R12","description":"A foul smell appears in the guest bathroom that has been unused for months.","category":"bad_odour","labels":[],"proposed_ids":["OD08"],"reviewed_ids":null},
- {"case_id":"R13","description":"Something is wrong here.","category":"pothole","labels":[],"proposed_ids":[],"reviewed_ids":null},
- {"case_id":"R14","description":"","category":"pothole","labels":["fallen_pole","bent_pole"],"proposed_ids":["SL06"],"reviewed_ids":null}
+  {
+    "case_id": "R01",
+    "description": "After the contractor started levelling the hillside, a thick brown layer appeared along the bottom of the roadside channel.",
+    "category": "blocked_drain",
+    "labels": [
+      "sediment_in_drain",
+      "construction_site"
+    ],
+    "proposed_ids": [
+      "BD02"
+    ],
+    "reviewed_ids": [
+      "BD02"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R02",
+    "description": "Even three sunny days later the ditch has a pool in the middle while both ends look open.",
+    "category": "blocked_drain",
+    "labels": [
+      "sunken_drain",
+      "stagnant_water"
+    ],
+    "proposed_ids": [
+      "BD07",
+      "BD08"
+    ],
+    "reviewed_ids": [
+      "BD07"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R03",
+    "description": "Water came over the stream embankment and spread across the nearby houses.",
+    "category": "flooding",
+    "labels": [
+      "river_overbank",
+      "road_floodwater"
+    ],
+    "proposed_ids": [
+      "FL04"
+    ],
+    "reviewed_ids": [
+      "FL04"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R04",
+    "description": "The coastal lane fills at around the same time as the sea level peaks, then drains later.",
+    "category": "flooding",
+    "labels": [],
+    "proposed_ids": [
+      "FL05"
+    ],
+    "reviewed_ids": [
+      "FL05"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R05",
+    "description": "The repaired strip across the carriageway has dropped below the surrounding tarmac since the water utility dug there.",
+    "category": "pothole",
+    "labels": [
+      "utility_patch",
+      "road_depression"
+    ],
+    "proposed_ids": [
+      "PH04"
+    ],
+    "reviewed_ids": [
+      "PH04"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R06",
+    "description": "The outer margin of the asphalt is disintegrating where the unpaved verge was washed away.",
+    "category": "pothole",
+    "labels": [
+      "broken_road_edge",
+      "eroded_shoulder"
+    ],
+    "proposed_ids": [
+      "PH06"
+    ],
+    "reviewed_ids": [
+      "PH06"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R07",
+    "description": "There is a discarded bed and upholstered seating on the public footway.",
+    "category": "illegal_dumping",
+    "labels": [
+      "bulky_furniture"
+    ],
+    "proposed_ids": [
+      "ID03",
+      "ID06"
+    ],
+    "reviewed_ids": [
+      "ID03"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R08",
+    "description": "Unidentified industrial-looking containers are lying on the bare ground and liquid is seeping out.",
+    "category": "illegal_dumping",
+    "labels": [
+      "chemical_drums",
+      "ground_staining"
+    ],
+    "proposed_ids": [
+      "ID08"
+    ],
+    "reviewed_ids": [
+      "ID08"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R09",
+    "description": "A motorist struck the column yesterday; the column now angles toward the pavement.",
+    "category": "streetlight_out",
+    "labels": [
+      "bent_pole"
+    ],
+    "proposed_ids": [
+      "SL06"
+    ],
+    "reviewed_ids": [
+      "SL06"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R10",
+    "description": "The shop interiors and the entire row of municipal lights went dark at the same instant.",
+    "category": "streetlight_out",
+    "labels": [],
+    "proposed_ids": [
+      "SL04",
+      "SL03"
+    ],
+    "reviewed_ids": [
+      "SL04"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R11",
+    "description": "Black water is spilling from a road access chamber and several neighbouring bathrooms cannot discharge.",
+    "category": "bad_odour",
+    "labels": [
+      "overflowing_manhole"
+    ],
+    "proposed_ids": [
+      "OD02"
+    ],
+    "reviewed_ids": [
+      "OD02"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R12",
+    "description": "A foul smell appears in the guest bathroom that has been unused for months.",
+    "category": "bad_odour",
+    "labels": [],
+    "proposed_ids": [
+      "OD08"
+    ],
+    "reviewed_ids": [
+      "OD08"
+    ],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R13",
+    "description": "Something is wrong here.",
+    "category": "pothole",
+    "labels": [],
+    "proposed_ids": [],
+    "reviewed_ids": [],
+    "review_type": "preliminary_self_review"
+  },
+  {
+    "case_id": "R14",
+    "description": "",
+    "category": "pothole",
+    "labels": [
+      "fallen_pole",
+      "bent_pole"
+    ],
+    "proposed_ids": [
+      "SL06"
+    ],
+    "reviewed_ids": [
+      "SL06"
+    ],
+    "review_type": "preliminary_self_review"
+  }
 ]

@@ -52,13 +52,16 @@ class SemanticSimilarity:
     def __init__(self):
         from sentence_transformers import SentenceTransformer
         self.model=SentenceTransformer(self.name,device='cpu')
-    @lru_cache(maxsize=8)
-    def _encode(self, texts):
+    @lru_cache(maxsize=2)
+    def _encode_passages(self, texts):
         return self.model.encode(list(texts),normalize_embeddings=True,show_progress_bar=False)
+    @lru_cache(maxsize=128)
+    def _encode_query(self, query):
+        return self.model.encode([query],normalize_embeddings=True,show_progress_bar=False)[0]
     def scores(self,query,passages):
         if not passages: return []
-        q=self._encode((query,))[0]
-        matrix=self._encode(tuple(passages))
+        q=self._encode_query(query)
+        matrix=self._encode_passages(tuple(passages))
         return [max(0.,min(1.,float(x))) for x in matrix @ q]
 
 def _time(x):
@@ -140,10 +143,32 @@ def rank_hypotheses(complaints: dict, knowledge_base=None, *, similarity=None, n
     verified={x.strip().casefold() for x in verified}
     nearby=context_records(current,nearby_complaints if nearby_complaints is not None else current.get('nearby_complaints'))
     past=context_records(current,history if history is not None else current.get('history'),history=True)
-    # Batch all scenario text comparisons once per clause for CPU efficiency.
-    corpus=[p for s in kb for p in s['text_indicators']]
-    offsets=[]; n=0
-    for s in kb: offsets.append((n,n+len(s['text_indicators']))); n+=len(s['text_indicators'])
+    # Retrieve both specific cues and a coherent scenario profile. The lexical
+    # baseline keeps its original cue set for reproducible baseline comparisons.
+    # Do not match recommended actions, consequences or contradictory evidence:
+    # these are not observations that establish a possible cause.
+    corpus = []
+    offsets = []
+    for s in kb:
+        passages = list(s['text_indicators'])
+        if sim.name != 'lexical_baseline':
+            passages.extend([
+                s['root_cause'],
+                s['description'],
+                *s['symptoms'],
+                *s['supporting_evidence'],
+                ' '.join([
+                    s['root_cause'] + '.',
+                    s['description'],
+                    'Symptoms: ' + '; '.join(s['symptoms']) + '.',
+                    'Reported indicators: ' + '; '.join(s['text_indicators']) + '.',
+                ]),
+            ])
+        # Preserve order and avoid redundant comparisons within a scenario.
+        passages = list(dict.fromkeys(p.strip() for p in passages if p.strip()))
+        start = len(corpus)
+        corpus.extend(passages)
+        offsets.append((start, len(corpus)))
     sims=[(p,sim.scores(p,corpus)) for p in positive]
     results=[]
     for s,(start,end) in zip(kb,offsets):

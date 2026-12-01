@@ -1,0 +1,5 @@
+# Optional semantic + vision features; baseline runs with Python stdlib.
+sentence-transformers>=3.4,<6
+transformers>=4.48,<5
+Pillow>=10,<13
+pytest>=8,<10

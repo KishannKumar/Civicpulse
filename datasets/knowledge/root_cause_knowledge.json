@@ -1,22 +1,2741 @@
 [
   {
-    "id": "KB001",
+    "scenario_id": "BD01",
+    "category": "blocked_drain",
+    "root_cause": "Litter obstructing an open drain or inlet",
+    "description": "Discarded packaging may restrict flow at an exposed section.",
+    "symptoms": [
+      "slow drainage",
+      "overflow"
+    ],
+    "visual_indicators": [
+      "rubbish_in_drain",
+      "blocked_grate",
+      "stagnant_water"
+    ],
+    "text_indicators": [
+      "plastic bottles in drain",
+      "wrappers blocking inlet",
+      "trash caught at grate"
+    ],
+    "related_categories": [
+      "illegal_dumping",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "debris concentrated at obstruction",
+      "water backed up upstream"
+    ],
+    "contradicting_evidence": [
+      "inspection finds unobstructed channel",
+      "water rises from downstream despite clear inlet"
+    ],
+    "consequences": [
+      "local overflow",
+      "standing water"
+    ],
+    "severity_indicators": [
+      "water entering buildings",
+      "traffic affected"
+    ],
+    "recommended_investigation": "Inspect upstream and downstream flow and identify obstruction extent.",
+    "recommended_actions": "Arrange authorised debris removal; review litter control and cleaning frequency.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "inlets and gross pollutant traps"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "solid waste as flood contributor"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "drain cleaning remit"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD02",
+    "category": "blocked_drain",
+    "root_cause": "Sediment deposition from erosion or construction runoff",
+    "description": "Sand or silt may reduce effective drain section.",
+    "symptoms": [
+      "shallow channel",
+      "slow flow"
+    ],
+    "visual_indicators": [
+      "sediment_in_drain",
+      "muddy_water",
+      "construction_site"
+    ],
+    "text_indicators": [
+      "sand filling ditch",
+      "mud washed from building site",
+      "silted channel"
+    ],
+    "related_categories": [
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "sediment layer reduces cross section",
+      "recent earthworks uphill"
+    ],
+    "contradicting_evidence": [
+      "survey finds no deposits",
+      "no sediment transport after inspection"
+    ],
+    "consequences": [
+      "reduced capacity",
+      "downstream sediment transport"
+    ],
+    "severity_indicators": [
+      "rapid accumulation",
+      "overflow at properties"
+    ],
+    "recommended_investigation": "Measure deposits and inspect upstream erosion controls.",
+    "recommended_actions": "Desilt authorised drain; correct erosion and sediment controls with site owner.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "erosion and sediment control"
+      },
+      {
+        "title": "JPS WPLB — MSMA, erosion control and detention maintenance FAQ",
+        "url": "https://wplb.water.gov.my/en/faq",
+        "supports": "construction sediment control"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD03",
+    "category": "blocked_drain",
+    "root_cause": "Vegetation or organic debris obstructing drainage",
+    "description": "Excess vegetation or leaf litter may impede flow.",
+    "symptoms": [
+      "slow flow",
+      "ponding"
+    ],
+    "visual_indicators": [
+      "vegetation_in_drain",
+      "leaf_pile",
+      "stagnant_water"
+    ],
+    "text_indicators": [
+      "weeds choking ditch",
+      "leaves clog drain",
+      "grass across channel"
+    ],
+    "related_categories": [
+      "flooding",
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "growth occupies flow path",
+      "leaf mat at inlet"
+    ],
+    "contradicting_evidence": [
+      "vegetation is outside flow path",
+      "inspection shows free flow"
+    ],
+    "consequences": [
+      "ponding",
+      "overflow"
+    ],
+    "severity_indicators": [
+      "water approaches road or property"
+    ],
+    "recommended_investigation": "Inspect channel clearance and identify vegetation type and ownership.",
+    "recommended_actions": "Remove obstructive growth selectively and schedule maintenance.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "open drains and housekeeping"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "grass cutting and drain cleaning"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD04",
+    "category": "blocked_drain",
+    "root_cause": "Grease or food residue obstructing a drain",
+    "description": "Deposited fats and food solids may restrict a drain receiving food-service wastewater.",
+    "symptoms": [
+      "slow drainage",
+      "greasy deposits"
+    ],
+    "visual_indicators": [
+      "greasy_deposit",
+      "food_waste",
+      "stagnant_water"
+    ],
+    "text_indicators": [
+      "oily scum at eatery",
+      "grease from kitchen",
+      "fat buildup in drain"
+    ],
+    "related_categories": [
+      "bad_odour",
+      "illegal_dumping"
+    ],
+    "supporting_evidence": [
+      "deposit adheres to channel",
+      "food outlet discharges nearby"
+    ],
+    "contradicting_evidence": [
+      "sample identifies mineral silt rather than grease",
+      "no connection to discharge"
+    ],
+    "consequences": [
+      "odour",
+      "overflow"
+    ],
+    "severity_indicators": [
+      "wastewater contact",
+      "repeated blockage"
+    ],
+    "recommended_investigation": "Trace discharges and inspect grease traps by authorised personnel.",
+    "recommended_actions": "Remove deposits and correct grease management or unlawful connections if verified.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "IWK — Services including grease trap desludging",
+        "url": "https://www.iwk.com.my/our-services-introduction",
+        "supports": "grease trap services"
+      },
+      {
+        "title": "Microbiological aspects of sewage odor problems in the urban environment",
+        "url": "https://link.springer.com/article/10.1007/s42977-024-00242-2",
+        "supports": "fats and solids in wastewater"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "pollution referral"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD05",
+    "category": "blocked_drain",
+    "root_cause": "Structural collapse or displaced drain lining",
+    "description": "Broken drain fabric may reduce the available passage.",
+    "symptoms": [
+      "poor flow",
+      "broken lining"
+    ],
+    "visual_indicators": [
+      "broken_drain",
+      "displaced_concrete",
+      "stagnant_water"
+    ],
+    "text_indicators": [
+      "drain wall caved in",
+      "concrete slabs fell",
+      "channel collapsed"
+    ],
+    "related_categories": [
+      "flooding",
+      "pothole"
+    ],
+    "supporting_evidence": [
+      "displaced material blocks path",
+      "damage at affected reach"
+    ],
+    "contradicting_evidence": [
+      "structural survey finds intact lining",
+      "obstruction is loose debris only"
+    ],
+    "consequences": [
+      "overflow",
+      "ground instability"
+    ],
+    "severity_indicators": [
+      "open void",
+      "undermined road"
+    ],
+    "recommended_investigation": "Inspect structural condition and buried reach using authorised methods.",
+    "recommended_actions": "Secure hazard; repair or reconstruct verified damaged section.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "open drains and pipe drains"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "damaged drain reporting"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD06",
+    "category": "blocked_drain",
+    "root_cause": "Obstruction inside culvert or covered pipe",
+    "description": "A concealed blockage may restrict a crossing despite a relatively clear exposed inlet.",
+    "symptoms": [
+      "upstream ponding",
+      "weak downstream discharge"
+    ],
+    "visual_indicators": [
+      "culvert_entrance",
+      "stagnant_water",
+      "clear_inlet"
+    ],
+    "text_indicators": [
+      "water backs up before road crossing",
+      "nothing visible at mouth",
+      "pipe beneath road blocked"
+    ],
+    "related_categories": [
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "upstream water level exceeds downstream level",
+      "inspection finds obstruction"
+    ],
+    "contradicting_evidence": [
+      "verified free passage through culvert",
+      "downstream level drives backwater"
+    ],
+    "consequences": [
+      "local flooding",
+      "road undermining"
+    ],
+    "severity_indicators": [
+      "rising water",
+      "road damage"
+    ],
+    "recommended_investigation": "Compare levels and commission CCTV or authorised culvert inspection.",
+    "recommended_actions": "Clear verified obstruction or repair the culvert as required.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "pipe drains and culverts"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "channel constriction"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD07",
+    "category": "blocked_drain",
+    "root_cause": "Poor drain gradient or local settlement",
+    "description": "A low point or adverse slope may retain water even without a discrete obstruction.",
+    "symptoms": [
+      "persistent ponding",
+      "slow drainage"
+    ],
+    "visual_indicators": [
+      "stagnant_water",
+      "sunken_drain",
+      "clear_inlet"
+    ],
+    "text_indicators": [
+      "water remains after dry days",
+      "drain slopes wrong",
+      "low section never drains"
+    ],
+    "related_categories": [
+      "bad_odour",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "level survey identifies adverse gradient",
+      "ponding remains after clearing"
+    ],
+    "contradicting_evidence": [
+      "survey confirms adequate gradient and clear free discharge"
+    ],
+    "consequences": [
+      "standing water",
+      "maintenance burden"
+    ],
+    "severity_indicators": [
+      "persistent water near public access"
+    ],
+    "recommended_investigation": "Survey invert elevations and outlet level; check downstream restrictions.",
+    "recommended_actions": "Regrade or reconstruct confirmed low reach after engineering review.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "hydraulic fundamentals and open drains"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "drain maintenance"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "BD08",
+    "category": "blocked_drain",
+    "root_cause": "Downstream backwater restricting drain discharge",
+    "description": "High receiving water levels may impede drainage without a local solid blockage.",
+    "symptoms": [
+      "water backs up",
+      "overflow"
+    ],
+    "visual_indicators": [
+      "submerged_outfall",
+      "stagnant_water",
+      "clear_inlet"
+    ],
+    "text_indicators": [
+      "water flowing backwards",
+      "outlet underwater",
+      "drain fills from river"
+    ],
+    "related_categories": [
+      "flooding",
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "downstream level high relative to drain",
+      "timing coincides with river or tide"
+    ],
+    "contradicting_evidence": [
+      "outfall freely discharges during event",
+      "local obstruction verified"
+    ],
+    "consequences": [
+      "overflow",
+      "prolonged ponding"
+    ],
+    "severity_indicators": [
+      "rapid rise",
+      "water enters buildings"
+    ],
+    "recommended_investigation": "Check simultaneous upstream and receiving levels and outlet control condition.",
+    "recommended_actions": "Review outfall and backflow controls with drainage owner.",
+    "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "hydraulic fundamentals and hydraulic structures"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "tidal action and channel obstruction"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL01",
     "category": "flooding",
-    "possible_cause": "Drainage obstruction",
-    "supporting_categories": [
+    "root_cause": "Local inlet obstruction by litter",
+    "description": "Stormwater may bypass a litter-covered inlet and pond on roads.",
+    "symptoms": [
+      "street flooding",
+      "slow drainage"
+    ],
+    "visual_indicators": [
+      "blocked_grate",
+      "rubbish_in_drain",
+      "road_floodwater"
+    ],
+    "text_indicators": [
+      "road flooded beside clogged grate",
+      "trash covered drain",
+      "water cannot enter inlet"
+    ],
+    "related_categories": [
       "blocked_drain",
       "illegal_dumping"
     ],
+    "supporting_evidence": [
+      "water pools around a visibly blocked inlet"
+    ],
+    "contradicting_evidence": [
+      "inlet verified clear during event",
+      "river overtops bank instead"
+    ],
+    "consequences": [
+      "traffic disruption",
+      "property flooding"
+    ],
+    "severity_indicators": [
+      "fast rising water",
+      "vehicles stranded"
+    ],
+    "recommended_investigation": "Inspect inlet and local conveyance once safe.",
+    "recommended_actions": "Clear obstruction and review inlet maintenance.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "solid waste obstruction"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "stormwater inlets"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL02",
+    "category": "flooding",
+    "root_cause": "Rainfall exceeding drainage design capacity",
+    "description": "Intense rainfall may produce runoff beyond the capacity of an otherwise functioning system.",
     "symptoms": [
-      "water overflow",
-      "visible rubbish"
+      "widespread ponding during storm"
     ],
-    "potential_consequences": [
-      "localised flooding"
+    "visual_indicators": [
+      "road_floodwater",
+      "heavy_rain_scene",
+      "overflowing_drain"
     ],
-    "recommended_investigation": "Inspect drainage flow and check for obstruction.",
-    "possible_action": "Arrange authorised clearing if obstruction is verified.",
-    "reference_source": null,
-    "review_status": "draft_unverified"
+    "text_indicators": [
+      "torrential rain then many streets flooded",
+      "short intense downpour",
+      "drains overwhelmed"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "rainfall records show high intensity",
+      "multiple functioning drains surcharge"
+    ],
+    "contradicting_evidence": [
+      "flooding starts without rainfall or external inflow",
+      "isolated blockage verified"
+    ],
+    "consequences": [
+      "flash flooding",
+      "transport disruption"
+    ],
+    "severity_indicators": [
+      "fast moving water",
+      "building inundation"
+    ],
+    "recommended_investigation": "Compare rainfall and hydraulic capacity; inspect for local obstructions.",
+    "recommended_actions": "Review drainage capacity and upstream attenuation if exceedance is established.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "intense rainfall"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "design rainfall and system design"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL03",
+    "category": "flooding",
+    "root_cause": "Inadequate drain or culvert conveyance capacity",
+    "description": "An undersized or constricted system may repeatedly surcharge under ordinary storms.",
+    "symptoms": [
+      "repeated local overflow"
+    ],
+    "visual_indicators": [
+      "overflowing_drain",
+      "culvert_entrance",
+      "road_floodwater"
+    ],
+    "text_indicators": [
+      "floods every moderate rain",
+      "narrow crossing",
+      "drain too small"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "pothole"
+    ],
+    "supporting_evidence": [
+      "survey shows bottleneck",
+      "repeated events at similar rainfall"
+    ],
+    "contradicting_evidence": [
+      "capacity assessment adequate",
+      "one-off obstruction explains event"
+    ],
+    "consequences": [
+      "recurrent flooding",
+      "erosion"
+    ],
+    "severity_indicators": [
+      "frequent property entry",
+      "critical route closed"
+    ],
+    "recommended_investigation": "Survey cross sections and model flows for relevant storms.",
+    "recommended_actions": "Upgrade verified bottleneck or manage inflow after engineering design.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "system design and culverts"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "constriction"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL04",
+    "category": "flooding",
+    "root_cause": "River or stream overtopping",
+    "description": "Elevated river stage may spill over its bank onto adjacent land.",
+    "symptoms": [
+      "floodplain inundation"
+    ],
+    "visual_indicators": [
+      "river_overbank",
+      "road_floodwater",
+      "high_water_mark"
+    ],
+    "text_indicators": [
+      "river burst its banks",
+      "stream spills into houses",
+      "river rose for hours"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "stage records exceed bank level",
+      "flood extent connected to river"
+    ],
+    "contradicting_evidence": [
+      "river remains below bank",
+      "isolated street ponding"
+    ],
+    "consequences": [
+      "property inundation",
+      "erosion"
+    ],
+    "severity_indicators": [
+      "deep or fast water",
+      "people trapped"
+    ],
+    "recommended_investigation": "Review river gauge records and mapped inundation extent.",
+    "recommended_actions": "Coordinate flood response and evaluate river and floodplain measures.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "river overflow and widespread rain"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "engineered waterways"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL05",
+    "category": "flooding",
+    "root_cause": "Tidal backwater at coastal outfall",
+    "description": "High tide may limit gravity discharge or reverse flow in low coastal areas.",
+    "symptoms": [
+      "coastal inundation",
+      "slow recession"
+    ],
+    "visual_indicators": [
+      "submerged_outfall",
+      "coastal_waterfront",
+      "road_floodwater"
+    ],
+    "text_indicators": [
+      "flood at high tide",
+      "seawater backs into drain",
+      "water recedes at low tide"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "timing aligns with tide",
+      "outfall submerged"
+    ],
+    "contradicting_evidence": [
+      "tide low during event",
+      "no hydraulic connection to coast"
+    ],
+    "consequences": [
+      "recurrent inundation",
+      "saline exposure"
+    ],
+    "severity_indicators": [
+      "coastal homes flooded",
+      "evacuation affected"
+    ],
+    "recommended_investigation": "Compare tide and outfall levels; inspect tidal controls.",
+    "recommended_actions": "Assess backflow protection or drainage adaptation with JPS and council.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "tidal flooding"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "hydraulic structures"
+      },
+      {
+        "title": "NADMA — Penang coastal high tide reporting",
+        "url": "https://www.nadma.gov.my/bi/media-en/news/92-info?hl=en-SG&start=5135",
+        "supports": "Penang coastal risk"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL06",
+    "category": "flooding",
+    "root_cause": "Increased runoff from impervious development",
+    "description": "Additional paved surfaces may increase catchment runoff if controls are inadequate.",
+    "symptoms": [
+      "new or worsened flooding"
+    ],
+    "visual_indicators": [
+      "large_paved_area",
+      "construction_site",
+      "road_floodwater"
+    ],
+    "text_indicators": [
+      "started after new development",
+      "more concrete upstream",
+      "car park drains toward homes"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "land-use change verified",
+      "runoff pathway links site to incident"
+    ],
+    "contradicting_evidence": [
+      "no change in contributing area",
+      "detention and discharge meet assessed requirements"
+    ],
+    "consequences": [
+      "higher peak runoff",
+      "downstream flooding"
+    ],
+    "severity_indicators": [
+      "multiple homes",
+      "repeated events"
+    ],
+    "recommended_investigation": "Compare development plans and pre/post runoff calculations.",
+    "recommended_actions": "Review source control compliance and retrofit approved detention or infiltration.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "impervious areas"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "quantity control and detention"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL07",
+    "category": "flooding",
+    "root_cause": "Sediment-restricted waterway or drain",
+    "description": "Deposited material may reduce waterway capacity after erosion events.",
+    "symptoms": [
+      "muddy overflow",
+      "recurrent flooding"
+    ],
+    "visual_indicators": [
+      "sediment_in_drain",
+      "muddy_water",
+      "construction_site"
+    ],
+    "text_indicators": [
+      "mud washed down hill",
+      "channel filled with silt",
+      "flood after earthworks"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "survey shows loss of section",
+      "sediment source identified"
+    ],
+    "contradicting_evidence": [
+      "channel survey shows no deposition",
+      "other bottleneck verified"
+    ],
+    "consequences": [
+      "flooding",
+      "sediment pollution"
+    ],
+    "severity_indicators": [
+      "major channel obstruction",
+      "property flooding"
+    ],
+    "recommended_investigation": "Measure deposited volume and inspect erosion source.",
+    "recommended_actions": "Desilt approved reach and enforce erosion control where applicable.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "land clearance sediment"
+      },
+      {
+        "title": "JPS WPLB — MSMA, erosion control and detention maintenance FAQ",
+        "url": "https://wplb.water.gov.my/en/faq",
+        "supports": "erosion control"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "engineered waterways"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL08",
+    "category": "flooding",
+    "root_cause": "Detention storage or outlet malfunction",
+    "description": "A detention facility may fail to attenuate runoff if its outlet or storage is impaired.",
+    "symptoms": [
+      "upstream overtopping or downstream peak"
+    ],
+    "visual_indicators": [
+      "detention_pond",
+      "blocked_grate",
+      "overflowing_drain"
+    ],
+    "text_indicators": [
+      "retention pond overflowed",
+      "detention outlet clogged",
+      "pond no longer holds runoff"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "inspection confirms outlet blockage or loss of storage",
+      "event hydrograph supports link"
+    ],
+    "contradicting_evidence": [
+      "facility operated to design",
+      "no connection to affected area"
+    ],
+    "consequences": [
+      "local or downstream flooding"
+    ],
+    "severity_indicators": [
+      "embankment distress",
+      "overflow toward houses"
+    ],
+    "recommended_investigation": "Inspect facility, outlet and maintenance records; review storage and routing.",
+    "recommended_actions": "Restore verified storage or outlet function under asset owner supervision.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "detention and retention chapters"
+      },
+      {
+        "title": "JPS WPLB — MSMA, erosion control and detention maintenance FAQ",
+        "url": "https://wplb.water.gov.my/en/faq",
+        "supports": "maintenance responsibility"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL09",
+    "category": "flooding",
+    "root_cause": "Low-lying road depression with poor surface drainage",
+    "description": "A local topographic sag may collect runoff where inlet placement or road falls are inadequate.",
+    "symptoms": [
+      "isolated road ponding"
+    ],
+    "visual_indicators": [
+      "road_floodwater",
+      "road_depression",
+      "clear_inlet"
+    ],
+    "text_indicators": [
+      "water collects at dip",
+      "underpass fills",
+      "only lowest part of street floods"
+    ],
+    "related_categories": [
+      "pothole",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "level survey identifies sag",
+      "inlets cannot intercept flow effectively"
+    ],
+    "contradicting_evidence": [
+      "surface levels direct water away",
+      "river overflow explains extent"
+    ],
+    "consequences": [
+      "traffic hazard",
+      "pavement deterioration"
+    ],
+    "severity_indicators": [
+      "underpass inundation",
+      "vehicles stranded"
+    ],
+    "recommended_investigation": "Survey road levels and inlet placement; review drainage route.",
+    "recommended_actions": "Improve inlet coverage or road drainage after design review.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "inlet and hydraulic design"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "drainage overflow"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "FL10",
+    "category": "flooding",
+    "root_cause": "Pumping or controlled outfall failure",
+    "description": "A pumped drainage area may flood when its verified pumping or gate system is unavailable.",
+    "symptoms": [
+      "ponding persists",
+      "water cannot discharge"
+    ],
+    "visual_indicators": [
+      "pump_station",
+      "road_floodwater",
+      "submerged_outfall"
+    ],
+    "text_indicators": [
+      "pump station stopped",
+      "gate not opening",
+      "pump alarm during rain"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "asset logs confirm failure during event",
+      "site depends on pumped discharge"
+    ],
+    "contradicting_evidence": [
+      "no pump or gate serves catchment",
+      "logs show normal operation"
+    ],
+    "consequences": [
+      "extended flooding",
+      "asset disruption"
+    ],
+    "severity_indicators": [
+      "rapid rise near buildings",
+      "critical facilities"
+    ],
+    "recommended_investigation": "Check asset register, operation logs and power status with owner.",
+    "recommended_actions": "Restore verified equipment operation and review standby arrangements.",
+    "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+    "references": [
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "hydraulic structures and system design (general basis)"
+      },
+      {
+        "title": "JPS Malaysia — Types and causes of floods",
+        "url": "https://www.water.gov.my/index.php/pages/view/355",
+        "supports": "drainage overflow"
+      },
+      {
+        "title": "JPS WPLB FAQ",
+        "url": "https://wplb.water.gov.my/en/faq",
+        "supports": "Pump houses transfer water for flood prevention; failure is a candidate mechanism, not proof."
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH01",
+    "category": "pothole",
+    "root_cause": "Moisture ingress through pavement cracks",
+    "description": "Water entering existing cracks may weaken layers and promote pothole development.",
+    "symptoms": [
+      "hole after rain",
+      "cracked surface"
+    ],
+    "visual_indicators": [
+      "water_filled_pothole",
+      "road_cracks",
+      "standing_road_water"
+    ],
+    "text_indicators": [
+      "hole grows after rain",
+      "rainwater enters cracks",
+      "wet crater"
+    ],
+    "related_categories": [
+      "flooding",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "cracks provide entry path",
+      "moisture damage confirmed by inspection"
+    ],
+    "contradicting_evidence": [
+      "dry intact surrounding structure",
+      "failure tied to recent trench only"
+    ],
+    "consequences": [
+      "vehicle damage",
+      "loss of control"
+    ],
+    "severity_indicators": [
+      "deep hole",
+      "busy motorcycle route"
+    ],
+    "recommended_investigation": "Inspect drainage and crack pattern; assess layer moisture and damage.",
+    "recommended_actions": "Remove failed material, repair to suitable depth and seal ingress paths.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "KKR RAMS — Potholes and road safety",
+        "url": "https://rams.kkr.gov.my/en/info/how-potholes-and-poor-pavement-impact-road-safety",
+        "supports": "rain and drainage effects"
+      },
+      {
+        "title": "Pavement Interactive — Pavement distresses",
+        "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/introduction/",
+        "supports": "moisture and distress"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH02",
+    "category": "pothole",
+    "root_cause": "Traffic-induced fatigue failure",
+    "description": "Repeated wheel loading may exceed pavement structural capacity.",
+    "symptoms": [
+      "interconnected wheel-path cracking",
+      "pothole"
+    ],
+    "visual_indicators": [
+      "alligator_cracks",
+      "heavy_vehicle",
+      "road_cracks"
+    ],
+    "text_indicators": [
+      "trucks use road daily",
+      "cracks like crocodile skin",
+      "wheel track breakup"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "fatigue cracking concentrated in loaded wheel paths",
+      "structural assessment supports loading"
+    ],
+    "contradicting_evidence": [
+      "damage confined to unloaded shoulder",
+      "no fatigue pattern on inspection"
+    ],
+    "consequences": [
+      "progressive pavement failure",
+      "crash risk"
+    ],
+    "severity_indicators": [
+      "multiple holes in traffic lane"
+    ],
+    "recommended_investigation": "Assess loading, deflection and pavement layer condition.",
+    "recommended_actions": "Repair failed structural layers and review load or pavement design.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "KKR RAMS — Potholes and road safety",
+        "url": "https://rams.kkr.gov.my/en/info/how-potholes-and-poor-pavement-impact-road-safety",
+        "supports": "heavy vehicle wear"
+      },
+      {
+        "title": "FHWA — Geotechnical aspects of pavements, chapter 8",
+        "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/08.cfm",
+        "supports": "fatigue causes"
+      },
+      {
+        "title": "FHWA — Asphalt distress identification",
+        "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/13092/001.cfm",
+        "supports": "fatigue identification"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH03",
+    "category": "pothole",
+    "root_cause": "Surface raveling and binder or mix deterioration",
+    "description": "Loss of aggregate may progressively disintegrate surface into a hole.",
+    "symptoms": [
+      "loose stones",
+      "rough surface"
+    ],
+    "visual_indicators": [
+      "loose_aggregate",
+      "rough_asphalt",
+      "road_cracks"
+    ],
+    "text_indicators": [
+      "stones coming loose",
+      "surface crumbles",
+      "gravel shedding"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "aggregate loss precedes cavity",
+      "material assessment indicates deterioration"
+    ],
+    "contradicting_evidence": [
+      "surface loss not present",
+      "deep settlement is dominant"
+    ],
+    "consequences": [
+      "skid risk",
+      "progressive holes"
+    ],
+    "severity_indicators": [
+      "loose aggregate in fast lane"
+    ],
+    "recommended_investigation": "Inspect surface texture and sample material if needed.",
+    "recommended_actions": "Remove unsound material and use appropriate resurfacing or patching.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "FHWA — Pavement recycling and distress causes",
+        "url": "https://www.fhwa.dot.gov/pavement/recycling/98042/03.cfm",
+        "supports": "mix and compaction causes of raveling"
+      },
+      {
+        "title": "FHWA — Asphalt distress identification",
+        "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/13092/001.cfm",
+        "supports": "raveling identification"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH04",
+    "category": "pothole",
+    "root_cause": "Utility trench reinstatement failure",
+    "description": "A poorly supported or settled reinstatement may fail along a previous excavation.",
+    "symptoms": [
+      "linear trench depression",
+      "hole"
+    ],
+    "visual_indicators": [
+      "utility_patch",
+      "road_depression",
+      "road_cracks"
+    ],
+    "text_indicators": [
+      "after pipe works",
+      "trench patch sank",
+      "road cut opened again"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "defect aligns with utility trench",
+      "work history confirms excavation"
+    ],
+    "contradicting_evidence": [
+      "no utility cut at location",
+      "defect outside reinstatement"
+    ],
+    "consequences": [
+      "trip and traffic hazard",
+      "repeat damage"
+    ],
+    "severity_indicators": [
+      "deep settlement",
+      "exposed utilities"
+    ],
+    "recommended_investigation": "Check utility permits, trench backfill and compaction records.",
+    "recommended_actions": "Coordinate with utility and road owner to reinstate failed layers.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "FHWA — Geotechnical aspects of pavements, chapter 8",
+        "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/08.cfm",
+        "supports": "utility patch subsidence"
+      },
+      {
+        "title": "FHWA — Asphalt distress identification",
+        "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/13092/001.cfm",
+        "supports": "patch distress"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH05",
+    "category": "pothole",
+    "root_cause": "Failure of a previous pothole repair",
+    "description": "A patch may debond or deteriorate while the original defect persists.",
+    "symptoms": [
+      "patch edges break",
+      "hole reopens"
+    ],
+    "visual_indicators": [
+      "failed_patch",
+      "road_cracks",
+      "loose_aggregate"
+    ],
+    "text_indicators": [
+      "same patch broke again",
+      "repair lasted a week",
+      "edges of patch coming off"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "repair record matches location",
+      "patch interface visibly fails"
+    ],
+    "contradicting_evidence": [
+      "no previous repair at defect",
+      "new trench explains damage"
+    ],
+    "consequences": [
+      "recurring hazard",
+      "maintenance cost"
+    ],
+    "severity_indicators": [
+      "reopened deep hole",
+      "multiple failed patches"
+    ],
+    "recommended_investigation": "Review repair history and inspect patch interface and underlying layers.",
+    "recommended_actions": "Remove failed patch and address verified underlying defect before repatching.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "FHWA — Asphalt distress identification",
+        "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/ltpp/13092/001.cfm",
+        "supports": "patch deterioration"
+      },
+      {
+        "title": "Pavement Interactive — Pavement distresses",
+        "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/introduction/",
+        "supports": "patch distress and repair"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH06",
+    "category": "pothole",
+    "root_cause": "Pavement edge support loss",
+    "description": "Erosion or inadequate shoulder support may cause edge breakup and potholes.",
+    "symptoms": [
+      "crumbling road edge",
+      "shoulder drop"
+    ],
+    "visual_indicators": [
+      "broken_road_edge",
+      "eroded_shoulder",
+      "road_cracks"
+    ],
+    "text_indicators": [
+      "edge of road falling away",
+      "shoulder washed out",
+      "hole beside ditch"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "edge lacks lateral support",
+      "erosion visible beside pavement"
+    ],
+    "contradicting_evidence": [
+      "defect lies in central wheel path",
+      "shoulder intact"
+    ],
+    "consequences": [
+      "edge collapse",
+      "loss of vehicle control"
+    ],
+    "severity_indicators": [
+      "steep edge drop",
+      "motorcyclist exposure"
+    ],
+    "recommended_investigation": "Inspect shoulder, side drainage and edge support.",
+    "recommended_actions": "Restore shoulder and drainage and reconstruct damaged edge.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "FHWA — Pavement recycling and distress causes",
+        "url": "https://www.fhwa.dot.gov/pavement/recycling/98042/03.cfm",
+        "supports": "edge support and drainage causes"
+      },
+      {
+        "title": "FHWA — Geotechnical aspects of pavements, chapter 8",
+        "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/08.cfm",
+        "supports": "edge distress"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH07",
+    "category": "pothole",
+    "root_cause": "Weak or locally settled subgrade",
+    "description": "Loss of foundation support may create depressions and eventual potholes.",
+    "symptoms": [
+      "sunken pavement",
+      "distorted surface"
+    ],
+    "visual_indicators": [
+      "road_depression",
+      "alligator_cracks",
+      "road_cracks"
+    ],
+    "text_indicators": [
+      "road sinking gradually",
+      "dip keeps getting deeper",
+      "ground beneath road soft"
+    ],
+    "related_categories": [
+      "flooding",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "level survey shows settlement",
+      "geotechnical assessment identifies weak layer"
+    ],
+    "contradicting_evidence": [
+      "no deformation",
+      "surface-only disintegration confirmed"
+    ],
+    "consequences": [
+      "progressive settlement",
+      "possible void hazard"
+    ],
+    "severity_indicators": [
+      "sudden deep depression",
+      "suspected void"
+    ],
+    "recommended_investigation": "Secure unsafe area and commission subsurface assessment.",
+    "recommended_actions": "Repair verified foundation problem before pavement reinstatement.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "FHWA — Geotechnical aspects of pavements, chapter 8",
+        "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/08.cfm",
+        "supports": "foundation-related distress"
+      },
+      {
+        "title": "Pavement Interactive — Pavement distresses",
+        "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/introduction/",
+        "supports": "weak support and structural repair"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "PH08",
+    "category": "pothole",
+    "root_cause": "Moisture-related asphalt stripping",
+    "description": "Water may reduce aggregate-binder adhesion within asphalt layers.",
+    "symptoms": [
+      "surface breakup",
+      "wet distress"
+    ],
+    "visual_indicators": [
+      "rough_asphalt",
+      "loose_aggregate",
+      "water_filled_pothole"
+    ],
+    "text_indicators": [
+      "asphalt breaks apart when wet",
+      "repeated wet-weather surface failure",
+      "stones lose coating"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "cores or laboratory assessment show adhesion loss",
+      "moisture pathway verified"
+    ],
+    "contradicting_evidence": [
+      "cores show sound adhesion",
+      "defect limited to mechanical impact"
+    ],
+    "consequences": [
+      "loss of pavement integrity",
+      "recurring holes"
+    ],
+    "severity_indicators": [
+      "widespread disintegration",
+      "busy road"
+    ],
+    "recommended_investigation": "Obtain authorised cores and assess moisture susceptibility and drainage.",
+    "recommended_actions": "Replace verified stripped layers and correct drainage or mix issues.",
+    "responsible_department": "Road owner: MBPP/MBSP engineering, JKR or relevant concessionaire",
+    "references": [
+      {
+        "title": "Pavement Interactive — Pavement distresses",
+        "url": "https://pavementinteractive.org/reference-desk/pavement-management/pavement-distresses/introduction/",
+        "supports": "stripping mechanism and assessment"
+      },
+      {
+        "title": "KKR RAMS — Potholes and road safety",
+        "url": "https://rams.kkr.gov.my/en/info/how-potholes-and-poor-pavement-impact-road-safety",
+        "supports": "water infiltration"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID01",
+    "category": "illegal_dumping",
+    "root_cause": "Improper disposal of household residual waste",
+    "description": "Mixed domestic refuse may have been deposited outside an authorised collection point.",
+    "symptoms": [
+      "bags on public land",
+      "litter"
+    ],
+    "visual_indicators": [
+      "household_bags",
+      "mixed_waste",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "household garbage dumped roadside",
+      "bags left on vacant land",
+      "domestic rubbish scattered"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "domestic waste composition",
+      "site not an authorised collection point"
+    ],
+    "contradicting_evidence": [
+      "site is designated collection point awaiting normal pickup"
+    ],
+    "consequences": [
+      "pests",
+      "drain obstruction"
+    ],
+    "severity_indicators": [
+      "waste near watercourse",
+      "sharp items"
+    ],
+    "recommended_investigation": "Verify site designation, waste type and collection schedule.",
+    "recommended_actions": "Arrange removal; investigate disposal compliance without assuming offender identity.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "MBSP Cleansing Services",
+        "url": "https://mbsp.gov.my/index.php/en/services/cleanliness/cleansing-services",
+        "supports": "household collection"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "illegal dumping reporting"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID02",
+    "category": "illegal_dumping",
+    "root_cause": "Improper construction and demolition debris disposal",
+    "description": "Rubble may originate from unauthorised disposal of building or renovation waste.",
+    "symptoms": [
+      "rubble heap",
+      "blocked access"
+    ],
+    "visual_indicators": [
+      "construction_debris",
+      "waste_pile",
+      "construction_site"
+    ],
+    "text_indicators": [
+      "tiles and cement dumped",
+      "renovation rubble",
+      "broken bricks tipped on land"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "debris composition consistent with building works",
+      "site not approved"
+    ],
+    "contradicting_evidence": [
+      "approved construction material storage",
+      "no evidence of abandonment"
+    ],
+    "consequences": [
+      "obstruction",
+      "sediment transport"
+    ],
+    "severity_indicators": [
+      "debris blocks road or drain"
+    ],
+    "recommended_investigation": "Inspect land status and waste composition; verify transport and permits.",
+    "recommended_actions": "Arrange lawful debris removal and investigate responsible activity if evidenced.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "The Star — Penang construction debris dumping enforcement",
+        "url": "https://www.thestar.com.my/news/nation/2024/04/28/lorry-driver-held-for-illegally-dumping-construction-debris",
+        "supports": "local enforcement example"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "waste reporting"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID03",
+    "category": "illegal_dumping",
+    "root_cause": "Improper bulky household item disposal",
+    "description": "Furniture or mattresses may be abandoned outside approved collection arrangements.",
+    "symptoms": [
+      "large discarded objects"
+    ],
+    "visual_indicators": [
+      "bulky_furniture",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "old sofa dumped",
+      "mattress left by road",
+      "discarded cupboard"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "items outside approved collection location or time"
+    ],
+    "contradicting_evidence": [
+      "scheduled bulky collection pending",
+      "items authorised for pickup"
+    ],
+    "consequences": [
+      "obstruction",
+      "harbourage for pests"
+    ],
+    "severity_indicators": [
+      "blocks pedestrian route",
+      "sharp protrusions"
+    ],
+    "recommended_investigation": "Confirm bulky collection schedule and site status.",
+    "recommended_actions": "Arrange bulky collection; provide disposal guidance and investigate repeat misuse.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "bulk waste service"
+      },
+      {
+        "title": "MBSP Cleansing Services",
+        "url": "https://mbsp.gov.my/index.php/en/services/cleanliness/cleansing-services",
+        "supports": "garden and bulky collection"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID04",
+    "category": "illegal_dumping",
+    "root_cause": "Improper green or garden waste disposal",
+    "description": "Prunings or grass may have been abandoned rather than collected appropriately.",
+    "symptoms": [
+      "branches or cut vegetation heap"
+    ],
+    "visual_indicators": [
+      "garden_waste",
+      "leaf_pile",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "tree cuttings dumped",
+      "garden trimmings on road",
+      "grass bags abandoned"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "cut vegetation is outside approved collection arrangements"
+    ],
+    "contradicting_evidence": [
+      "authorised garden collection or landscaping stockpile"
+    ],
+    "consequences": [
+      "drain blockage",
+      "decomposition"
+    ],
+    "severity_indicators": [
+      "road visibility blocked",
+      "drain choked"
+    ],
+    "recommended_investigation": "Check collection arrangements and identify obstruction.",
+    "recommended_actions": "Remove via approved garden waste service and review collection access.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "MBSP Cleansing Services",
+        "url": "https://mbsp.gov.my/index.php/en/services/cleanliness/cleansing-services",
+        "supports": "garden collection"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "garden waste management"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID05",
+    "category": "illegal_dumping",
+    "root_cause": "Improper commercial refuse disposal",
+    "description": "Business-generated packaging or food refuse may be deposited at an unsuitable location.",
+    "symptoms": [
+      "cartons or food containers",
+      "waste accumulation"
+    ],
+    "visual_indicators": [
+      "commercial_packaging",
+      "food_waste",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "shop cartons dumped",
+      "restaurant refuse behind shops",
+      "business garbage left alley"
+    ],
+    "related_categories": [
+      "bad_odour",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "waste type consistent with commercial activity",
+      "collection arrangement absent or violated"
+    ],
+    "contradicting_evidence": [
+      "authorised business collection point",
+      "source cannot be linked"
+    ],
+    "consequences": [
+      "pests",
+      "odour",
+      "blocked access"
+    ],
+    "severity_indicators": [
+      "rotting food near public area"
+    ],
+    "recommended_investigation": "Verify business collection arrangements and waste type without attributing blame from images.",
+    "recommended_actions": "Arrange removal and review commercial waste compliance with council.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "SWCorp — Industrial, commercial and institutional solid waste",
+        "url": "https://www.swcorp.gov.my/en/industrial-commercial-and-institutional-ici-solid-waste-2/",
+        "supports": "commercial waste management problem (not Penang legal jurisdiction)"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "waste collection"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID06",
+    "category": "illegal_dumping",
+    "root_cause": "Waste collection disruption or overflowing designated bin",
+    "description": "Waste beside a legitimate collection point may reflect missed or insufficient service rather than deliberate dumping.",
+    "symptoms": [
+      "overflowing bin",
+      "bags beside bin"
+    ],
+    "visual_indicators": [
+      "overflowing_bin",
+      "household_bags",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "bin not collected for days",
+      "collection truck missed street",
+      "communal bin full"
+    ],
+    "related_categories": [
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "collection records show missed service or insufficient capacity"
+    ],
+    "contradicting_evidence": [
+      "site not a collection point",
+      "service records and inspection exclude disruption"
+    ],
+    "consequences": [
+      "litter",
+      "odour",
+      "pests"
+    ],
+    "severity_indicators": [
+      "putrescible waste near homes"
+    ],
+    "recommended_investigation": "Verify service schedule, bin capacity and missed pickups.",
+    "recommended_actions": "Restore collection and assess capacity; do not presume an offence.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "MBSP Cleansing Services",
+        "url": "https://mbsp.gov.my/index.php/en/services/cleanliness/cleansing-services",
+        "supports": "collection schedule"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "collection responsibilities"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "uncollected waste complaints"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID07",
+    "category": "illegal_dumping",
+    "root_cause": "Repeated disposal at an unmanaged accessible site",
+    "description": "An accessible vacant site may attract repeat dumping; the mechanism requires site history and investigation.",
+    "symptoms": [
+      "mixed heaps",
+      "repeated accumulation"
+    ],
+    "visual_indicators": [
+      "vacant_lot",
+      "waste_pile",
+      "mixed_waste"
+    ],
+    "text_indicators": [
+      "rubbish returns after cleanup",
+      "vehicles keep tipping at empty lot",
+      "repeat dumping site"
+    ],
+    "related_categories": [
+      "bad_odour",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "verified repeated cleanup and new deposits at same asset or site"
+    ],
+    "contradicting_evidence": [
+      "single incident only",
+      "site authorised for storage"
+    ],
+    "consequences": [
+      "persistent contamination",
+      "cleanup cost"
+    ],
+    "severity_indicators": [
+      "large recurrent waste",
+      "waterway proximity"
+    ],
+    "recommended_investigation": "Review site history, land ownership and access; use lawful monitoring.",
+    "recommended_actions": "Clear site and assess access management, signage and enforcement.",
+    "responsible_department": "MBPP/MBSP municipal cleansing and enforcement",
+    "references": [
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "dumping complaints"
+      },
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "municipal cleansing (site recurrence is design hypothesis)"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "ID08",
+    "category": "illegal_dumping",
+    "root_cause": "Suspected improper disposal of hazardous or scheduled waste",
+    "description": "Containers or stained material may warrant specialist assessment; appearance cannot classify chemicals.",
+    "symptoms": [
+      "unknown containers",
+      "stained ground"
+    ],
+    "visual_indicators": [
+      "chemical_drums",
+      "ground_staining",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "unmarked drums abandoned",
+      "unknown liquid leaking",
+      "chemical containers dumped"
+    ],
+    "related_categories": [
+      "bad_odour"
+    ],
+    "supporting_evidence": [
+      "labels or authorised sampling identify regulated waste"
+    ],
+    "contradicting_evidence": [
+      "verified harmless contents and authorised storage"
+    ],
+    "consequences": [
+      "potential exposure",
+      "soil or water contamination"
+    ],
+    "severity_indicators": [
+      "leak",
+      "fumes",
+      "people exposed"
+    ],
+    "recommended_investigation": "Keep public away and notify DOE; only qualified personnel identify material.",
+    "recommended_actions": "Arrange specialist containment and licensed disposal if classification confirmed.",
+    "responsible_department": "DOE Penang; coordinate council and emergency responders if unsafe",
+    "references": [
+      {
+        "title": "DOE Malaysia — Scheduled waste information",
+        "url": "https://www.doe.gov.my/en/scheduled-waste-information/",
+        "supports": "illegal scheduled waste reporting and licensed contractors"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "pollution reporting"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL01",
+    "category": "streetlight_out",
+    "root_cause": "Individual lamp or LED unit failure",
+    "description": "An isolated light outage may arise within its luminaire; a photo cannot identify the failed component.",
+    "symptoms": [
+      "one lamp dark at night"
+    ],
+    "visual_indicators": [
+      "single_dark_lamp",
+      "lit_adjacent_lamps"
+    ],
+    "text_indicators": [
+      "one lamp out",
+      "next lights working",
+      "single streetlight dark"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "nighttime observation confirms isolated outage",
+      "electrical test localises fault"
+    ],
+    "contradicting_evidence": [
+      "multiple adjacent lamps on same circuit fail together"
+    ],
+    "consequences": [
+      "reduced visibility"
+    ],
+    "severity_indicators": [
+      "dark crossing or junction"
+    ],
+    "recommended_investigation": "Verify pole ID and night operation; technician tests luminaire.",
+    "recommended_actions": "Replace verified failed lamp or LED module by asset owner.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "individual lamp and LED failures"
+      },
+      {
+        "title": "MBSP — Street lighting ownership guidance",
+        "url": "https://www.mbsp.gov.my/index.php/en/services/mpsp-facilities/street-lighting",
+        "supports": "ownership guidance"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL02",
+    "category": "streetlight_out",
+    "root_cause": "Local driver or ballast fault",
+    "description": "A local power-control component may cause intermittent or complete loss of output.",
+    "symptoms": [
+      "flickering or cycling lamp"
+    ],
+    "visual_indicators": [
+      "single_dark_lamp",
+      "lit_adjacent_lamps"
+    ],
+    "text_indicators": [
+      "lamp flickers repeatedly",
+      "switches off after warming",
+      "light cycles on and off"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "technician detects driver or ballast malfunction"
+    ],
+    "contradicting_evidence": [
+      "supply voltage disturbance affects multiple lights",
+      "lamp module alone fails"
+    ],
+    "consequences": [
+      "unreliable lighting"
+    ],
+    "severity_indicators": [
+      "intermittent darkness at crossing"
+    ],
+    "recommended_investigation": "Record timing; authorised technician checks supply and luminaire electronics.",
+    "recommended_actions": "Replace confirmed faulty driver or ballast or luminaire assembly.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "electrical faults within lantern (component diagnosis is engineering hypothesis)"
+      },
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "owner reporting"
+      },
+      {
+        "title": "Electrical Engineering Hub — Street lighting",
+        "url": "https://electricalengineeringhub.com/engineering/street-lighting/",
+        "supports": "Driver faults and voltage/connection issues as alternative explanations; secondary technical source."
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL03",
+    "category": "streetlight_out",
+    "root_cause": "Shared feeder or underground cable fault",
+    "description": "Several adjacent lights may lose power due to a shared cable problem.",
+    "symptoms": [
+      "consecutive lamps out"
+    ],
+    "visual_indicators": [
+      "multiple_dark_lamps",
+      "roadworks_near_pole"
+    ],
+    "text_indicators": [
+      "row of lamps stopped",
+      "several consecutive lights dark",
+      "after cable excavation"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "circuit map confirms shared feeder",
+      "authorised cable testing identifies defect"
+    ],
+    "contradicting_evidence": [
+      "unrelated circuits affected by area-wide outage",
+      "single lamp fault verified"
+    ],
+    "consequences": [
+      "extended dark road"
+    ],
+    "severity_indicators": [
+      "long unlit stretch",
+      "busy junction"
+    ],
+    "recommended_investigation": "Check affected circuit and recent works; owner performs cable fault tests.",
+    "recommended_actions": "Isolate and repair confirmed cable fault by qualified owner.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "multiple lights and cable faults"
+      },
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "third-party cable damage"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL04",
+    "category": "streetlight_out",
+    "root_cause": "Area-wide electricity supply interruption",
+    "description": "Streetlights may be affected by upstream electricity supply disruption.",
+    "symptoms": [
+      "multiple lights and premises dark"
+    ],
+    "visual_indicators": [
+      "multiple_dark_lamps",
+      "dark_buildings"
+    ],
+    "text_indicators": [
+      "houses and lights lost power",
+      "whole neighbourhood outage",
+      "shops also blacked out"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "utility outage records confirm common supply interruption"
+    ],
+    "contradicting_evidence": [
+      "nearby premises have supply and local lighting feeder fault confirmed"
+    ],
+    "consequences": [
+      "widespread loss of lighting"
+    ],
+    "severity_indicators": [
+      "critical junctions",
+      "large outage"
+    ],
+    "recommended_investigation": "Check TNB outage information and affected assets.",
+    "recommended_actions": "Coordinate restoration with utility and inspect lighting after supply returns.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Oxfordshire County Council — Street lighting faults",
+        "url": "https://www.oxfordshire.gov.uk/transport-and-travel/street-maintenance-z/street-lighting",
+        "supports": "supply faults referred to utility"
+      },
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "streetlight reporting"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL05",
+    "category": "streetlight_out",
+    "root_cause": "Photocell or timer control malfunction",
+    "description": "Incorrect switching may leave lamps off at night or on at inappropriate times.",
+    "symptoms": [
+      "abnormal switching schedule"
+    ],
+    "visual_indicators": [
+      "daytime_lit_lamp",
+      "single_dark_lamp"
+    ],
+    "text_indicators": [
+      "light on all day",
+      "lights switch off too early",
+      "wrong switching time"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "observed timing inconsistent with operating schedule",
+      "control test confirms malfunction"
+    ],
+    "contradicting_evidence": [
+      "normal scheduled switching",
+      "verified lamp failure instead"
+    ],
+    "consequences": [
+      "darkness or wasted electricity"
+    ],
+    "severity_indicators": [
+      "unlit road during scheduled operation"
+    ],
+    "recommended_investigation": "Check recorded switching times and authorised controller or photocell test.",
+    "recommended_actions": "Repair or reset verified faulty control device.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "photocell fault and daytime illumination"
+      },
+      {
+        "title": "Oxfordshire County Council — Street lighting faults",
+        "url": "https://www.oxfordshire.gov.uk/transport-and-travel/street-maintenance-z/street-lighting",
+        "supports": "photocell failure behaviour"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL06",
+    "category": "streetlight_out",
+    "root_cause": "Vehicle impact or structural pole damage",
+    "description": "Impact damage may compromise the pole or luminaire and interrupt lighting.",
+    "symptoms": [
+      "leaning or broken pole"
+    ],
+    "visual_indicators": [
+      "bent_pole",
+      "fallen_pole",
+      "broken_lantern"
+    ],
+    "text_indicators": [
+      "car hit lamp post",
+      "pole leaning after crash",
+      "lamp knocked down"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "impact marks or incident report",
+      "structural damage verified"
+    ],
+    "contradicting_evidence": [
+      "pole structurally sound",
+      "no impact and electrical fault verified"
+    ],
+    "consequences": [
+      "collapse",
+      "electrical contact hazard"
+    ],
+    "severity_indicators": [
+      "fallen pole",
+      "exposed wiring"
+    ],
+    "recommended_investigation": "Keep public clear; owner assesses structural and electrical safety.",
+    "recommended_actions": "Isolate unsafe asset and replace or repair confirmed damage.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "accident-related pole damage"
+      },
+      {
+        "title": "MBSP — Street lighting ownership guidance",
+        "url": "https://www.mbsp.gov.my/index.php/en/services/mpsp-facilities/street-lighting",
+        "supports": "ownership guidance"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL07",
+    "category": "streetlight_out",
+    "root_cause": "Water ingress or enclosure damage",
+    "description": "A damaged enclosure may permit moisture entry and affect electrical components.",
+    "symptoms": [
+      "outage after rain",
+      "damaged housing"
+    ],
+    "visual_indicators": [
+      "broken_lantern",
+      "damaged_access_cover",
+      "single_dark_lamp"
+    ],
+    "text_indicators": [
+      "light fails after rain",
+      "housing cracked",
+      "water inside lamp"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "qualified inspection finds moisture and damaged seals"
+    ],
+    "contradicting_evidence": [
+      "enclosure dry and intact",
+      "verified feeder fault"
+    ],
+    "consequences": [
+      "electrical hazard",
+      "intermittent failure"
+    ],
+    "severity_indicators": [
+      "exposed electrical parts",
+      "wet damaged pole"
+    ],
+    "recommended_investigation": "Do not touch; technician checks enclosure and electrical insulation.",
+    "recommended_actions": "Isolate unsafe unit; restore seals or replace verified damaged assembly.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "lantern electrical faults (moisture mechanism is hypothesis)"
+      },
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "maintenance reporting"
+      },
+      {
+        "title": "Electrical Engineering Hub — Street lighting",
+        "url": "https://electricalengineeringhub.com/engineering/street-lighting/",
+        "supports": "Water ingress as a possible luminaire failure mechanism; secondary technical source."
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "SL08",
+    "category": "streetlight_out",
+    "root_cause": "Local connection or protective device fault",
+    "description": "A local wiring or protection fault may interrupt an individual light or branch.",
+    "symptoms": [
+      "single or small group outage"
+    ],
+    "visual_indicators": [
+      "single_dark_lamp",
+      "damaged_access_cover",
+      "lit_adjacent_lamps"
+    ],
+    "text_indicators": [
+      "light stopped suddenly",
+      "pole access door broken",
+      "small group on same branch dark"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "qualified circuit testing localises open connection or protection fault"
+    ],
+    "contradicting_evidence": [
+      "utility-wide outage verified",
+      "lamp failure isolated independently"
+    ],
+    "consequences": [
+      "reduced lighting",
+      "potential electrical hazard"
+    ],
+    "severity_indicators": [
+      "accessible wiring",
+      "sparking reported"
+    ],
+    "recommended_investigation": "Keep clear of exposed parts; authorised electrical testing only.",
+    "recommended_actions": "Repair verified connection or protection fault after isolation.",
+    "responsible_department": "Streetlight asset owner: MBPP/MBSP, TNB or JKR",
+    "references": [
+      {
+        "title": "Milton Keynes City Council — Streetlight faults",
+        "url": "https://www.milton-keynes.gov.uk/highways/street-lighting-and-traffic-signals/report-problem-streetlight",
+        "supports": "electrical issues in lantern and cable faults (specific device is hypothesis)"
+      },
+      {
+        "title": "TNB — Streetlight maintenance and reporting",
+        "url": "https://www.tnb.com.my/residential/apply-for-streetlights",
+        "supports": "owner reporting"
+      },
+      {
+        "title": "Electrical Engineering Hub — Street lighting",
+        "url": "https://electricalengineeringhub.com/engineering/street-lighting/",
+        "supports": "Connection and electrical protection checks; secondary technical source."
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD01",
+    "category": "bad_odour",
+    "root_cause": "Decomposition of stagnant organic material in stormwater drain",
+    "description": "Retained organic-rich water may become oxygen depleted and emit odours.",
+    "symptoms": [
+      "persistent reported smell",
+      "standing water"
+    ],
+    "visual_indicators": [
+      "stagnant_water",
+      "leaf_pile",
+      "organic_sludge"
+    ],
+    "text_indicators": [
+      "drain smells after dry days",
+      "stale water stinks",
+      "rotting leaves in ditch"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "illegal_dumping"
+    ],
+    "supporting_evidence": [
+      "standing water contains organic material",
+      "odour localises near drain"
+    ],
+    "contradicting_evidence": [
+      "water flows freely and source tracing locates different origin"
+    ],
+    "consequences": [
+      "odour nuisance",
+      "pest attraction"
+    ],
+    "severity_indicators": [
+      "persistent exposure near homes",
+      "illness reported"
+    ],
+    "recommended_investigation": "Inspect flow and organic deposits; use safe professional sampling if needed.",
+    "recommended_actions": "Remove verified deposits and restore drainage flow.",
+    "responsible_department": "MBPP/MBSP environmental health or relevant asset owner",
+    "references": [
+      {
+        "title": "US EPA — Odor and corrosion control in sanitary sewerage systems",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=300045C6.TXT",
+        "supports": "organic deposits and stagnation in wastewater (analogous mechanism)"
+      },
+      {
+        "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+        "url": "https://www.water.gov.my/index.php/pages/view/897",
+        "supports": "open drains"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD02",
+    "category": "bad_odour",
+    "root_cause": "Public sewer blockage and overflow",
+    "description": "A restricted public sewer may release sewage through a manhole or connected premises.",
+    "symptoms": [
+      "reported sewage smell",
+      "overflow"
+    ],
+    "visual_indicators": [
+      "overflowing_manhole",
+      "discoloured_water"
+    ],
+    "text_indicators": [
+      "sewage coming from manhole",
+      "toilets backing up",
+      "sewer overflow smells"
+    ],
+    "related_categories": [
+      "blocked_drain",
+      "flooding"
+    ],
+    "supporting_evidence": [
+      "IWK inspection confirms sewer surcharge",
+      "multiple connected premises affected"
+    ],
+    "contradicting_evidence": [
+      "public sewer clear",
+      "source verified on private plumbing"
+    ],
+    "consequences": [
+      "sanitation risk",
+      "water contamination"
+    ],
+    "severity_indicators": [
+      "sewage contact",
+      "overflow into homes"
+    ],
+    "recommended_investigation": "Notify IWK; inspect sewer only through authorised personnel.",
+    "recommended_actions": "Clear verified public sewer blockage and arrange safe cleanup.",
+    "responsible_department": "IWK or relevant sewerage facility operator; coordinate council",
+    "references": [
+      {
+        "title": "IWK — Domestic customer FAQ",
+        "url": "https://iwk.com.my/domestic-customers",
+        "supports": "public sewer blockage and backflow"
+      },
+      {
+        "title": "Ontario — Design guidelines for sewage works: odour control",
+        "url": "https://www.ontario.ca/document/design-guidelines-sewage-works/odour-control-and-design-sewer",
+        "supports": "sewer odour mechanisms"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD03",
+    "category": "bad_odour",
+    "root_cause": "Poorly maintained septic tank",
+    "description": "A tank overdue for desludging or otherwise malfunctioning may release partially treated sewage or odour.",
+    "symptoms": [
+      "local odour",
+      "possible effluent seepage"
+    ],
+    "visual_indicators": [
+      "septic_tank_cover",
+      "discoloured_water"
+    ],
+    "text_indicators": [
+      "septic tank smells",
+      "never desludged",
+      "smell near septic cover"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "property uses septic tank",
+      "service record and inspection identify malfunction"
+    ],
+    "contradicting_evidence": [
+      "property connected to public sewer with no septic tank",
+      "different source verified"
+    ],
+    "consequences": [
+      "sanitation and water quality impacts"
+    ],
+    "severity_indicators": [
+      "effluent reaching drains",
+      "public exposure"
+    ],
+    "recommended_investigation": "Verify system type and service history; request qualified inspection.",
+    "recommended_actions": "Arrange authorised desludging or repair based on findings.",
+    "responsible_department": "Property owner and authorised sewerage service provider (IWK where applicable)",
+    "references": [
+      {
+        "title": "IWK — Individual septic tanks and connected systems",
+        "url": "https://www.iwk.com.my/ist-and-connected",
+        "supports": "septic treatment and odour issues"
+      },
+      {
+        "title": "IWK — Domestic customer FAQ",
+        "url": "https://iwk.com.my/domestic-customers",
+        "supports": "scheduled desludging"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD04",
+    "category": "bad_odour",
+    "root_cause": "Decomposing food and mixed refuse",
+    "description": "Putrescible waste may generate odour as organic material decays.",
+    "symptoms": [
+      "reported rotting smell",
+      "waste accumulation"
+    ],
+    "visual_indicators": [
+      "food_waste",
+      "overflowing_bin",
+      "waste_pile"
+    ],
+    "text_indicators": [
+      "rotting food smell",
+      "garbage stinks",
+      "bin full of spoiled food"
+    ],
+    "related_categories": [
+      "illegal_dumping"
+    ],
+    "supporting_evidence": [
+      "odour localises to waste",
+      "collection or inspection confirms decay"
+    ],
+    "contradicting_evidence": [
+      "waste removed but source tracing confirms sewage or industry instead"
+    ],
+    "consequences": [
+      "pests",
+      "odour nuisance"
+    ],
+    "severity_indicators": [
+      "large decaying heap near public space"
+    ],
+    "recommended_investigation": "Inspect collection point and waste condition; check service history.",
+    "recommended_actions": "Remove waste and review storage, cleaning and collection frequency.",
+    "responsible_department": "MBPP/MBSP environmental health or relevant asset owner",
+    "references": [
+      {
+        "title": "MBPP Municipal Services",
+        "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+        "supports": "waste collection"
+      },
+      {
+        "title": "ALS Malaysia — Odour analysis and source classes",
+        "url": "https://www.alsglobal.com/en-gb/news-and-publications/2026/05/malaysia---odour-analysis-by-dynamic-olfactometry",
+        "supports": "organic waste handling source classes"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD05",
+    "category": "bad_odour",
+    "root_cause": "Grease trap or food-service wastewater deterioration",
+    "description": "Retained fats and organic wastewater may create odour at a poorly maintained grease trap or discharge.",
+    "symptoms": [
+      "reported rancid smell",
+      "greasy deposits"
+    ],
+    "visual_indicators": [
+      "greasy_deposit",
+      "food_waste",
+      "stagnant_water"
+    ],
+    "text_indicators": [
+      "rancid smell outside restaurant",
+      "grease trap stinks",
+      "oily kitchen wastewater"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "authorised inspection confirms overdue cleaning or problematic discharge"
+    ],
+    "contradicting_evidence": [
+      "grease trap maintained and no discharge pathway",
+      "another source verified"
+    ],
+    "consequences": [
+      "odour",
+      "blockage",
+      "pollution"
+    ],
+    "severity_indicators": [
+      "wastewater reaching public areas"
+    ],
+    "recommended_investigation": "Inspect grease management and trace discharge with owner.",
+    "recommended_actions": "Service verified faulty or overloaded trap and correct discharge arrangements.",
+    "responsible_department": "Council environmental health and premises owner; IWK where applicable",
+    "references": [
+      {
+        "title": "IWK — Services including grease trap desludging",
+        "url": "https://www.iwk.com.my/our-services-introduction",
+        "supports": "grease trap desludging"
+      },
+      {
+        "title": "Microbiological aspects of sewage odor problems in the urban environment",
+        "url": "https://link.springer.com/article/10.1007/s42977-024-00242-2",
+        "supports": "fats and wastewater odour"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD06",
+    "category": "bad_odour",
+    "root_cause": "Wastewater treatment or pumping facility odour emission",
+    "description": "A wastewater facility may release odorous gases at process or ventilation points.",
+    "symptoms": [
+      "reported sewage odour over an area"
+    ],
+    "visual_indicators": [
+      "pump_station",
+      "sewage_facility"
+    ],
+    "text_indicators": [
+      "smell near sewage treatment plant",
+      "odour worse downwind of pump station",
+      "sewage works stinks"
+    ],
+    "related_categories": [
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "wind and timing align with facility operation",
+      "professional source assessment supports link"
+    ],
+    "contradicting_evidence": [
+      "wind and source survey identify different origin"
+    ],
+    "consequences": [
+      "odour nuisance",
+      "possible exposure concerns"
+    ],
+    "severity_indicators": [
+      "strong persistent odour",
+      "acute symptoms"
+    ],
+    "recommended_investigation": "Notify operator; review wind, process logs and odour control systems.",
+    "recommended_actions": "Improve verified process or odour-control deficiency with operator.",
+    "responsible_department": "IWK or relevant sewerage facility operator; coordinate council",
+    "references": [
+      {
+        "title": "Ontario — Design guidelines for sewage works: odour control",
+        "url": "https://www.ontario.ca/document/design-guidelines-sewage-works/odour-control-and-design-sewer",
+        "supports": "headworks and sewage odour"
+      },
+      {
+        "title": "US EPA — Odor and corrosion control in sanitary sewerage systems",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=300045C6.TXT",
+        "supports": "facility odour control"
+      },
+      {
+        "title": "ALS Malaysia — Odour analysis and source classes",
+        "url": "https://www.alsglobal.com/en-gb/news-and-publications/2026/05/malaysia---odour-analysis-by-dynamic-olfactometry",
+        "supports": "source classes"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD07",
+    "category": "bad_odour",
+    "root_cause": "Industrial process or effluent odour",
+    "description": "A nearby industrial emission may be responsible for repeated odour reports; appearance alone cannot identify chemicals.",
+    "symptoms": [
+      "reported unusual smell",
+      "possible discharge"
+    ],
+    "visual_indicators": [
+      "industrial_site",
+      "discoloured_water",
+      "ground_staining"
+    ],
+    "text_indicators": [
+      "chemical smell near factory",
+      "odour follows production hours",
+      "solvent-like smell"
+    ],
+    "related_categories": [
+      "illegal_dumping",
+      "blocked_drain"
+    ],
+    "supporting_evidence": [
+      "wind pattern and operating logs support source",
+      "DOE investigation confirms"
+    ],
+    "contradicting_evidence": [
+      "source tracing identifies nonindustrial origin"
+    ],
+    "consequences": [
+      "nuisance",
+      "possible hazardous exposure"
+    ],
+    "severity_indicators": [
+      "acute symptoms",
+      "visible spill or fumes"
+    ],
+    "recommended_investigation": "Refer to DOE for source tracing and appropriate sampling; avoid exposure.",
+    "recommended_actions": "Control verified emission or effluent source under regulator guidance.",
+    "responsible_department": "DOE Penang; coordinate council and emergency responders if unsafe",
+    "references": [
+      {
+        "title": "ALS Malaysia — Odour analysis and source classes",
+        "url": "https://www.alsglobal.com/en-gb/news-and-publications/2026/05/malaysia---odour-analysis-by-dynamic-olfactometry",
+        "supports": "industrial odour source classes"
+      },
+      {
+        "title": "Penang Green Council — Reporting environmental issues",
+        "url": "https://www.pgc.com.my/en/report-environmental-issues/",
+        "supports": "industrial pollution referral"
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
+  },
+  {
+    "scenario_id": "OD08",
+    "category": "bad_odour",
+    "root_cause": "Odour release from private sewer or plumbing trap defect",
+    "description": "A dry or defective water seal or private plumbing fault may allow sewer gases to escape locally.",
+    "symptoms": [
+      "reported indoor or doorway smell"
+    ],
+    "visual_indicators": [
+      "floor_drain",
+      "inspection_chamber"
+    ],
+    "text_indicators": [
+      "smell from unused floor drain",
+      "odour inside one building",
+      "sewer smell after long vacancy"
+    ],
+    "related_categories": [],
+    "supporting_evidence": [
+      "plumber confirms missing water seal or private plumbing defect"
+    ],
+    "contradicting_evidence": [
+      "water seal intact",
+      "multiple premises affected by public sewer failure"
+    ],
+    "consequences": [
+      "local odour nuisance"
+    ],
+    "severity_indicators": [
+      "persistent smell or symptoms in enclosed area"
+    ],
+    "recommended_investigation": "Have qualified plumber inspect traps, seals and private connections; contact IWK if public source suspected.",
+    "recommended_actions": "Restore verified water seal or repair private plumbing; investigate persistent odour.",
+    "responsible_department": "Property owner / qualified plumber; IWK if public sewer implicated",
+    "references": [
+      {
+        "title": "US EPA — Odor and corrosion control in sanitary sewerage systems",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=300045C6.TXT",
+        "supports": "sewer odour and release mechanisms (trap diagnosis is engineering hypothesis)"
+      },
+      {
+        "title": "IWK — Individual septic tanks and connected systems",
+        "url": "https://www.iwk.com.my/ist-and-connected",
+        "supports": "private connection responsibilities"
+      },
+      {
+        "title": "Metropolitan Council — Report sewer odors",
+        "url": "https://metrocouncil.org/Wastewater-Water/Contact/Sewer-odors.aspx",
+        "supports": "Dry traps in unused drains as potential odour pathways."
+      }
+    ],
+    "review_status": "literature-informed hypothesis; local expert review pending"
   }
 ]

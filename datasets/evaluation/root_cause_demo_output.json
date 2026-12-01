@@ -1,0 +1,210 @@
+{
+  "complaint_id": "DEMO-001",
+  "status": "hypotheses_available",
+  "score_type": "heuristic evidence matching index (0–100), not probability",
+  "similarity_backend": "lexical_baseline",
+  "hypotheses": [
+    {
+      "scenario_id": "BD01",
+      "category": "blocked_drain",
+      "root_cause": "Litter obstructing an open drain or inlet",
+      "matching_score": 62.58,
+      "direct_signal": 1.0,
+      "supporting_evidence": [
+        {
+          "type": "visual",
+          "label": "rubbish_in_drain",
+          "model_score": 0.92
+        },
+        {
+          "type": "visual",
+          "label": "blocked_grate",
+          "model_score": 0.88
+        },
+        {
+          "type": "nearby_category",
+          "complaint_id": "DEMO-002",
+          "category": "illegal_dumping",
+          "context_weight": 0.819
+        }
+      ],
+      "contradicting_evidence": [],
+      "weakening_evidence": [],
+      "missing_evidence": {
+        "visual_not_observed": [
+          "stagnant_water"
+        ],
+        "inspection_not_verified": [
+          "debris concentrated at obstruction",
+          "water backed up upstream"
+        ]
+      },
+      "potential_consequences": [
+        "local overflow",
+        "standing water"
+      ],
+      "severity_indicators_to_check": [
+        "water entering buildings",
+        "traffic affected"
+      ],
+      "recommended_investigation": "Inspect upstream and downstream flow and identify obstruction extent.",
+      "recommended_actions": "Arrange authorised debris removal; review litter control and cleaning frequency.",
+      "responsible_department": "MBPP/MBSP drainage or municipal services; JPS for assets under its remit",
+      "references": [
+        {
+          "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+          "url": "https://www.water.gov.my/index.php/pages/view/897",
+          "supports": "inlets and gross pollutant traps"
+        },
+        {
+          "title": "JPS Malaysia — Types and causes of floods",
+          "url": "https://www.water.gov.my/index.php/pages/view/355",
+          "supports": "solid waste as flood contributor"
+        },
+        {
+          "title": "MBPP Municipal Services",
+          "url": "https://www.mbpp.gov.my/en/services/jabatan/jabatan-perkhidmatan-perbandaran",
+          "supports": "drain cleaning remit"
+        }
+      ],
+      "factor_scores": {
+        "category": 0.82,
+        "visual": 1.0,
+        "text": 0.167,
+        "related": 0.819,
+        "history": 0.0
+      },
+      "has_verified_contradiction": false
+    },
+    {
+      "scenario_id": "FL01",
+      "category": "flooding",
+      "root_cause": "Local inlet obstruction by litter",
+      "matching_score": 53.04,
+      "direct_signal": 1.0,
+      "supporting_evidence": [
+        {
+          "type": "visual",
+          "label": "blocked_grate",
+          "model_score": 0.88
+        },
+        {
+          "type": "visual",
+          "label": "rubbish_in_drain",
+          "model_score": 0.92
+        },
+        {
+          "type": "nearby_category",
+          "complaint_id": "DEMO-002",
+          "category": "illegal_dumping",
+          "context_weight": 0.819
+        }
+      ],
+      "contradicting_evidence": [],
+      "weakening_evidence": [],
+      "missing_evidence": {
+        "visual_not_observed": [
+          "road_floodwater"
+        ],
+        "inspection_not_verified": [
+          "water pools around a visibly blocked inlet"
+        ]
+      },
+      "potential_consequences": [
+        "traffic disruption",
+        "property flooding"
+      ],
+      "severity_indicators_to_check": [
+        "fast rising water",
+        "vehicles stranded"
+      ],
+      "recommended_investigation": "Inspect inlet and local conveyance once safe.",
+      "recommended_actions": "Clear obstruction and review inlet maintenance.",
+      "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+      "references": [
+        {
+          "title": "JPS Malaysia — Types and causes of floods",
+          "url": "https://www.water.gov.my/index.php/pages/view/355",
+          "supports": "solid waste obstruction"
+        },
+        {
+          "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+          "url": "https://www.water.gov.my/index.php/pages/view/897",
+          "supports": "stormwater inlets"
+        }
+      ],
+      "factor_scores": {
+        "category": 0.16,
+        "visual": 1.0,
+        "text": 0.204,
+        "related": 0.819,
+        "history": 0.0
+      },
+      "has_verified_contradiction": false
+    },
+    {
+      "scenario_id": "FL08",
+      "category": "flooding",
+      "root_cause": "Detention storage or outlet malfunction",
+      "matching_score": 22.59,
+      "direct_signal": 0.598,
+      "supporting_evidence": [
+        {
+          "type": "visual",
+          "label": "blocked_grate",
+          "model_score": 0.88
+        }
+      ],
+      "contradicting_evidence": [],
+      "weakening_evidence": [],
+      "missing_evidence": {
+        "visual_not_observed": [
+          "detention_pond",
+          "overflowing_drain"
+        ],
+        "inspection_not_verified": [
+          "inspection confirms outlet blockage or loss of storage",
+          "event hydrograph supports link"
+        ]
+      },
+      "potential_consequences": [
+        "local or downstream flooding"
+      ],
+      "severity_indicators_to_check": [
+        "embankment distress",
+        "overflow toward houses"
+      ],
+      "recommended_investigation": "Inspect facility, outlet and maintenance records; review storage and routing.",
+      "recommended_actions": "Restore verified storage or outlet function under asset owner supervision.",
+      "responsible_department": "MBPP/MBSP engineering or JPS/DID Penang; confirm asset owner",
+      "references": [
+        {
+          "title": "JPS Malaysia — Urban Stormwater Management Manual chapter index",
+          "url": "https://www.water.gov.my/index.php/pages/view/897",
+          "supports": "detention and retention chapters"
+        },
+        {
+          "title": "JPS WPLB — MSMA, erosion control and detention maintenance FAQ",
+          "url": "https://wplb.water.gov.my/en/faq",
+          "supports": "maintenance responsibility"
+        }
+      ],
+      "factor_scores": {
+        "category": 0.16,
+        "visual": 0.598,
+        "text": 0.0,
+        "related": 0.0,
+        "history": 0.0
+      },
+      "has_verified_contradiction": false
+    }
+  ],
+  "additional_candidates_for_review": [],
+  "warnings": [],
+  "uncertain_observations": [],
+  "context_counts": {
+    "nearby": 1,
+    "history": 0
+  },
+  "next_step": "Officer inspection required. Collect missing evidence; do not treat hypotheses as confirmed causes."
+}

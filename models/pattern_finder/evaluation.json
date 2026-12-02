@@ -1,0 +1,891 @@
+{
+  "scope": "synthetic MiniLM evaluation, not real Penang performance",
+  "metadata": {
+    "version": "1.0.0",
+    "model": "logistic_regression",
+    "classifier_parameters": {
+      "C": 1.0,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "threshold": 0.6894355633435331,
+    "feature_order": [
+      "semantic_cosine",
+      "distance_m",
+      "hours_apart",
+      "same_category",
+      "category_compatibility",
+      "token_jaccard"
+    ],
+    "config": {
+      "seed": 42,
+      "blocks_per_region": 50,
+      "max_distance_m": 250,
+      "max_hours": 168,
+      "start_date": "2026-06-01T08:00:00+08:00",
+      "span_days": 120,
+      "recurrence_fraction": 0.22,
+      "resolved_fraction": 0.35,
+      "nearby_negative_fraction": 0.75,
+      "category_weights": {
+        "blocked_drain": 1,
+        "flooding": 1,
+        "pothole": 1,
+        "illegal_dumping": 1,
+        "streetlight_out": 1,
+        "bad_odour": 1
+      },
+      "anchors": {
+        "island": [
+          [
+            "George Town",
+            5.41574,
+            100.33428
+          ],
+          [
+            "Air Itam",
+            5.40269,
+            100.27823
+          ],
+          [
+            "Bayan Lepas",
+            5.29446,
+            100.25933
+          ]
+        ],
+        "mainland": [
+          [
+            "Butterworth",
+            5.3958,
+            100.36934
+          ],
+          [
+            "Bukit Mertajam",
+            5.36453,
+            100.46449
+          ],
+          [
+            "Nibong Tebal",
+            5.16924,
+            100.47191
+          ]
+        ]
+      },
+      "cross_category_fraction": 0.6,
+      "min_precision": 0.8,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "scenario_categories": {
+        "blocked_drain": [
+          "flooding",
+          "bad_odour",
+          "illegal_dumping",
+          "pothole"
+        ],
+        "flooding": [
+          "blocked_drain",
+          "pothole",
+          "bad_odour",
+          "illegal_dumping"
+        ],
+        "pothole": [
+          "flooding",
+          "blocked_drain"
+        ],
+        "illegal_dumping": [
+          "blocked_drain",
+          "bad_odour",
+          "flooding"
+        ],
+        "streetlight_out": [
+          "flooding",
+          "pothole"
+        ],
+        "bad_odour": [
+          "illegal_dumping",
+          "blocked_drain",
+          "flooding"
+        ]
+      },
+      "report_spread_m_choices": [
+        8,
+        20,
+        40,
+        70,
+        125,
+        210
+      ],
+      "report_delay_hours_choices": [
+        8,
+        30,
+        65,
+        140,
+        220
+      ],
+      "outlier_report_fraction": 0.12
+    },
+    "compatibility": {
+      "categories": [
+        "blocked_drain",
+        "flooding",
+        "pothole",
+        "illegal_dumping",
+        "streetlight_out",
+        "bad_odour"
+      ],
+      "matrix": [
+        [
+          1,
+          0.9,
+          0.25,
+          0.85,
+          0.05,
+          0.8
+        ],
+        [
+          0.9,
+          1,
+          0.45,
+          0.65,
+          0.15,
+          0.65
+        ],
+        [
+          0.25,
+          0.45,
+          1,
+          0.15,
+          0.1,
+          0.1
+        ],
+        [
+          0.85,
+          0.65,
+          0.15,
+          1,
+          0.05,
+          0.85
+        ],
+        [
+          0.05,
+          0.15,
+          0.1,
+          0.05,
+          1,
+          0.05
+        ],
+        [
+          0.8,
+          0.65,
+          0.1,
+          0.85,
+          0.05,
+          1
+        ]
+      ]
+    },
+    "sklearn_version": "1.9.1",
+    "python_version": "3.12.10",
+    "dependency_versions": {
+      "numpy": "2.5.5",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "sentence-transformers": "5.7.0",
+      "transformers": "4.57.6",
+      "torch": "2.15.0"
+    },
+    "synthetic_only_training": true,
+    "smoke_only": false,
+    "dataset_sha256": {
+      "pattern_complaints.csv": "fde64a04d21a3c2f2088480ebf4491ad218b49e2ecf966dd479e559f1f473e35",
+      "pattern_incident_labels.csv": "06fff8afa3d455acdd44ded7e8c5f3f01e1ec27ed296cfdf07dd5f8da95e017f"
+    }
+  },
+  "partitions": {
+    "train": {
+      "complaints": 300,
+      "incidents": 169,
+      "pair_counts": {
+        "all_negative": 44661,
+        "eligible_negative": 675,
+        "all_positive": 189,
+        "eligible_positive": 188,
+        "missed_positive": 1
+      },
+      "candidate_filter_recall": 0.9947089947089947
+    },
+    "validation": {
+      "complaints": 100,
+      "incidents": 54,
+      "pair_counts": {
+        "all_negative": 4878,
+        "eligible_negative": 118,
+        "all_positive": 72,
+        "eligible_positive": 72
+      },
+      "candidate_filter_recall": 1.0
+    },
+    "test": {
+      "complaints": 100,
+      "incidents": 56,
+      "pair_counts": {
+        "all_negative": 4890,
+        "all_positive": 60,
+        "eligible_positive": 60,
+        "eligible_negative": 122
+      },
+      "candidate_filter_recall": 1.0
+    }
+  },
+  "validation_comparison": {
+    "weighted_baseline": {
+      "threshold": 0.627969790637803,
+      "precision_target_met": true,
+      "accuracy": 0.7947368421052632,
+      "precision": 0.8837209302325582,
+      "recall": 0.5277777777777778,
+      "f1": 0.6608695652173913,
+      "confusion_matrix": [
+        [
+          113,
+          5
+        ],
+        [
+          34,
+          38
+        ]
+      ],
+      "roc_auc": 0.8571092278719398,
+      "average_precision": 0.7962626757731339,
+      "positive": 72,
+      "negative": 118
+    },
+    "logistic_regression": {
+      "threshold": 0.6894355633435331,
+      "precision_target_met": true,
+      "accuracy": 0.8263157894736842,
+      "precision": 0.8,
+      "recall": 0.7222222222222222,
+      "f1": 0.7591240875912408,
+      "confusion_matrix": [
+        [
+          105,
+          13
+        ],
+        [
+          20,
+          52
+        ]
+      ],
+      "roc_auc": 0.885828625235405,
+      "average_precision": 0.8509022395924741,
+      "positive": 72,
+      "negative": 118
+    },
+    "random_forest": {
+      "threshold": 0.6167536081878382,
+      "precision_target_met": true,
+      "accuracy": 0.8263157894736842,
+      "precision": 0.8,
+      "recall": 0.7222222222222222,
+      "f1": 0.7591240875912408,
+      "confusion_matrix": [
+        [
+          105,
+          13
+        ],
+        [
+          20,
+          52
+        ]
+      ],
+      "roc_auc": 0.8748822975517891,
+      "average_precision": 0.8012780150859313,
+      "positive": 72,
+      "negative": 118
+    },
+    "gradient_boosting": {
+      "threshold": 0.6799927848160797,
+      "precision_target_met": true,
+      "accuracy": 0.8157894736842105,
+      "precision": 0.8032786885245902,
+      "recall": 0.6805555555555556,
+      "f1": 0.7368421052631579,
+      "confusion_matrix": [
+        [
+          106,
+          12
+        ],
+        [
+          23,
+          49
+        ]
+      ],
+      "roc_auc": 0.8748234463276836,
+      "average_precision": 0.8336035471709508,
+      "positive": 72,
+      "negative": 118
+    }
+  },
+  "selected_test_candidate_metrics": {
+    "accuracy": 0.8021978021978022,
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7,
+    "confusion_matrix": [
+      [
+        104,
+        18
+      ],
+      [
+        18,
+        42
+      ]
+    ],
+    "roc_auc": 0.8584699453551913,
+    "average_precision": 0.7924432453289703,
+    "positive": 60,
+    "negative": 122
+  },
+  "selected_test_end_to_end": {
+    "confusion_matrix": [
+      [
+        4872,
+        18
+      ],
+      [
+        18,
+        42
+      ]
+    ],
+    "precision": 0.7,
+    "recall": 0.7,
+    "f1": 0.7,
+    "accuracy": 0.9927272727272727
+  },
+  "test_grouping": {
+    "groups": 67,
+    "adjusted_rand_index": 0.6439195100612424,
+    "pair_precision": 0.7555555555555555,
+    "pair_recall": 0.5666666666666667,
+    "pair_f1": 0.6476190476190476
+  },
+  "test_errors": [
+    {
+      "a": "PF-SYN-7942000acf242413",
+      "b": "PF-SYN-851031c0e0354d75",
+      "label": 0,
+      "score": 0.871369232697848,
+      "features": {
+        "semantic_cosine": 0.471851110458374,
+        "distance_m": 25.585415624974807,
+        "hours_apart": 46.81718021472222,
+        "same_category": 0.0,
+        "category_compatibility": 0.9,
+        "token_jaccard": 0.07407407407407407
+      }
+    },
+    {
+      "a": "PF-SYN-7942000acf242413",
+      "b": "PF-SYN-11d012a7f19293c9",
+      "label": 0,
+      "score": 0.8819500646120706,
+      "features": {
+        "semantic_cosine": 0.34811362624168396,
+        "distance_m": 32.818788538487716,
+        "hours_apart": 5.515704927222222,
+        "same_category": 0.0,
+        "category_compatibility": 0.65,
+        "token_jaccard": 0.11538461538461539
+      }
+    },
+    {
+      "a": "PF-SYN-b3126a11db6ae7db",
+      "b": "PF-SYN-df9967265c366f5c",
+      "label": 1,
+      "score": 0.42111243893281763,
+      "features": {
+        "semantic_cosine": 0.3033875823020935,
+        "distance_m": 74.97775023356587,
+        "hours_apart": 61.04861324583333,
+        "same_category": 0.0,
+        "category_compatibility": 0.65,
+        "token_jaccard": 0.0967741935483871
+      }
+    },
+    {
+      "a": "PF-SYN-aa5f8dfca0b3da83",
+      "b": "PF-SYN-660237edaa429203",
+      "label": 0,
+      "score": 0.8867258464761736,
+      "features": {
+        "semantic_cosine": 0.7579264640808105,
+        "distance_m": 89.93362960195205,
+        "hours_apart": 3.4287398897222223,
+        "same_category": 0.0,
+        "category_compatibility": 0.85,
+        "token_jaccard": 0.3333333333333333
+      }
+    },
+    {
+      "a": "PF-SYN-aa5f8dfca0b3da83",
+      "b": "PF-SYN-8f188e729696dc6c",
+      "label": 0,
+      "score": 0.8970373517882416,
+      "features": {
+        "semantic_cosine": 0.6710144281387329,
+        "distance_m": 60.997158896099116,
+        "hours_apart": 4.754533857499999,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.38095238095238093
+      }
+    },
+    {
+      "a": "PF-SYN-c86022c4b4da9f04",
+      "b": "PF-SYN-66edef302fa80808",
+      "label": 0,
+      "score": 0.8040395343179845,
+      "features": {
+        "semantic_cosine": 0.40081438422203064,
+        "distance_m": 20.983147512277316,
+        "hours_apart": 41.34993069138889,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.08333333333333333
+      }
+    },
+    {
+      "a": "PF-SYN-c86022c4b4da9f04",
+      "b": "PF-SYN-4008d4daa819213d",
+      "label": 0,
+      "score": 0.8911607179867231,
+      "features": {
+        "semantic_cosine": 0.4724314212799072,
+        "distance_m": 20.61157734100969,
+        "hours_apart": 21.14155477972222,
+        "same_category": 0.0,
+        "category_compatibility": 0.45,
+        "token_jaccard": 0.047619047619047616
+      }
+    },
+    {
+      "a": "PF-SYN-cc3ebdde5ad5cf06",
+      "b": "PF-SYN-3ed8c56cda09dfa0",
+      "label": 1,
+      "score": 0.4345601605480408,
+      "features": {
+        "semantic_cosine": 0.5358272790908813,
+        "distance_m": 62.59067096471404,
+        "hours_apart": 111.078642215,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.3333333333333333
+      }
+    },
+    {
+      "a": "PF-SYN-660237edaa429203",
+      "b": "PF-SYN-f6496cdefca54576",
+      "label": 1,
+      "score": 0.6280798186698769,
+      "features": {
+        "semantic_cosine": 0.5517799854278564,
+        "distance_m": 37.170650805748885,
+        "hours_apart": 92.26431055666667,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.14814814814814814
+      }
+    },
+    {
+      "a": "PF-SYN-2b24ef63f6f32192",
+      "b": "PF-SYN-1641d960dba0bdec",
+      "label": 1,
+      "score": 0.6276454933160112,
+      "features": {
+        "semantic_cosine": 0.2191425859928131,
+        "distance_m": 15.501645830404991,
+        "hours_apart": 95.51394611138889,
+        "same_category": 0.0,
+        "category_compatibility": 0.65,
+        "token_jaccard": 0.13043478260869565
+      }
+    },
+    {
+      "a": "PF-SYN-12ae5c22741b77f5",
+      "b": "PF-SYN-91fdfa4f0d18ab95",
+      "label": 0,
+      "score": 0.8197709575198979,
+      "features": {
+        "semantic_cosine": 0.24099111557006836,
+        "distance_m": 38.702869907308056,
+        "hours_apart": 2.655118680833333,
+        "same_category": 0.0,
+        "category_compatibility": 0.65,
+        "token_jaccard": 0.047619047619047616
+      }
+    },
+    {
+      "a": "PF-SYN-12ae5c22741b77f5",
+      "b": "PF-SYN-7eb162f14806f804",
+      "label": 0,
+      "score": 0.9166575891770244,
+      "features": {
+        "semantic_cosine": 0.42560577392578125,
+        "distance_m": 22.016224467220685,
+        "hours_apart": 14.720237494444444,
+        "same_category": 0.0,
+        "category_compatibility": 0.85,
+        "token_jaccard": 0.047619047619047616
+      }
+    },
+    {
+      "a": "PF-SYN-ac5d4e5763b664f4",
+      "b": "PF-SYN-cc27f386cbf925b5",
+      "label": 1,
+      "score": 0.04391845074623855,
+      "features": {
+        "semantic_cosine": 0.5089923143386841,
+        "distance_m": 168.72396962800758,
+        "hours_apart": 89.81839512083333,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.2
+      }
+    },
+    {
+      "a": "PF-SYN-ac5d4e5763b664f4",
+      "b": "PF-SYN-4d2551ebaf95be79",
+      "label": 1,
+      "score": 0.3308851148945516,
+      "features": {
+        "semantic_cosine": 0.5059507489204407,
+        "distance_m": 143.32771537646985,
+        "hours_apart": 0.012421199444444446,
+        "same_category": 0.0,
+        "category_compatibility": 0.15,
+        "token_jaccard": 0.2631578947368421
+      }
+    },
+    {
+      "a": "PF-SYN-70c2903f7a8d03aa",
+      "b": "PF-SYN-b540b30e039f3a25",
+      "label": 1,
+      "score": 0.6005329811109957,
+      "features": {
+        "semantic_cosine": 0.2480486035346985,
+        "distance_m": 70.56776072389518,
+        "hours_apart": 2.024828991388889,
+        "same_category": 0.0,
+        "category_compatibility": 0.25,
+        "token_jaccard": 0.09523809523809523
+      }
+    },
+    {
+      "a": "PF-SYN-9bbc6cbc409ca8f2",
+      "b": "PF-SYN-533c2ed5a3fe0479",
+      "label": 1,
+      "score": 0.09586744385300303,
+      "features": {
+        "semantic_cosine": 0.40775561332702637,
+        "distance_m": 185.37814870041439,
+        "hours_apart": 23.43278061166667,
+        "same_category": 0.0,
+        "category_compatibility": 0.85,
+        "token_jaccard": 0.08695652173913043
+      }
+    },
+    {
+      "a": "PF-SYN-a2d999bac146ed52",
+      "b": "PF-SYN-8ddd6a3e492d85a7",
+      "label": 0,
+      "score": 0.7415576913267777,
+      "features": {
+        "semantic_cosine": 0.5139089226722717,
+        "distance_m": 58.72022097638832,
+        "hours_apart": 19.77231800722222,
+        "same_category": 0.0,
+        "category_compatibility": 0.1,
+        "token_jaccard": 0.14814814814814814
+      }
+    },
+    {
+      "a": "PF-SYN-a2d999bac146ed52",
+      "b": "PF-SYN-1641d960dba0bdec",
+      "label": 0,
+      "score": 0.7392081077143349,
+      "features": {
+        "semantic_cosine": 0.34858664870262146,
+        "distance_m": 50.71861524767132,
+        "hours_apart": 3.4816306169444444,
+        "same_category": 0.0,
+        "category_compatibility": 0.1,
+        "token_jaccard": 0.08333333333333333
+      }
+    },
+    {
+      "a": "PF-SYN-67fd64c4a334058a",
+      "b": "PF-SYN-ec9f9c545e0a72ab",
+      "label": 0,
+      "score": 0.7738518258194458,
+      "features": {
+        "semantic_cosine": 0.44143083691596985,
+        "distance_m": 31.446352833169005,
+        "hours_apart": 71.60306343611111,
+        "same_category": 0.0,
+        "category_compatibility": 0.45,
+        "token_jaccard": 0.3157894736842105
+      }
+    },
+    {
+      "a": "PF-SYN-cc27f386cbf925b5",
+      "b": "PF-SYN-4d2551ebaf95be79",
+      "label": 1,
+      "score": 0.2132172266014654,
+      "features": {
+        "semantic_cosine": 0.56919926404953,
+        "distance_m": 128.30350693689758,
+        "hours_apart": 89.8059739213889,
+        "same_category": 0.0,
+        "category_compatibility": 0.15,
+        "token_jaccard": 0.5555555555555556
+      }
+    },
+    {
+      "a": "PF-SYN-440b71a6fba13732",
+      "b": "PF-SYN-66edef302fa80808",
+      "label": 0,
+      "score": 0.7148213453045292,
+      "features": {
+        "semantic_cosine": 0.2934827506542206,
+        "distance_m": 48.63338195460228,
+        "hours_apart": 11.119945236944444,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.07692307692307693
+      }
+    },
+    {
+      "a": "PF-SYN-91fdfa4f0d18ab95",
+      "b": "PF-SYN-93a74792c561b8dc",
+      "label": 0,
+      "score": 0.7851105362387042,
+      "features": {
+        "semantic_cosine": 0.2211531102657318,
+        "distance_m": 38.395418015493924,
+        "hours_apart": 19.52846604972222,
+        "same_category": 0.0,
+        "category_compatibility": 0.65,
+        "token_jaccard": 0.13043478260869565
+      }
+    },
+    {
+      "a": "PF-SYN-246998e8d39e198b",
+      "b": "PF-SYN-aff8754d1238d630",
+      "label": 1,
+      "score": 0.6412581479906391,
+      "features": {
+        "semantic_cosine": 0.4093519449234009,
+        "distance_m": 84.52532441866857,
+        "hours_apart": 3.6205905511111114,
+        "same_category": 0.0,
+        "category_compatibility": 0.25,
+        "token_jaccard": 0.2
+      }
+    },
+    {
+      "a": "PF-SYN-533c2ed5a3fe0479",
+      "b": "PF-SYN-9fa4a627d30608be",
+      "label": 1,
+      "score": 0.13463531172504503,
+      "features": {
+        "semantic_cosine": 0.44805967807769775,
+        "distance_m": 190.8367535559192,
+        "hours_apart": 0.09869582555555556,
+        "same_category": 0.0,
+        "category_compatibility": 0.85,
+        "token_jaccard": 0.08695652173913043
+      }
+    },
+    {
+      "a": "PF-SYN-f6496cdefca54576",
+      "b": "PF-SYN-df9967265c366f5c",
+      "label": 0,
+      "score": 0.7996919107607161,
+      "features": {
+        "semantic_cosine": 0.6410901546478271,
+        "distance_m": 65.59957715136451,
+        "hours_apart": 15.540892733055555,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.14814814814814814
+      }
+    },
+    {
+      "a": "PF-SYN-ec264a0cc09f1c91",
+      "b": "PF-SYN-7c239ebc3c775558",
+      "label": 1,
+      "score": 0.4999968043048469,
+      "features": {
+        "semantic_cosine": 0.37903058528900146,
+        "distance_m": 6.613648053732346,
+        "hours_apart": 146.07501265388888,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.19230769230769232
+      }
+    },
+    {
+      "a": "PF-SYN-ec264a0cc09f1c91",
+      "b": "PF-SYN-a33817fab9db1388",
+      "label": 1,
+      "score": 0.63645645927992,
+      "features": {
+        "semantic_cosine": 0.5068816542625427,
+        "distance_m": 5.81204939384091,
+        "hours_apart": 137.5075144986111,
+        "same_category": 0.0,
+        "category_compatibility": 0.45,
+        "token_jaccard": 0.1111111111111111
+      }
+    },
+    {
+      "a": "PF-SYN-ec264a0cc09f1c91",
+      "b": "PF-SYN-4721194bc8a4ae21",
+      "label": 1,
+      "score": 0.6365033609253867,
+      "features": {
+        "semantic_cosine": 0.5821767449378967,
+        "distance_m": 3.057067136430425,
+        "hours_apart": 160.88140685833335,
+        "same_category": 0.0,
+        "category_compatibility": 0.1,
+        "token_jaccard": 0.391304347826087
+      }
+    },
+    {
+      "a": "PF-SYN-93a74792c561b8dc",
+      "b": "PF-SYN-7eb162f14806f804",
+      "label": 0,
+      "score": 0.8949855333312321,
+      "features": {
+        "semantic_cosine": 0.5819768905639648,
+        "distance_m": 31.54467409177767,
+        "hours_apart": 7.463347236111112,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.04
+      }
+    },
+    {
+      "a": "PF-SYN-e1228e7547198f5c",
+      "b": "PF-SYN-789970357ddf8484",
+      "label": 0,
+      "score": 0.7921548117327257,
+      "features": {
+        "semantic_cosine": 0.3013487756252289,
+        "distance_m": 52.01148401038327,
+        "hours_apart": 13.278333782222223,
+        "same_category": 0.0,
+        "category_compatibility": 0.8,
+        "token_jaccard": 0.1111111111111111
+      }
+    },
+    {
+      "a": "PF-SYN-e1228e7547198f5c",
+      "b": "PF-SYN-416aa7f6eafd3e7b",
+      "label": 0,
+      "score": 0.7142893828269977,
+      "features": {
+        "semantic_cosine": 0.23087935149669647,
+        "distance_m": 42.18486556639245,
+        "hours_apart": 11.214306538055554,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.06666666666666667
+      }
+    },
+    {
+      "a": "PF-SYN-b54a31ba4ac8927e",
+      "b": "PF-SYN-11d012a7f19293c9",
+      "label": 0,
+      "score": 0.7491311083608699,
+      "features": {
+        "semantic_cosine": 0.6706080436706543,
+        "distance_m": 30.06870586522823,
+        "hours_apart": 98.54518097249999,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.2608695652173913
+      }
+    },
+    {
+      "a": "PF-SYN-4c71e0fe5a0cdd7c",
+      "b": "PF-SYN-ab3b4d37560c95ee",
+      "label": 1,
+      "score": 0.5086587973109307,
+      "features": {
+        "semantic_cosine": 0.5671956539154053,
+        "distance_m": 109.41301283944567,
+        "hours_apart": 16.667654510555554,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.19047619047619047
+      }
+    },
+    {
+      "a": "PF-SYN-db23aa8c3bcabf85",
+      "b": "PF-SYN-7d5911c6a8f1e091",
+      "label": 1,
+      "score": 0.6893378199521965,
+      "features": {
+        "semantic_cosine": 0.45648980140686035,
+        "distance_m": 70.93295784951572,
+        "hours_apart": 16.875473480555556,
+        "same_category": 0.0,
+        "category_compatibility": 0.45,
+        "token_jaccard": 0.07407407407407407
+      }
+    },
+    {
+      "a": "PF-SYN-e76adca978116802",
+      "b": "PF-SYN-cd1f5318331f63fb",
+      "label": 1,
+      "score": 0.5756157082476357,
+      "features": {
+        "semantic_cosine": 0.47246864438056946,
+        "distance_m": 101.83186779656754,
+        "hours_apart": 12.621959333333333,
+        "same_category": 1.0,
+        "category_compatibility": 1.0,
+        "token_jaccard": 0.3333333333333333
+      }
+    },
+    {
+      "a": "PF-SYN-05628059568cc69b",
+      "b": "PF-SYN-7c441fe7ab4220a7",
+      "label": 1,
+      "score": 0.5547438333665285,
+      "features": {
+        "semantic_cosine": 0.391294002532959,
+        "distance_m": 11.815991500000923,
+        "hours_apart": 127.05910797277778,
+        "same_category": 0.0,
+        "category_compatibility": 0.45,
+        "token_jaccard": 0.06896551724137931
+      }
+    }
+  ],
+  "test_missed_positive_pairs": []
+}

@@ -1,0 +1,107 @@
+{
+  "seed": 42,
+  "blocks_per_region": 50,
+  "max_distance_m": 250,
+  "max_hours": 168,
+  "start_date": "2026-06-01T08:00:00+08:00",
+  "span_days": 120,
+  "recurrence_fraction": 0.22,
+  "resolved_fraction": 0.35,
+  "nearby_negative_fraction": 0.75,
+  "category_weights": {
+    "blocked_drain": 1,
+    "flooding": 1,
+    "pothole": 1,
+    "illegal_dumping": 1,
+    "streetlight_out": 1,
+    "bad_odour": 1
+  },
+  "anchors": {
+    "island": [
+      [
+        "George Town",
+        5.41574,
+        100.33428
+      ],
+      [
+        "Air Itam",
+        5.40269,
+        100.27823
+      ],
+      [
+        "Bayan Lepas",
+        5.29446,
+        100.25933
+      ]
+    ],
+    "mainland": [
+      [
+        "Butterworth",
+        5.3958,
+        100.36934
+      ],
+      [
+        "Bukit Mertajam",
+        5.36453,
+        100.46449
+      ],
+      [
+        "Nibong Tebal",
+        5.16924,
+        100.47191
+      ]
+    ]
+  },
+  "cross_category_fraction": 0.6,
+  "min_precision": 0.8,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "scenario_categories": {
+    "blocked_drain": [
+      "flooding",
+      "bad_odour",
+      "illegal_dumping",
+      "pothole"
+    ],
+    "flooding": [
+      "blocked_drain",
+      "pothole",
+      "bad_odour",
+      "illegal_dumping"
+    ],
+    "pothole": [
+      "flooding",
+      "blocked_drain"
+    ],
+    "illegal_dumping": [
+      "blocked_drain",
+      "bad_odour",
+      "flooding"
+    ],
+    "streetlight_out": [
+      "flooding",
+      "pothole"
+    ],
+    "bad_odour": [
+      "illegal_dumping",
+      "blocked_drain",
+      "flooding"
+    ]
+  },
+  "report_spread_m_choices": [
+    8,
+    20,
+    40,
+    70,
+    125,
+    210
+  ],
+  "report_delay_hours_choices": [
+    8,
+    30,
+    65,
+    140,
+    220
+  ],
+  "outlier_report_fraction": 0.12
+}

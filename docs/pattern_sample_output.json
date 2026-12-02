@@ -1,0 +1,75 @@
+{
+  "note": "Illustrative interface test using an injected fixed-score classifier, NOT trained MiniLM inference.",
+  "example": {
+    "status": "potential_relationships_found",
+    "related_complaints": [
+      {
+        "complaint": {
+          "complaint_id": "DEMO-2",
+          "description": "Drain full of rubbish",
+          "category": "blocked_drain",
+          "latitude": 5.41574,
+          "longitude": 100.33428,
+          "created_at": "2026-09-01T02:00:00+00:00",
+          "status": "submitted",
+          "resolved_at": null,
+          "data_origin": "synthetic"
+        },
+        "matching_score": 0.95,
+        "matching_factors": {
+          "semantic_cosine": 1.0,
+          "distance_m": 0.0,
+          "hours_apart": 0.0,
+          "same_category": 1.0,
+          "category_compatibility": 1.0,
+          "token_jaccard": 1.0
+        },
+        "explanation": [
+          "Description cosine similarity: 1.000",
+          "Reported locations are 0.0 metres apart",
+          "Reports are 0.0 hours apart",
+          "Same reported category",
+          "Heuristic category compatibility: 1.00"
+        ],
+        "note": "Potential relationship only; factors are observed inputs, not causal attribution."
+      }
+    ],
+    "groups": [
+      [
+        "DEMO-1",
+        "DEMO-2"
+      ]
+    ],
+    "nearby_complaints": [
+      {
+        "complaint_id": "DEMO-2",
+        "description": "Drain full of rubbish",
+        "category": "blocked_drain",
+        "latitude": 5.41574,
+        "longitude": 100.33428,
+        "created_at": "2026-09-01T02:00:00+00:00",
+        "status": "submitted",
+        "resolved_at": null,
+        "data_origin": "synthetic"
+      }
+    ],
+    "excluded": {
+      "distance": 1
+    },
+    "eligible_count": 1,
+    "resolved_history_candidate_ids": [],
+    "model_version": "test",
+    "model_name": "test",
+    "threshold": 0.8,
+    "score_type": "uncalibrated_model_score",
+    "review_required": true,
+    "grouping_truncated": false
+  },
+  "missing_model_actual_output": {
+    "status": "model_unavailable",
+    "reason": "Train the MiniLM pair classifier first.",
+    "related_complaints": [],
+    "groups": [],
+    "nearby_complaints": []
+  }
+}

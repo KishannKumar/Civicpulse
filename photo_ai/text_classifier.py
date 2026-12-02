@@ -62,9 +62,22 @@ CATEGORY_DESCRIPTIONS = {
     ]
 }
 
+NEGATIVE_DESCRIPTIONS = [
+    "I bought a new laptop yesterday.",
+    "The food at this restaurant is delicious.",
+    "Everything is working normally.",
+    "I am going shopping today.",
+    "This is a photograph of my pet.",
+    "The road is clean and undamaged.",
+    "The drain is clean and functioning normally.",
+    "The streetlights are working correctly.",
+    "There is no infrastructure problem here.",
+    "I am enjoying my holiday."
+]
 
 class TextClassifier:
 
+    
     def __init__(self):
 
         print("Loading Sentence Transformer model...")
@@ -87,6 +100,13 @@ class TextClassifier:
                     convert_to_numpy=True
                 )
             )
+
+        self.negative_embeddings = self.model.encode(
+            NEGATIVE_DESCRIPTIONS,
+            normalize_embeddings=True,
+            convert_to_numpy=True
+        )
+
 
     def embed_text(self, description):
 
@@ -128,6 +148,18 @@ class TextClassifier:
         )
 
         best_category, best_score = ranked[0]
+        negative_similarities = (
+            self.negative_embeddings @ embedding
+        )
+
+        best_negative_score = float(
+            np.max(negative_similarities)
+        )
+
+        out_of_scope = (
+            best_negative_score > best_score
+            or best_score < 0.30
+        )
 
         return {
             "category": best_category,
@@ -138,5 +170,9 @@ class TextClassifier:
                 for category, score in ranked
             },
             "embedding": embedding.tolist(),
-            "embedding_dimension": len(embedding)
+            "embedding_dimension": len(embedding),
+            "out_of_scope": out_of_scope,
+            "negative_matching_score": round(
+            best_negative_score, 5
+            ),
         }

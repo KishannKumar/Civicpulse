@@ -9,3 +9,26 @@ uploads/
 model_cache/
 *.pt
 *.pth
+# Python virtual environments
+.venv/
+.venv-*/
+.venv312/
+__pycache__/
+*.pyc
+
+# AI datasets and generated features
+datasets/images/raw/
+datasets/images/processed/
+datasets/images/samples/
+
+# Generated test logs
+photo_ai/*-final.txt
+
+# Model weights and caches
+*.safetensors
+*.pt
+*.pth
+.cache/
+
+# Streamlit local credentials
+.streamlit/secrets.toml

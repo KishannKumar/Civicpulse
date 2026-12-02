@@ -23,6 +23,21 @@ PROMPTS = [
     "A photograph of a damaged streetlight"
 ]
 
+# Additional prompts for unrelated or normal images.
+
+NEGATIVE_PROMPTS = [
+    "A photograph of a pet or animal",
+    "A photograph of food or a meal",
+    "A portrait photograph of a person",
+    "A photograph of an electronic device",
+    "A photograph of a normal undamaged road",
+    "A photograph of a clean unobstructed drain",
+    "A photograph of an intact streetlight",
+    "A photograph of a normal residential area",
+    "A photograph of an indoor room",
+    "A photograph of a natural landscape"
+]
+
 
 class ImageClassifier:
 
@@ -42,6 +57,7 @@ class ImageClassifier:
         self.model = model
 
         if self.model is None:
+
             self.model = CLIPModel.from_pretrained(
                 MODEL_NAME
             ).to(self.device)
@@ -49,6 +65,7 @@ class ImageClassifier:
         self.processor = processor
 
         if self.processor is None:
+
             self.processor = (
                 CLIPProcessor.from_pretrained(
                     MODEL_NAME
@@ -65,8 +82,10 @@ class ImageClassifier:
                 source
             ).convert("RGB")
 
+        all_prompts = PROMPTS + NEGATIVE_PROMPTS
+
         inputs = self.processor(
-            text=PROMPTS,
+            text=all_prompts,
             images=image,
             return_tensors="pt",
             padding=True
@@ -76,27 +95,69 @@ class ImageClassifier:
 
             outputs = self.model(**inputs)
 
-            scores = (
-                outputs.logits_per_image
-                .softmax(dim=1)[0]
+            logits = outputs.logits_per_image[0]
+
+            all_scores = logits.softmax(dim=0)
+
+            complaint_scores = (
+                logits[:len(CATEGORIES)]
+                .softmax(dim=0)
                 .cpu()
                 .tolist()
             )
 
+            all_scores = all_scores.cpu().tolist()
+
         ranked = sorted(
-            zip(CATEGORIES, scores),
+            zip(CATEGORIES, complaint_scores),
             key=lambda item: item[1],
             reverse=True
         )
 
+        positive_scores = all_scores[
+            :len(CATEGORIES)
+        ]
+
+        negative_scores = all_scores[
+            len(CATEGORIES):
+        ]
+
+        best_positive = max(positive_scores)
+
+        best_negative = max(negative_scores)
+
+        negative_index = negative_scores.index(
+            best_negative
+        )
+
+        out_of_scope = (
+            best_negative > best_positive
+        )
+
         return {
             "category": ranked[0][0],
+
             "matching_score": round(
                 ranked[0][1], 5
             ),
+
             "score_type": "clip_softmax",
+
             "category_scores": {
                 category: round(score, 5)
                 for category, score in ranked
-            }
+            },
+
+            "out_of_scope": out_of_scope,
+
+            "best_complaint_score": round(
+                best_positive, 5
+            ),
+
+            "best_negative_score": round(
+                best_negative, 5
+            ),
+
+            "best_negative_prompt":
+                NEGATIVE_PROMPTS[negative_index]
         }

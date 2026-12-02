@@ -2,8 +2,7 @@
 import json
 from pathlib import Path
 
-from visual_evidence import VisualEvidenceExtractor
-
+from photo_ai.visual_evidence import VisualEvidenceExtractor
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -6,7 +6,7 @@ from .visual_evidence import VisualEvidenceExtractor
 
 class MultimodalClassifier:
 
-    def __init__(self):
+    def __init__(self, text_classifier=None):
 
         print("Initialising CivicPulse AI...")
 
@@ -24,8 +24,11 @@ class MultimodalClassifier:
             device=self.evidence_extractor.device
         )
 
-        self.text_classifier = TextClassifier()
-
+        self.text_classifier = (
+    text_classifier
+    if text_classifier is not None
+    else TextClassifier()
+)
     def analyse(
         self,
         image_path=None,
@@ -152,11 +155,77 @@ class MultimodalClassifier:
                     "Weak text category match."
                 )
 
+
+        # Out-of-scope input checking
+
+        image_out_of_scope = bool(
+            image_result
+            and image_result.get(
+                "out_of_scope", False
+            )
+        )
+
+        text_out_of_scope = bool(
+            text_result
+            and text_result.get(
+                "out_of_scope", False
+            )
+        )
+
+        valid_image = (
+            image_result is not None
+            and not image_out_of_scope
+        )
+
+        valid_text = (
+            text_result is not None
+            and not text_out_of_scope
+        )
+
+        accepted = valid_image or valid_text
+
+        if image_out_of_scope:
+
+            review_required = True
+
+            review_reasons.append(
+                "Photograph may be unrelated "
+                "to supported complaint categories."
+            )
+
+        if text_out_of_scope:
+
+            review_required = True
+
+            review_reasons.append(
+                "Description may be unrelated "
+                "to supported complaint categories."
+            )
+
+        if not accepted:
+
+            category = None
+            decision = "out_of_scope"
+
+        elif valid_text and not valid_image:
+
+            category = text_result["category"]
+
+            if image_out_of_scope:
+                decision = "text_preference_invalid_image"
+
+        elif valid_image and not valid_text:
+
+            category = image_result["category"]
+
+            if text_out_of_scope:
+                decision = "image_preference_invalid_text"
+
         # Extract visual evidence.
 
         visual_evidence = []
 
-        if image_path:
+        if image_path and valid_image and accepted:
 
             evidence_categories = [category]
 
@@ -215,5 +284,8 @@ class MultimodalClassifier:
             ),
 
             "review_required": review_required,
-            "review_reasons": review_reasons
+            "review_reasons": review_reasons,
+            "accepted": accepted,
+            "image_out_of_scope": image_out_of_scope,
+            "text_out_of_scope": text_out_of_scope,
         }

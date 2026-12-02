@@ -1,0 +1,3165 @@
+{
+  "mode": "test",
+  "encoder": "MiniLM",
+  "synthetic_only": true,
+  "config": {
+    "version": "1.0.0",
+    "threshold": 0.68,
+    "min_semantic": 0.36,
+    "min_compatibility": 0.4,
+    "short_gap_days": 1.0,
+    "weights": {
+      "semantic": 0.5,
+      "spatial": 0.3,
+      "compatibility": 0.15,
+      "recency": 0.05
+    },
+    "asset_bonus": 0.12,
+    "asset_max_distance_m": 250,
+    "categories": {
+      "blocked_drain": {
+        "radius_m": 100,
+        "max_days": 365
+      },
+      "flooding": {
+        "radius_m": 180,
+        "max_days": 365
+      },
+      "pothole": {
+        "radius_m": 55,
+        "max_days": 365
+      },
+      "illegal_dumping": {
+        "radius_m": 100,
+        "max_days": 180
+      },
+      "streetlight_out": {
+        "radius_m": 40,
+        "max_days": 365
+      },
+      "bad_odour": {
+        "radius_m": 120,
+        "max_days": 180
+      }
+    },
+    "threshold_grid": [
+      0.58,
+      0.63,
+      0.68,
+      0.73,
+      0.78,
+      0.83
+    ]
+  },
+  "fingerprints": {
+    "pattern_complaints.csv": "fde64a04d21a3c2f2088480ebf4491ad218b49e2ecf966dd479e559f1f473e35",
+    "pattern_incident_labels.csv": "06fff8afa3d455acdd44ded7e8c5f3f01e1ec27ed296cfdf07dd5f8da95e017f",
+    "pattern_split_manifest.csv": "8ed2dbe54e5de121dd09ee9f420617d9bc54d7ddbc46358b9163e8a6c7b021c4"
+  },
+  "partitions": {
+    "test": {
+      "group_free_primary": {
+        "metrics_all": {
+          "n": 56,
+          "positive": 6,
+          "negative": 50,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "accuracy": 0.9642857142857143
+        },
+        "metrics_nearby_challenge": {
+          "n": 33,
+          "positive": 6,
+          "negative": 27,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "confusion_matrix": [
+            [
+              27,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "accuracy": 0.9393939393939394
+        },
+        "candidate_filter_recall": 0.8333333333333334,
+        "historical_parent_retrieval_recall": 0.6666666666666666,
+        "historical_parent_top1_accuracy": 0.6666666666666666,
+        "count_coverage": 0.125,
+        "direct_parent_count_accuracy_when_known": 0.8571428571428571,
+        "by_category": {
+          "blocked_drain": {
+            "n": 5,
+            "positive": 0,
+            "negative": 5,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "flooding": {
+            "n": 7,
+            "positive": 0,
+            "negative": 7,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "pothole": {
+            "n": 16,
+            "positive": 3,
+            "negative": 13,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "accuracy": 0.875
+          },
+          "illegal_dumping": {
+            "n": 3,
+            "positive": 0,
+            "negative": 3,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "streetlight_out": {
+            "n": 11,
+            "positive": 0,
+            "negative": 11,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "bad_odour": {
+            "n": 14,
+            "positive": 3,
+            "negative": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "accuracy": 1.0
+          }
+        },
+        "positive_recall_by_interval": {
+          "unknown": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          },
+          "<1 day": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          },
+          "1–7 days": {
+            "n": 1,
+            "positive": 1,
+            "negative": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "8–30 days": {
+            "n": 5,
+            "positive": 5,
+            "negative": 0,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "accuracy": 0.6
+          },
+          ">30 days": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          }
+        },
+        "status_counts": {
+          "insufficient_evidence": 50,
+          "no_recurrence_detected": 2,
+          "potential_recurrence": 4
+        },
+        "errors": [
+          {
+            "incident_id": "island-001-1",
+            "query_id": "PF-SYN-4eb93effce88cb2d",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-001-0",
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.387930795659723,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "island-007-1",
+            "query_id": "PF-SYN-aff8754d1238d630",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-007-0",
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.6724890993569895,
+            "candidate_recalled": true,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.957649338888888,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 44,
+              "distance": 52
+            }
+          }
+        ],
+        "cases": [
+          {
+            "incident_id": "island-001-0",
+            "query_id": "PF-SYN-c03987108976e334",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 41,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-001-1",
+            "query_id": "PF-SYN-4eb93effce88cb2d",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-001-0",
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.387930795659723,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "island-001-2",
+            "query_id": "PF-SYN-05628059568cc69b",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "island-005-0",
+            "query_id": "PF-SYN-4c71e0fe5a0cdd7c",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-005-1",
+            "query_id": "PF-SYN-d4f8fd72f3821cfd",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 27
+            }
+          },
+          {
+            "incident_id": "island-005-2",
+            "query_id": "PF-SYN-29ec8e49d1bdb8c0",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 24,
+              "not_resolved_before_report": 27
+            }
+          },
+          {
+            "incident_id": "island-006-0",
+            "query_id": "PF-SYN-3ed8c56cda09dfa0",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 25
+            }
+          },
+          {
+            "incident_id": "island-006-1",
+            "query_id": "PF-SYN-792799735e781fd7",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-006-2",
+            "query_id": "PF-SYN-b540b30e039f3a25",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 43,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-007-0",
+            "query_id": "PF-SYN-96a9954fdc33e1f9",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 39,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-007-1",
+            "query_id": "PF-SYN-aff8754d1238d630",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-007-0",
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.6724890993569895,
+            "candidate_recalled": true,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.957649338888888,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 44,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-007-2",
+            "query_id": "PF-SYN-f81401027de1bdfe",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 43,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-008-0",
+            "query_id": "PF-SYN-5c9d927d84b871bb",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.48530209485455367,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "category_compatibility": 2,
+              "not_resolved_before_report": 22,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-008-1",
+            "query_id": "PF-SYN-9970cf60ebff8d15",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 14,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-008-2",
+            "query_id": "PF-SYN-56abf2f143d88870",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 18,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-014-0",
+            "query_id": "PF-SYN-e76adca978116802",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "island-014-1",
+            "query_id": "PF-SYN-49c10669c6b33fe6",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.4366971204205651,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 5
+            }
+          },
+          {
+            "incident_id": "island-015-0",
+            "query_id": "PF-SYN-0534a1018ddce719",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 18,
+              "not_resolved_before_report": 21
+            }
+          },
+          {
+            "incident_id": "island-015-1",
+            "query_id": "PF-SYN-c7e53bbbdcb51c53",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 18,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-015-2",
+            "query_id": "PF-SYN-67fd64c4a334058a",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.34792688006580397,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 19,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-017-0",
+            "query_id": "PF-SYN-93a74792c561b8dc",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 20,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-017-1",
+            "query_id": "PF-SYN-1f5d988f776abf09",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "island-017-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.689091339927608,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "island-017-0",
+              "island-017-2"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.866627189849536,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 28,
+              "distance": 19,
+              "category_compatibility": 1
+            }
+          },
+          {
+            "incident_id": "island-017-2",
+            "query_id": "PF-SYN-7eb162f14806f804",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 22,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-034-0",
+            "query_id": "PF-SYN-29dc073e5820b3f2",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.3845354971313964,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 47,
+              "not_resolved_before_report": 31
+            }
+          },
+          {
+            "incident_id": "island-034-1",
+            "query_id": "PF-SYN-9bbc6cbc409ca8f2",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "island-034-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.771231182418294,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "island-034-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 8.552733942916667,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 38,
+              "distance": 49
+            }
+          },
+          {
+            "incident_id": "island-034-2",
+            "query_id": "PF-SYN-38eccb4db69f5eab",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "island-040-0",
+            "query_id": "PF-SYN-ac5d4e5763b664f4",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-040-1",
+            "query_id": "PF-SYN-2f1a25a829344e15",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 26
+            }
+          },
+          {
+            "incident_id": "island-040-2",
+            "query_id": "PF-SYN-9dc89e1a540e7d01",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "mainland-005-0",
+            "query_id": "PF-SYN-7a88f16259f8068e",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 24
+            }
+          },
+          {
+            "incident_id": "mainland-005-1",
+            "query_id": "PF-SYN-a2d999bac146ed52",
+            "category": "pothole",
+            "truth": true,
+            "parent": "mainland-005-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.7154829349150162,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "mainland-005-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 5.135598743935185,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 22,
+              "category_compatibility": 1
+            }
+          },
+          {
+            "incident_id": "mainland-007-0",
+            "query_id": "PF-SYN-4721194bc8a4ae21",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 17,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-007-1",
+            "query_id": "PF-SYN-cd649aff445fdde1",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 14,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "mainland-018-0",
+            "query_id": "PF-SYN-4648bbe8f84ce7a9",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "mainland-018-1",
+            "query_id": "PF-SYN-416aa7f6eafd3e7b",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.37531955950582024,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 35
+            }
+          },
+          {
+            "incident_id": "mainland-018-2",
+            "query_id": "PF-SYN-5050127e4e385d03",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 37
+            }
+          },
+          {
+            "incident_id": "mainland-023-0",
+            "query_id": "PF-SYN-b54a31ba4ac8927e",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 34
+            }
+          },
+          {
+            "incident_id": "mainland-023-1",
+            "query_id": "PF-SYN-11d012a7f19293c9",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 52,
+              "not_resolved_before_report": 36
+            }
+          },
+          {
+            "incident_id": "mainland-023-2",
+            "query_id": "PF-SYN-55a1541489953dd1",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 43,
+              "distance": 53
+            }
+          },
+          {
+            "incident_id": "mainland-024-0",
+            "query_id": "PF-SYN-c1ade98a0c3838a5",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 3
+            }
+          },
+          {
+            "incident_id": "mainland-024-1",
+            "query_id": "PF-SYN-8f188e729696dc6c",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 6
+            }
+          },
+          {
+            "incident_id": "mainland-024-2",
+            "query_id": "PF-SYN-ca8c536607298d47",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 10
+            }
+          },
+          {
+            "incident_id": "mainland-034-0",
+            "query_id": "PF-SYN-7d165228b589717e",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 12,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-034-1",
+            "query_id": "PF-SYN-f7ba19f9802a63cc",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 6,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-034-2",
+            "query_id": "PF-SYN-5fe927502d28a2a8",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 8,
+              "distance": 10
+            }
+          },
+          {
+            "incident_id": "mainland-035-0",
+            "query_id": "PF-SYN-f6496cdefca54576",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 1
+            }
+          },
+          {
+            "incident_id": "mainland-035-1",
+            "query_id": "PF-SYN-df9967265c366f5c",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {}
+          },
+          {
+            "incident_id": "mainland-035-2",
+            "query_id": "PF-SYN-a8e50e05f1b7bd1e",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 8,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-036-0",
+            "query_id": "PF-SYN-a460cf44a7674726",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 38,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "mainland-036-1",
+            "query_id": "PF-SYN-d0ef1299250b1c5a",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 31
+            }
+          },
+          {
+            "incident_id": "mainland-036-2",
+            "query_id": "PF-SYN-644d852cba3696cc",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 28
+            }
+          },
+          {
+            "incident_id": "mainland-039-0",
+            "query_id": "PF-SYN-1641d960dba0bdec",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.477698729121561,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 23,
+              "category_compatibility": 2
+            }
+          },
+          {
+            "incident_id": "mainland-039-1",
+            "query_id": "PF-SYN-d4ec05953ff09d13",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "mainland-039-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.792703688570507,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "mainland-039-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.1264783436805565,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 22,
+              "category_compatibility": 3
+            }
+          },
+          {
+            "incident_id": "mainland-040-0",
+            "query_id": "PF-SYN-66edef302fa80808",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 11,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-040-1",
+            "query_id": "PF-SYN-440b71a6fba13732",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 9,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-040-2",
+            "query_id": "PF-SYN-c86022c4b4da9f04",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 13,
+              "distance": 11
+            }
+          }
+        ]
+      },
+      "oracle_grouping_diagnostic": {
+        "metrics_all": {
+          "n": 56,
+          "positive": 6,
+          "negative": 50,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "confusion_matrix": [
+            [
+              50,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "accuracy": 0.9642857142857143
+        },
+        "metrics_nearby_challenge": {
+          "n": 33,
+          "positive": 6,
+          "negative": 27,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "confusion_matrix": [
+            [
+              27,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "accuracy": 0.9393939393939394
+        },
+        "candidate_filter_recall": 0.8333333333333334,
+        "historical_parent_retrieval_recall": 0.6666666666666666,
+        "historical_parent_top1_accuracy": 0.6666666666666666,
+        "count_coverage": 0.19642857142857142,
+        "direct_parent_count_accuracy_when_known": 0.8181818181818182,
+        "by_category": {
+          "blocked_drain": {
+            "n": 5,
+            "positive": 0,
+            "negative": 5,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                5,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "flooding": {
+            "n": 7,
+            "positive": 0,
+            "negative": 7,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                7,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "pothole": {
+            "n": 16,
+            "positive": 3,
+            "negative": 13,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5,
+            "confusion_matrix": [
+              [
+                13,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "accuracy": 0.875
+          },
+          "illegal_dumping": {
+            "n": 3,
+            "positive": 0,
+            "negative": 3,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "streetlight_out": {
+            "n": 11,
+            "positive": 0,
+            "negative": 11,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "bad_odour": {
+            "n": 14,
+            "positive": 3,
+            "negative": 11,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                11,
+                0
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "accuracy": 1.0
+          }
+        },
+        "positive_recall_by_interval": {
+          "unknown": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          },
+          "<1 day": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          },
+          "1–7 days": {
+            "n": 1,
+            "positive": 1,
+            "negative": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "accuracy": 1.0
+          },
+          "8–30 days": {
+            "n": 5,
+            "positive": 5,
+            "negative": 0,
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "accuracy": 0.6
+          },
+          ">30 days": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null,
+            "confusion_matrix": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "accuracy": null
+          }
+        },
+        "status_counts": {
+          "insufficient_evidence": 50,
+          "no_recurrence_detected": 2,
+          "potential_recurrence": 4
+        },
+        "errors": [
+          {
+            "incident_id": "island-001-1",
+            "query_id": "PF-SYN-4eb93effce88cb2d",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-001-0",
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.387930795659723,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "island-007-1",
+            "query_id": "PF-SYN-aff8754d1238d630",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-007-0",
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.6724890993569895,
+            "candidate_recalled": true,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.957649338888888,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 44,
+              "distance": 52
+            }
+          }
+        ],
+        "cases": [
+          {
+            "incident_id": "island-001-0",
+            "query_id": "PF-SYN-c03987108976e334",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 41,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-001-1",
+            "query_id": "PF-SYN-4eb93effce88cb2d",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-001-0",
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.387930795659723,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "island-001-2",
+            "query_id": "PF-SYN-05628059568cc69b",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "island-005-0",
+            "query_id": "PF-SYN-4c71e0fe5a0cdd7c",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-005-1",
+            "query_id": "PF-SYN-d4f8fd72f3821cfd",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 27
+            }
+          },
+          {
+            "incident_id": "island-005-2",
+            "query_id": "PF-SYN-29ec8e49d1bdb8c0",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 24,
+              "not_resolved_before_report": 27
+            }
+          },
+          {
+            "incident_id": "island-006-0",
+            "query_id": "PF-SYN-3ed8c56cda09dfa0",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 25
+            }
+          },
+          {
+            "incident_id": "island-006-1",
+            "query_id": "PF-SYN-792799735e781fd7",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-006-2",
+            "query_id": "PF-SYN-b540b30e039f3a25",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 43,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-007-0",
+            "query_id": "PF-SYN-96a9954fdc33e1f9",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 39,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-007-1",
+            "query_id": "PF-SYN-aff8754d1238d630",
+            "category": "pothole",
+            "truth": true,
+            "parent": "island-007-0",
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.6724890993569895,
+            "candidate_recalled": true,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.957649338888888,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 44,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-007-2",
+            "query_id": "PF-SYN-f81401027de1bdfe",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 43,
+              "distance": 52
+            }
+          },
+          {
+            "incident_id": "island-008-0",
+            "query_id": "PF-SYN-5c9d927d84b871bb",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.48530209485455367,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "category_compatibility": 2,
+              "not_resolved_before_report": 22,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-008-1",
+            "query_id": "PF-SYN-9970cf60ebff8d15",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 14,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-008-2",
+            "query_id": "PF-SYN-56abf2f143d88870",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 18,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-014-0",
+            "query_id": "PF-SYN-e76adca978116802",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "island-014-1",
+            "query_id": "PF-SYN-49c10669c6b33fe6",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "no_recurrence_detected",
+            "score": 0.4366971204205651,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 5
+            }
+          },
+          {
+            "incident_id": "island-015-0",
+            "query_id": "PF-SYN-0534a1018ddce719",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 18,
+              "not_resolved_before_report": 21
+            }
+          },
+          {
+            "incident_id": "island-015-1",
+            "query_id": "PF-SYN-c7e53bbbdcb51c53",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 18,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-015-2",
+            "query_id": "PF-SYN-67fd64c4a334058a",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.34792688006580397,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 19,
+              "not_resolved_before_report": 29
+            }
+          },
+          {
+            "incident_id": "island-017-0",
+            "query_id": "PF-SYN-93a74792c561b8dc",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 20,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-017-1",
+            "query_id": "PF-SYN-1f5d988f776abf09",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "island-017-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.689091339927608,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "island-017-0",
+              "island-017-2"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": 2,
+            "true_direct_parent_count": 1,
+            "gap_days": 9.866627189849536,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 28,
+              "distance": 19,
+              "category_compatibility": 1
+            }
+          },
+          {
+            "incident_id": "island-017-2",
+            "query_id": "PF-SYN-7eb162f14806f804",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 22,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "island-034-0",
+            "query_id": "PF-SYN-29dc073e5820b3f2",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.3845354971313964,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 47,
+              "not_resolved_before_report": 31
+            }
+          },
+          {
+            "incident_id": "island-034-1",
+            "query_id": "PF-SYN-9bbc6cbc409ca8f2",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "island-034-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.771231182418294,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "island-034-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": 1,
+            "true_direct_parent_count": 1,
+            "gap_days": 8.552733942916667,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 38,
+              "distance": 49
+            }
+          },
+          {
+            "incident_id": "island-034-2",
+            "query_id": "PF-SYN-38eccb4db69f5eab",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "island-040-0",
+            "query_id": "PF-SYN-ac5d4e5763b664f4",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "island-040-1",
+            "query_id": "PF-SYN-2f1a25a829344e15",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 26
+            }
+          },
+          {
+            "incident_id": "island-040-2",
+            "query_id": "PF-SYN-9dc89e1a540e7d01",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "mainland-005-0",
+            "query_id": "PF-SYN-7a88f16259f8068e",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 20,
+              "not_resolved_before_report": 24
+            }
+          },
+          {
+            "incident_id": "mainland-005-1",
+            "query_id": "PF-SYN-a2d999bac146ed52",
+            "category": "pothole",
+            "truth": true,
+            "parent": "mainland-005-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.7154829349150162,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "mainland-005-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": 1,
+            "true_direct_parent_count": 1,
+            "gap_days": 5.135598743935185,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 22,
+              "category_compatibility": 1
+            }
+          },
+          {
+            "incident_id": "mainland-007-0",
+            "query_id": "PF-SYN-4721194bc8a4ae21",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 17,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-007-1",
+            "query_id": "PF-SYN-cd649aff445fdde1",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 14,
+              "not_resolved_before_report": 23
+            }
+          },
+          {
+            "incident_id": "mainland-018-0",
+            "query_id": "PF-SYN-4648bbe8f84ce7a9",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 32
+            }
+          },
+          {
+            "incident_id": "mainland-018-1",
+            "query_id": "PF-SYN-416aa7f6eafd3e7b",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.37531955950582024,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 49,
+              "not_resolved_before_report": 35
+            }
+          },
+          {
+            "incident_id": "mainland-018-2",
+            "query_id": "PF-SYN-5050127e4e385d03",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 37
+            }
+          },
+          {
+            "incident_id": "mainland-023-0",
+            "query_id": "PF-SYN-b54a31ba4ac8927e",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 50,
+              "not_resolved_before_report": 34
+            }
+          },
+          {
+            "incident_id": "mainland-023-1",
+            "query_id": "PF-SYN-11d012a7f19293c9",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 52,
+              "not_resolved_before_report": 36
+            }
+          },
+          {
+            "incident_id": "mainland-023-2",
+            "query_id": "PF-SYN-55a1541489953dd1",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 43,
+              "distance": 53
+            }
+          },
+          {
+            "incident_id": "mainland-024-0",
+            "query_id": "PF-SYN-c1ade98a0c3838a5",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 3
+            }
+          },
+          {
+            "incident_id": "mainland-024-1",
+            "query_id": "PF-SYN-8f188e729696dc6c",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 6
+            }
+          },
+          {
+            "incident_id": "mainland-024-2",
+            "query_id": "PF-SYN-ca8c536607298d47",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 7,
+              "distance": 10
+            }
+          },
+          {
+            "incident_id": "mainland-034-0",
+            "query_id": "PF-SYN-7d165228b589717e",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 12,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-034-1",
+            "query_id": "PF-SYN-f7ba19f9802a63cc",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 6,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-034-2",
+            "query_id": "PF-SYN-5fe927502d28a2a8",
+            "category": "flooding",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 8,
+              "distance": 10
+            }
+          },
+          {
+            "incident_id": "mainland-035-0",
+            "query_id": "PF-SYN-f6496cdefca54576",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 1
+            }
+          },
+          {
+            "incident_id": "mainland-035-1",
+            "query_id": "PF-SYN-df9967265c366f5c",
+            "category": "illegal_dumping",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {}
+          },
+          {
+            "incident_id": "mainland-035-2",
+            "query_id": "PF-SYN-a8e50e05f1b7bd1e",
+            "category": "streetlight_out",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "not_resolved_before_report": 8,
+              "distance": 2
+            }
+          },
+          {
+            "incident_id": "mainland-036-0",
+            "query_id": "PF-SYN-a460cf44a7674726",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 38,
+              "not_resolved_before_report": 30
+            }
+          },
+          {
+            "incident_id": "mainland-036-1",
+            "query_id": "PF-SYN-d0ef1299250b1c5a",
+            "category": "blocked_drain",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 45,
+              "not_resolved_before_report": 31
+            }
+          },
+          {
+            "incident_id": "mainland-036-2",
+            "query_id": "PF-SYN-644d852cba3696cc",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "distance": 37,
+              "not_resolved_before_report": 28
+            }
+          },
+          {
+            "incident_id": "mainland-039-0",
+            "query_id": "PF-SYN-1641d960dba0bdec",
+            "category": "bad_odour",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": 0.477698729121561,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": 0,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 23,
+              "category_compatibility": 2
+            }
+          },
+          {
+            "incident_id": "mainland-039-1",
+            "query_id": "PF-SYN-d4ec05953ff09d13",
+            "category": "bad_odour",
+            "truth": true,
+            "parent": "mainland-039-0",
+            "predicted": true,
+            "status": "potential_recurrence",
+            "score": 0.792703688570507,
+            "candidate_recalled": true,
+            "retrieved_incidents": [
+              "mainland-039-0"
+            ],
+            "parent_retrieved": true,
+            "parent_top1": true,
+            "predicted_distinct_count": 1,
+            "true_direct_parent_count": 1,
+            "gap_days": 7.1264783436805565,
+            "challenge": true,
+            "excluded": {
+              "distance": 28,
+              "not_resolved_before_report": 22,
+              "category_compatibility": 3
+            }
+          },
+          {
+            "incident_id": "mainland-040-0",
+            "query_id": "PF-SYN-66edef302fa80808",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 11,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-040-1",
+            "query_id": "PF-SYN-440b71a6fba13732",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 9,
+              "distance": 11
+            }
+          },
+          {
+            "incident_id": "mainland-040-2",
+            "query_id": "PF-SYN-c86022c4b4da9f04",
+            "category": "pothole",
+            "truth": false,
+            "parent": null,
+            "predicted": false,
+            "status": "insufficient_evidence",
+            "score": null,
+            "candidate_recalled": false,
+            "retrieved_incidents": [],
+            "parent_retrieved": false,
+            "parent_top1": false,
+            "predicted_distinct_count": null,
+            "true_direct_parent_count": 0,
+            "gap_days": null,
+            "challenge": false,
+            "excluded": {
+              "not_resolved_before_report": 13,
+              "distance": 11
+            }
+          }
+        ]
+      }
+    }
+  }
+}

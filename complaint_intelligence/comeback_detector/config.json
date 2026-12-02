@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "threshold": 0.68,
+  "min_semantic": 0.36,
+  "min_compatibility": 0.4,
+  "short_gap_days": 1.0,
+  "weights": {
+    "semantic": 0.5,
+    "spatial": 0.3,
+    "compatibility": 0.15,
+    "recency": 0.05
+  },
+  "asset_bonus": 0.12,
+  "asset_max_distance_m": 250,
+  "categories": {
+    "blocked_drain": {
+      "radius_m": 100,
+      "max_days": 365
+    },
+    "flooding": {
+      "radius_m": 180,
+      "max_days": 365
+    },
+    "pothole": {
+      "radius_m": 55,
+      "max_days": 365
+    },
+    "illegal_dumping": {
+      "radius_m": 100,
+      "max_days": 180
+    },
+    "streetlight_out": {
+      "radius_m": 40,
+      "max_days": 365
+    },
+    "bad_odour": {
+      "radius_m": 120,
+      "max_days": 180
+    }
+  },
+  "threshold_grid": [
+    0.58,
+    0.63,
+    0.68,
+    0.73,
+    0.78,
+    0.83
+  ]
+}

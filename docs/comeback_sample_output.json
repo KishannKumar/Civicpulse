@@ -1,0 +1,80 @@
+{
+  "complaint_id": "DEMO-NEW",
+  "recurrence_status": "potential_recurrence",
+  "matching_score": 0.9996355538716164,
+  "score_type": "heuristic_evidence_index_not_probability",
+  "previous_incident_candidates": [
+    {
+      "incident_id": "DEMO-I1",
+      "representative_complaint_id": "DEMO-OLD",
+      "matching_score": 0.9996355538716164,
+      "decision": "potential_recurrence",
+      "previous_resolution_time": "2026-11-12T00:00:00+00:00",
+      "days_since_resolution": 13.0,
+      "geographical_distance_m": 0.0,
+      "semantic_similarity": 0.7627700713964739,
+      "category_compatibility": 1.0,
+      "asset_match": "same_verified_asset",
+      "category": "blocked_drain",
+      "factor_scores": {
+        "semantic": 0.7627700713964739,
+        "spatial": 1.0,
+        "compatibility": 1.0,
+        "recency": 0.9650103634675903
+      },
+      "supporting_factors": [
+        "Description cosine similarity: 0.763",
+        "Reported locations: 0.0 m apart",
+        "Elapsed after latest known closure: 13.00 days",
+        "Category compatibility: 1.00",
+        "Asset identity: same_verified_asset"
+      ],
+      "warnings": [
+        "Reported closure does not establish repair effectiveness."
+      ]
+    }
+  ],
+  "previous_resolution_time": "2026-11-12T00:00:00+00:00",
+  "days_since_resolution": 13.0,
+  "geographical_distance_m": 0.0,
+  "semantic_similarity": 0.7627700713964739,
+  "category_compatibility": 1.0,
+  "potential_recurrence_count": 1,
+  "known_matching_incident_count": 1,
+  "unidentified_matching_record_count": 0,
+  "supporting_factors": [
+    "Description cosine similarity: 0.763",
+    "Reported locations: 0.0 m apart",
+    "Elapsed after latest known closure: 13.00 days",
+    "Category compatibility: 1.00",
+    "Asset identity: same_verified_asset"
+  ],
+  "warnings": [
+    "Potential matches are not confirmed common causes or repair failures."
+  ],
+  "recommended_investigation": [
+    "Inspect the exact drain segment, upstream obstructions and previous clearance records.",
+    "Verify incident identity, closure and repair evidence before changing any records."
+  ],
+  "review_required": true,
+  "model_or_algorithm_version": "1.0.0",
+  "embedding_model": "lexical_smoke_only",
+  "threshold": 0.68,
+  "excluded": {},
+  "eligible_record_ids": [
+    "DEMO-OLD"
+  ],
+  "history_records": [
+    {
+      "complaint_id": "DEMO-OLD",
+      "description": "The roadside drain is blocked by leaves and water cannot flow.",
+      "category": "blocked_drain",
+      "latitude": 5.41574,
+      "longitude": 100.33428,
+      "created_at": "2026-11-10T00:00:00+00:00",
+      "status": "resolved",
+      "resolved_at": "2026-11-12T00:00:00+00:00",
+      "data_origin": "synthetic"
+    }
+  ]
+}

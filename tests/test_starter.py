@@ -7,12 +7,15 @@ from analytics.priority import priority_score
 def test_health():
     assert TestClient(app).get('/api/health').json()['ai_ready'] is False
 
-def test_sample_records():
+def test_complaints_require_authentication():
     response = TestClient(app).get('/api/complaints')
-    assert response.status_code == 200
-    assert len(response.json()) == 7
-    assert all(r['data_origin']=='synthetic' for r in response.json())
-    assert 'ground_truth_incident_id' not in response.json()[0]
+    assert response.status_code == 401
+
+
+def test_intelligence_requires_authentication():
+    client = TestClient(app)
+    assert client.get('/api/intelligence/hotspots').status_code == 401
+    assert client.get('/api/intelligence/complaints/00000000-0000-0000-0000-000000000001').status_code == 401
 
 def test_distance():
     assert distance_m(5,100,5,100)==0

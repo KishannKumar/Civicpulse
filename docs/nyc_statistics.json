@@ -1,0 +1,245 @@
+{
+  "records": 6941,
+  "duplicate_ids": 0,
+  "created_min": "2025-12-01T00:01:57+00:00",
+  "created_max": "2026-03-03T16:35:56+00:00",
+  "borough_counts": {
+    "BROOKLYN": 6941
+  },
+  "valid_coordinates": 5731,
+  "closed_status": 6603,
+  "valid_closed_durations": 6603,
+  "not_marked_closed": 338,
+  "ambiguous_catch_basin_or_flooding": 287,
+  "categories": {
+    "bad_odour": {
+      "n": 93,
+      "with_coordinates": 92,
+      "not_marked_closed": 3,
+      "closure_days": {
+        "n": 90,
+        "p25": 0.051,
+        "median": 0.0903,
+        "p75": 0.1439,
+        "p90": 0.2522
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 92,
+        "reports_with_prior": 7,
+        "fraction": 0.0761,
+        "nearest_distance_m": {
+          "n": 7,
+          "p25": 0.0,
+          "median": 59.4013,
+          "p75": 71.1169,
+          "p90": 146.3957
+        },
+        "associated_gap_hours": {
+          "n": 7,
+          "p25": 0.725,
+          "median": 3.55,
+          "p75": 25.1,
+          "p90": 45.86
+        }
+      }
+    },
+    "blocked_drain": {
+      "n": 337,
+      "with_coordinates": 334,
+      "not_marked_closed": 6,
+      "closure_days": {
+        "n": 331,
+        "p25": 0.5979,
+        "median": 0.9722,
+        "p75": 2.8337,
+        "p90": 9.466
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 334,
+        "reports_with_prior": 48,
+        "fraction": 0.1437,
+        "nearest_distance_m": {
+          "n": 48,
+          "p25": 0.0,
+          "median": 69.7446,
+          "p75": 162.8458,
+          "p90": 231.8895
+        },
+        "associated_gap_hours": {
+          "n": 48,
+          "p25": 0.1,
+          "median": 21.7,
+          "p75": 60.295,
+          "p90": 126.26
+        }
+      }
+    },
+    "flooding": {
+      "n": 203,
+      "with_coordinates": 199,
+      "not_marked_closed": 8,
+      "closure_days": {
+        "n": 195,
+        "p25": 0.0424,
+        "median": 0.2625,
+        "p75": 0.9125,
+        "p90": 2.5204
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 199,
+        "reports_with_prior": 42,
+        "fraction": 0.2111,
+        "nearest_distance_m": {
+          "n": 42,
+          "p25": 0.0,
+          "median": 0.0,
+          "p75": 19.3775,
+          "p90": 66.3568
+        },
+        "associated_gap_hours": {
+          "n": 42,
+          "p25": 0.7267,
+          "median": 19.975,
+          "p75": 92.9281,
+          "p90": 122.0539
+        }
+      }
+    },
+    "illegal_dumping": {
+      "n": 2153,
+      "with_coordinates": 2130,
+      "not_marked_closed": 12,
+      "closure_days": {
+        "n": 2141,
+        "p25": 1.6302,
+        "median": 3.0694,
+        "p75": 5.8372,
+        "p90": 9.9596
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 2130,
+        "reports_with_prior": 680,
+        "fraction": 0.3192,
+        "nearest_distance_m": {
+          "n": 680,
+          "p25": 0.0,
+          "median": 90.4241,
+          "p75": 173.4304,
+          "p90": 219.962
+        },
+        "associated_gap_hours": {
+          "n": 680,
+          "p25": 21.3929,
+          "median": 64.9897,
+          "p75": 116.7566,
+          "p90": 146.8398
+        }
+      }
+    },
+    "pothole": {
+      "n": 2391,
+      "with_coordinates": 1239,
+      "not_marked_closed": 160,
+      "closure_days": {
+        "n": 2231,
+        "p25": 0.7936,
+        "median": 0.9453,
+        "p75": 1.7716,
+        "p90": 4.8691
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 1239,
+        "reports_with_prior": 403,
+        "fraction": 0.3253,
+        "nearest_distance_m": {
+          "n": 403,
+          "p25": 0.0,
+          "median": 63.8517,
+          "p75": 151.3388,
+          "p90": 213.9153
+        },
+        "associated_gap_hours": {
+          "n": 403,
+          "p25": 0.0587,
+          "median": 25.9992,
+          "p75": 95.5383,
+          "p90": 136.7767
+        }
+      }
+    },
+    "streetlight_out": {
+      "n": 1764,
+      "with_coordinates": 1737,
+      "not_marked_closed": 149,
+      "closure_days": {
+        "n": 1615,
+        "p25": 9.6188,
+        "median": 9.834,
+        "p75": 10.1351,
+        "p90": 54.7474
+      },
+      "nearby_prior_same_category_250m_7d": {
+        "eligible_reports": 1737,
+        "reports_with_prior": 422,
+        "fraction": 0.2429,
+        "nearest_distance_m": {
+          "n": 422,
+          "p25": 0.0,
+          "median": 111.8696,
+          "p75": 194.7925,
+          "p90": 237.2723
+        },
+        "associated_gap_hours": {
+          "n": 422,
+          "p25": 0.3417,
+          "median": 37.3,
+          "p75": 94.2417,
+          "p90": 134.7133
+        }
+      }
+    }
+  },
+  "monthly_counts": {
+    "2025-12": {
+      "bad_odour": 34,
+      "blocked_drain": 180,
+      "flooding": 98,
+      "illegal_dumping": 735,
+      "pothole": 608,
+      "streetlight_out": 609
+    },
+    "2026-01": {
+      "bad_odour": 30,
+      "blocked_drain": 71,
+      "flooding": 35,
+      "illegal_dumping": 709,
+      "pothole": 588,
+      "streetlight_out": 631
+    },
+    "2026-02": {
+      "bad_odour": 25,
+      "blocked_drain": 76,
+      "flooding": 55,
+      "illegal_dumping": 617,
+      "pothole": 973,
+      "streetlight_out": 458
+    },
+    "2026-03": {
+      "bad_odour": 4,
+      "blocked_drain": 10,
+      "flooding": 15,
+      "illegal_dumping": 92,
+      "pothole": 222,
+      "streetlight_out": 66
+    }
+  },
+  "limitations": [
+    "Selected Brooklyn records only; category counts are not representative incidence rates.",
+    "March is partial; no annual trend inference.",
+    "Coordinate missingness and address geocoding can bias spatial estimates.",
+    "Nearby prior same-category reports do not prove a shared incident or recurrence.",
+    "Recorded closure is administrative, not a verified repair or urgency label.",
+    "Catch basin clogged/flooding is ambiguous; no automatic relabeling without evidence.",
+    "Input timestamps are used as supplied; source timezone normalization is not independently verified."
+  ]
+}

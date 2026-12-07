@@ -1,0 +1,29 @@
+{
+  "records": 600,
+  "seed": 20261208,
+  "as_of": "2026-12-08T00:00:00+08:00",
+  "regions": {
+    "island": 300,
+    "mainland": 300
+  },
+  "categories": {
+    "illegal_dumping": 141,
+    "pothole": 148,
+    "streetlight_out": 125,
+    "flooding": 55,
+    "blocked_drain": 64,
+    "bad_odour": 67
+  },
+  "statuses": {
+    "resolved": 540,
+    "submitted": 60
+  },
+  "simulated_nearby_reports": 147,
+  "limitations": [
+    "Synthetic only; approximate town anchors not verified against roads or council polygons.",
+    "Category weights are 50% uniform and 50% selected Brooklyn frequencies, not measured Penang frequencies.",
+    "Nearby report fractions, spatial and time quantiles guide simulation; not confirmed incident or recurrence labels.",
+    "Closure times use NYC quantiles as a proxy, not verified repair durations.",
+    "Never mix with existing training/test datasets or live complaint records."
+  ]
+}

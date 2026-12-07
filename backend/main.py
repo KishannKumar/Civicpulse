@@ -43,6 +43,9 @@ app = FastAPI(
 
 app.include_router(auth_router)
 
+from backend.ai_routes import router as intelligence_router
+app.include_router(intelligence_router)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

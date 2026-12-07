@@ -161,3 +161,13 @@ export async function updateComplaintStatus(complaintId, status) {
     }
   );
 }
+
+
+// CIVICPULSE OFFICER INTELLIGENCE
+export async function fetchComplaintIntelligence(complaintId, signal) {
+  return apiRequest(`/api/intelligence/complaints/${encodeURIComponent(complaintId)}`, { signal });
+}
+
+export async function fetchCivicHotspots(windowDays = 30, signal) {
+  return apiRequest(`/api/intelligence/hotspots?window_days=${encodeURIComponent(windowDays)}`, { signal });
+}

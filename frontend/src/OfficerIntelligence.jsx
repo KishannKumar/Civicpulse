@@ -1,0 +1,125 @@
+import React, { useEffect, useState, useRef } from 'react';
+import { fetchComplaintIntelligence, fetchCivicHotspots } from './api';
+import './officer-intelligence.css';
+
+const asList = value => Array.isArray(value) ? value : [];
+const label = value => typeof value === 'string' && value ? value.replaceAll('_', ' ') : 'Not available';
+const number = (value, digits = 1) => typeof value === 'number' && Number.isFinite(value) ? value.toFixed(digits) : 'Not available';
+const score = (value, max = 1) => typeof value === 'number' && Number.isFinite(value) ? `${value.toFixed(max === 1 ? 3 : 1)}/${max}` : 'Not available';
+const formatTime = value => value && !Number.isNaN(new Date(value).getTime()) ? new Date(value).toLocaleString() : 'Not available';
+function Notes({ values }) {
+  const notes = asList(values).filter(v => typeof v === 'string' && v);
+  return notes.length ? <ul className="cp-ai-notes">{notes.map((v,i) => <li key={i}>{v}</li>)}</ul> : null;
+}
+function Advice({ title, value }) {
+  if (typeof value === 'string' && value) return <p><b>{title}: </b>{value}</p>;
+  if (Array.isArray(value) && value.length) return <><b>{title}</b><Notes values={value}/></>;
+  return null;
+}
+function Status({ value, reason }) {
+  return <><span className="cp-ai-status">{label(value)}</span>{typeof reason === 'string' && <p>{reason}</p>}</>;
+}
+function Panel({ title, children }) {
+  return <section className="cp-ai-panel"><h4>{title}</h4>{children}</section>;
+}
+// Abort in-flight reads on unmount. Never persist officer-only results in browser storage.
+function useAnalysis(request) {
+  const [state, setState] = useState({ data: null, loading: false, error: '' });
+  const controller = useRef(null);
+  useEffect(() => () => controller.current?.abort(), []);
+  async function run(...args) {
+    controller.current?.abort();
+    const active = new AbortController();
+    controller.current = active;
+    setState({ data: null, loading: true, error: '' });
+    try {
+      const data = await request(...args, active.signal);
+      if (!active.signal.aborted) setState({ data, loading: false, error: '' });
+    } catch (error) {
+      if (!active.signal.aborted) setState({ data: null, loading: false, error: error.message || 'Analysis unavailable.' });
+    }
+  }
+  return { ...state, run };
+}
+function Pattern({ data }) {
+  if (!data) return <Panel title="Complaint Pattern Finder"><p>No result returned.</p></Panel>;
+  const matches = asList(data.related_complaints);
+  return <Panel title="Complaint Pattern Finder">
+    <Status value={data.status} reason={data.reason}/>
+    {matches.length ? <><p>{matches.length} potential related report(s). Scores are not probabilities.</p><div className="cp-ai-list">{matches.map((m,i) => <div className="cp-ai-item" key={m.complaint?.complaint_id || i}>
+      <b>{label(m.complaint?.category)}</b><p>{m.complaint?.description || 'Description unavailable'}</p>
+      <div className="cp-ai-metrics"><span>Match: {score(m.matching_score)}</span><span>Distance: {number(m.matching_factors?.distance_m)} m</span><span>Gap: {number(m.matching_factors?.hours_apart)} h</span></div>
+      <small>Reference: {m.complaint?.complaint_id || 'Not available'}</small><Notes values={m.explanation}/>
+    </div>)}</div></> : <p>No potential matches returned. This does not rule out a relationship.</p>}
+    <Notes values={data.warnings}/>
+  </Panel>;
+}
+function RootCause({ data }) {
+  if (!data) return <Panel title="Root-Cause Detective"><p>No result returned.</p></Panel>;
+  const hypotheses = asList(data.hypotheses);
+  return <Panel title="Root-Cause Detective">
+    <Status value={data.status} reason={data.reason}/>
+    <p>Possible causes only — officer inspection required.</p>
+    {hypotheses.length ? <div className="cp-ai-list">{hypotheses.map((h,i) => <div className="cp-ai-item" key={h.scenario_id || i}>
+      <div className="cp-ai-row"><b>{i+1}. {h.root_cause || 'Possible cause'}</b><span className="cp-ai-score">{score(h.matching_score,100)}</span></div>
+      <Advice title="Recommended investigation" value={h.recommended_investigation}/><Advice title="Recommended actions" value={h.recommended_actions}/>
+      <Advice title="Department to verify" value={h.responsible_department}/>
+      <Advice title="Inspection evidence still needed" value={h.missing_evidence?.inspection_not_verified}/>
+      <Advice title="Severity indicators to check" value={h.severity_indicators_to_check}/>
+    </div>)}</div> : <p>No ranked hypotheses returned.</p>}
+    <Notes values={data.warnings}/><Advice title="Next step" value={data.next_step}/>
+  </Panel>;
+}
+function Comeback({ data }) {
+  if (!data) return <Panel title="Problem Comeback Detector"><p>No result returned.</p></Panel>;
+  const candidates = asList(data.previous_incident_candidates);
+  return <Panel title="Problem Comeback Detector">
+    <Status value={data.recurrence_status || data.status} reason={data.reason}/>
+    {candidates.length ? <div className="cp-ai-list">{candidates.map((m,i) => <div className="cp-ai-item" key={m.representative_complaint_id || i}>
+      <div className="cp-ai-row"><b>{label(m.category)}</b><span className="cp-ai-score">{score(m.matching_score)}</span></div>
+      <p>{label(m.decision)}</p><p>Recorded closure: {formatTime(m.previous_resolution_time)}</p>
+      <div className="cp-ai-metrics"><span>Days since closure: {number(m.days_since_resolution)}</span><span>Distance: {number(m.geographical_distance_m)} m</span></div>
+      <small>Reference: {m.representative_complaint_id || 'Not available'}</small><Notes values={m.supporting_factors}/>
+    </div>)}</div> : <p>No previous incident candidates returned.</p>}
+    <Advice title="Recommended investigation" value={data.recommended_investigation}/><Notes values={data.warnings}/>
+    <p>Potential recurrence is not proof of a failed repair.</p>
+  </Panel>;
+}
+export function ComplaintIntelligence({ record }) {
+  const { data, loading, error, run } = useAnalysis(fetchComplaintIntelligence);
+  const live = ['resident_submission','municipal_record'].includes(record.data_origin);
+  const hasLocation = record.latitude != null && record.longitude != null;
+  if (!live || record.status === 'rejected') return null;
+  return <div className="cp-ai-wrap">
+    <div className="cp-ai-row"><div><h3>Complaint intelligence</h3><p>AI decision support · officer verification required</p></div><button type="button" className="cp-ai-button" disabled={loading} onClick={() => run(record.complaint_id)}>{loading ? 'Analysing…' : data ? 'Analyse again' : 'Analyse Complaint'}</button></div>
+    {!hasLocation && <p className="cp-ai-notice">Location is missing. Pattern and recurrence matching require coordinates.</p>}
+    {loading && <p role="status">Running the AI modules. First analysis may need to load the models.</p>}
+    {error && <p role="alert" className="cp-ai-error">{error} Try again or check the backend terminal.</p>}
+    {data && (data.status === 'not_applicable' ? <p>{data.reason}</p> : <>
+      <div className="cp-ai-grid"><Pattern data={data.pattern_finder}/><RootCause data={data.root_cause}/><Comeback data={data.comeback_detector}/></div>
+      <Notes values={data.limitations}/>
+    </>)}
+  </div>;
+}
+export function CivicRiskRadar() {
+  const [days, setDays] = useState(30);
+  const { data, loading, error, run } = useAnalysis(fetchCivicHotspots);
+  const hotspots = asList(data?.hotspots);
+  return <section className="cp-ai-wrap cp-ai-radar">
+    <div className="cp-ai-row"><div><h3>Civic Risk Radar</h3><p>Observed complaint concentrations · DBSCAN</p></div><div className="cp-ai-controls"><label>Window <select value={days} disabled={loading} onChange={e => setDays(Number(e.target.value))}>{[7,30,90,365].map(n => <option key={n} value={n}>{n} days</option>)}</select></label><button type="button" className="cp-ai-button" disabled={loading} onClick={() => run(days)}>{loading ? 'Scanning…' : 'Scan Hotspots'}</button></div></div>
+    {!data && !loading && !error && <p>Scan live complaint records for geographical hotspots. Synthetic demonstration records are excluded.</p>}
+    {loading && <p role="status">Scanning complaint locations…</p>}
+    {error && <p role="alert" className="cp-ai-error">{error}</p>}
+    {data && <>
+      <p>Results for {data.window_days} days · as of {formatTime(data.as_of)}{data.window_days !== days ? ' (scan again to apply selected window)' : ''}</p>
+      <div className="cp-ai-summary">{[['Eligible reports', data.eligible_reports], ['Hotspots',data.hotspot_count], ['Isolated reports',data.isolated_reports], ['Invalid / missing data',data.excluded?.invalid_or_missing_fields ?? 0]].map(([name,value]) => <div key={name}><strong>{value ?? '—'}</strong><span>{name}</span></div>)}</div>
+      {!hotspots.length && <p>No hotspots found in this scan. At least {data.min_samples ?? 3} nearby eligible reports are required; missing locations are excluded.</p>}
+      <div className="cp-ai-grid">{hotspots.map(h => <div key={h.hotspot_id} className="cp-ai-item"><div className="cp-ai-row"><b>{h.region === 'island' ? 'Penang Island' : h.region === 'mainland' ? 'Penang Mainland' : 'Unassigned region'}</b><span className="cp-ai-score">{score(h.attention_score,100)} · {label(h.attention_level)}</span></div>
+        <p>{h.report_count} reports · {h.active_count} active · {h.recent_count} recent</p><p>Dominant: {asList(h.dominant_categories).map(label).join(', ') || 'Not available'}</p>
+        <p>Center: {number(h.center?.latitude,5)}, {number(h.center?.longitude,5)}</p><small>Source: {label(h.data_origin)} · {h.hotspot_id}</small>
+        <details><summary>Complaint references and category counts</summary><ul>{Object.entries(h.category_counts || {}).map(([k,v]) => <li key={k}>{label(k)}: {v}</li>)}</ul><ul>{asList(h.complaint_ids).map(id => <li key={id}>{id}</li>)}</ul></details>
+      </div>)}</div>
+      <Notes values={data.limitations}/>
+    </>}
+  </section>;
+}

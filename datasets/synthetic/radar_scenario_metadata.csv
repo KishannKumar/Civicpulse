@@ -1,0 +1,601 @@
+complaint_id,town_anchor,simulated_nearby_report
+13b1311b-a49d-50cf-95c4-5d4fc0897fc1,Bayan Lepas,False
+0d46c759-5b56-53e0-846e-4ce4f53ec60d,Bayan Lepas,False
+559260b8-411c-5fb3-88d2-ca0389473893,Air Itam,False
+1316e968-3df2-53c4-9635-cdcb22f818b6,Air Itam,True
+fa33b435-bbf3-502f-8975-906e212e0bd5,Bayan Lepas,True
+efe51356-1f1b-5ace-bc5f-7f6f01fffc34,Bayan Lepas,False
+46f0bae1-871a-5639-94ef-80bbbf93ae73,Bayan Lepas,True
+43f9df4f-caba-5a3e-a99d-3c3451ff7df3,George Town,False
+ec08a48e-840e-5386-96b0-3a6ed365b171,George Town,True
+67e15df0-f13a-558d-9f18-5cd7fa2d069d,Bayan Lepas,True
+664fc1a1-c607-57c5-a965-c45b68f1bfbf,Bayan Lepas,True
+9adbe9db-955e-5231-a38f-9d5383a49c3d,George Town,False
+453b481a-a296-5e82-a92a-e8d8b7e5f077,Air Itam,False
+421aac7c-32d5-5ad3-b8cf-a70d9b5d14e5,Air Itam,False
+0dd30dfa-f7b4-57c1-890c-a4065a635709,Air Itam,False
+2af9f036-c9ef-537a-bf45-2d75867c6127,Bayan Lepas,False
+9d174f7a-2efb-5049-a0b8-7131c7a7e46c,George Town,False
+92e2fe50-2cb6-569e-9215-7ff0d067a927,Bayan Lepas,False
+c4f45eec-4d24-5225-a237-3eb42607405c,Bayan Lepas,True
+e2c827c1-0d72-57de-bb92-789b7ff16061,George Town,False
+f44fdec8-7576-5405-ae84-5b5a5e36b2f0,Bayan Lepas,True
+776dd4d7-8313-5220-ab99-c0ffeb209cc4,Bayan Lepas,False
+0f54e333-84b4-5617-87df-b12b918ad6e2,George Town,False
+898d293f-e6ef-5f04-b8e4-34dcce358de1,Bayan Lepas,False
+aaa083b8-0977-5fe8-8c78-afe3103d9992,George Town,False
+2d8253a6-0596-574c-b92d-fcbe1d9797c8,Bayan Lepas,False
+26b5b049-a547-5bcc-9816-182f656dfc08,Bayan Lepas,False
+5b45fb14-1d07-5c98-84c9-c18b8a7e93b7,George Town,False
+413d7d3f-9479-5ce3-b481-9bfb7ac8ba3c,George Town,False
+b2d123f6-34e5-5589-88f0-20555f06a54f,Air Itam,False
+470e5b53-403e-5984-bae6-3912fcce24f6,George Town,False
+81f083e9-68c4-592c-be52-50e0bb3af543,Air Itam,False
+bfd3e8d9-326e-55db-be47-f8865d3516b8,Bayan Lepas,True
+7052fcea-5b60-53ec-8469-eb583969c78c,Bayan Lepas,True
+4a71be87-5153-59c4-ae36-b6db9075a23c,George Town,True
+c475974b-f62d-535f-8ba7-7b25107770f1,Air Itam,False
+3f8eeb16-406d-566e-a00e-7cfdecafbe98,Bayan Lepas,False
+4d696b92-22f5-536d-9a4e-c9865d055c66,George Town,False
+e63d0cd7-6a21-5fce-a552-2f3cfc372970,George Town,False
+21606baf-5cdd-5634-8f2c-0bf231e12161,George Town,False
+5423e740-53c3-54b6-a419-2897d42a99f5,Air Itam,False
+ef846c69-f51b-5956-8cd3-21b2185fe313,George Town,False
+276ab903-97f2-59a6-a365-e4975066bee0,Bayan Lepas,True
+cef2df3d-f836-5223-85bd-3dcd03d076c9,Air Itam,False
+5d8f832b-54f4-5ccc-b90a-0888317ebc6b,George Town,True
+742ce8d9-03e2-5a74-9813-cb19d030baa3,George Town,False
+1aeafbc1-0883-5d3c-9f51-d0941f36c989,Air Itam,False
+b3b4dcb8-1058-5c0e-835c-7ff41e5e9c4a,George Town,False
+c4032b0b-49cf-5911-bdb1-f379d4458331,George Town,False
+c59c2e64-9439-5db3-8c40-9735a10019d8,Air Itam,False
+cc9abec8-d256-520f-9719-a4641635691a,Air Itam,False
+6435a03a-5c88-540c-b2ca-bebd9783596b,Bayan Lepas,False
+685862cd-b775-5ea5-85f6-bf7c79835dee,George Town,False
+5fc06534-f6a7-5b35-8062-7b39224709f6,George Town,False
+15fa61ad-b6cb-596c-a84c-e826b2ed9a3c,Air Itam,False
+b4760022-5fdf-5bef-bcf3-976698b30da7,Air Itam,False
+7bb98b31-7b6a-5e00-abb4-1998346a9077,Bayan Lepas,True
+aeb6a9ad-709d-54b8-a1f8-4695b0175cb4,Bayan Lepas,False
+03da8a63-c181-5c3d-9c67-ebf870c1237c,Air Itam,False
+1584040b-0407-5b9b-b231-bcab63f0c32e,George Town,False
+5dac18cd-1fac-536c-9c23-022167a412c9,Bayan Lepas,False
+333c2875-5ca0-51f3-bd2d-8afe6cbbb7cd,Air Itam,False
+88386199-ecad-518d-bc25-4c968e6c52c8,George Town,False
+e1388770-b576-51c6-b574-b09874803ff5,Bayan Lepas,False
+a32ec5b1-ea3e-5e62-8707-d8772ed6509e,Air Itam,False
+779bf5f2-7d84-5d86-9d86-4416b7d81770,Air Itam,False
+1a6c1db5-956a-5be7-b2f0-e3684c0b3eee,Bayan Lepas,False
+e4ede42a-4aa7-57c1-9ddb-d1ef5cb2526b,Air Itam,False
+c66678ea-4086-5a46-bee4-3884859e9de6,Bayan Lepas,False
+00b36e27-db36-5bbd-8bd4-8e99e7d08966,Air Itam,False
+be2165ac-94e3-5fff-8c3c-d0d17f7b5212,George Town,True
+5dbd9368-da00-5cd6-a4a5-b00cb4c86469,George Town,False
+5ff83e48-c880-5e86-8123-13f52b98cded,Bayan Lepas,True
+9e5ffc51-08be-5aa6-a2d7-0d2399aec949,Bayan Lepas,False
+4a043ff4-750c-5edd-9d8b-8a90b53305a8,George Town,False
+b1ba15db-f29c-5f93-971e-f73ece27461d,George Town,False
+56f985d1-7580-5d7a-8d45-b39bfa63b38f,Bayan Lepas,True
+dd19f080-558e-50f6-afd3-96bc1dbbf919,Air Itam,False
+ac6e4615-2872-512e-ad70-da033a0237cc,Air Itam,False
+0eee09a7-640a-5e9c-bba9-736ccd5b0b03,Air Itam,False
+b3e93d67-b52e-5da0-8c15-702737627bba,Bayan Lepas,False
+2468b23f-e84b-56f0-8701-cb2e86917975,George Town,False
+f287eb6d-d852-5664-be6e-8d8dc10b311d,Air Itam,False
+a3241512-20d4-5b61-968c-a5942b9e1c49,George Town,False
+5991c6f1-4185-58d8-b5b2-aa987a808d8d,George Town,False
+9a313e2b-31a7-5fd9-8c81-eeed55de00d3,George Town,False
+abc2302e-7b9b-5b0c-b536-6647c20a11f7,Bayan Lepas,True
+7b2bafd8-1f0c-51db-aa7e-8e5a7d17d0b4,Air Itam,False
+9f2ead52-a4c4-5e01-91e1-7628d3fc2369,Bayan Lepas,False
+7e545dfd-0d87-51ea-a4a1-ebf2b0a093f3,Air Itam,False
+b1f9f366-9414-5478-98d1-9a7ff6f40db1,Bayan Lepas,False
+ac64b25a-a249-51e6-bee4-a8d2eda07d22,George Town,False
+c3a6e223-fc95-55cc-be5f-9ddc610c6bda,George Town,False
+6d6af634-b5cc-5d4e-b8ff-8fa16f01f364,Air Itam,True
+d35a920f-1ef4-5f95-bf85-a14fe342c7d1,George Town,False
+1073a624-3b85-5ad2-b5a0-235bb62648bf,Bayan Lepas,False
+68fe536a-97e5-5dea-88a3-f3f524d8d152,George Town,False
+b31a5eae-ee94-5ad7-b718-47749af688ab,George Town,True
+be983f2d-768c-5e75-a36b-b1d2e3e2106c,Bayan Lepas,False
+2155902f-c512-50fc-baaa-660f7b8e57bb,Bayan Lepas,False
+72208592-43dd-572b-addb-4b331f0b55f8,George Town,False
+41b61efb-03d3-5fe0-b08c-0444ea00ceef,George Town,False
+197881e3-64bd-5e6a-810a-ee7f11e7da1a,George Town,False
+acd519c6-99ed-5a0a-a1b5-936d3e7fa07d,Bayan Lepas,False
+6156eb9e-1028-5ee3-8395-a7414d63a4e2,George Town,True
+adce2f91-e4fa-57e1-b8a2-c2a593092425,Air Itam,False
+e80f0693-e747-5fab-8dae-ba7b261abd3f,Bayan Lepas,False
+e332aa0e-5ba1-5f71-95f7-c0e8dcbc76ec,Bayan Lepas,False
+ddedd884-f5b0-5e45-bf9e-593908bb4a0e,Air Itam,True
+9219e51b-d4d1-560e-96d4-0310c7c5016e,George Town,True
+b62be655-49b3-5a97-aed7-176f55d4f135,Air Itam,False
+607085f9-df4a-5ded-bc88-4df9bf090f72,George Town,True
+77fbf72b-ddf4-5068-b7e6-22c022eff3d7,Air Itam,True
+3806041d-c4db-5bf2-b840-d9f25444f7db,Bayan Lepas,False
+aed00e79-b7e0-5d1c-97d3-d7e484850509,Bayan Lepas,False
+1d1c288c-02d4-5251-8687-0f03832b1da8,George Town,False
+29156fe3-018f-598d-bb88-37ac2e72f504,Bayan Lepas,False
+21c1a7ed-b1f3-5dad-83e4-ad19b8c0a399,George Town,True
+bf3daf68-a181-5b0f-87b0-b8906f7c1174,George Town,True
+db2f99c7-5e20-5aea-8aec-cd0ee2be15a0,George Town,False
+6624b6ee-1572-5972-9911-5f18bf0a39c1,Bayan Lepas,False
+731a7c64-cdb9-5ef0-b4fe-543e9f6a09f0,George Town,False
+627f7701-2198-5d31-8af4-556757c02930,George Town,True
+884bb3fa-c815-5725-a887-cd629b91dfce,Bayan Lepas,False
+0d9c0ed6-14c9-5914-af70-e752f4d22f90,George Town,True
+ea3b5833-36fe-5ddf-9036-3f3d6395ed09,Bayan Lepas,True
+38cff226-32d2-5b1e-8e0f-58260f8e1baf,George Town,False
+6d2bb983-439e-562d-8fec-6744b8fe8fcd,Bayan Lepas,False
+c0abd4d1-17d9-50ce-afa0-9526416c50d9,George Town,False
+ec7e1120-f172-5041-a678-2eb743de72a9,Air Itam,False
+a1db48f7-3bfe-5159-8c68-c39b5cd8b608,Bayan Lepas,False
+de1fca74-1487-5079-bc89-1fc19e3cc45a,Bayan Lepas,False
+cae264bd-0421-5b28-a452-888948d44193,Bayan Lepas,True
+b8e2262c-ecfb-5256-b866-50739984ef96,Bayan Lepas,False
+cd5dfc44-a640-5616-9303-1d20954eca77,George Town,False
+fee6798e-2491-5952-95d7-07689c23a13e,Air Itam,False
+242f7d45-bad8-58bf-8159-b486d310f683,Bayan Lepas,False
+a2964eff-9e3c-5309-9361-22c19aff722b,Bayan Lepas,False
+f006bc28-3f66-5558-93eb-10521b7ba6fb,Bayan Lepas,False
+57e57390-bc42-5353-b7b8-46800a7bb2b8,Bayan Lepas,False
+727ba47f-4575-59d0-b74b-b3c203716f4c,Air Itam,False
+71045585-9fd2-59b3-be35-aa67af94b7c6,Bayan Lepas,True
+a372b1c0-3887-57cd-ad76-4dfed59d6788,Bayan Lepas,False
+920f2782-ad21-59ae-a1a2-f2ad16364830,Bayan Lepas,False
+1b26e5de-e414-5224-8cc0-ecc75da4d172,Air Itam,False
+46aa87dc-5fd3-5019-b0c2-62045631d082,George Town,False
+754ded01-f37c-562d-8ed9-06b93bf14e5b,George Town,False
+b16534e4-1898-5a66-916b-bc8a6cca3dab,Air Itam,False
+846a362b-281f-5ff0-85d9-c356b80e2e34,George Town,False
+01777de8-6886-5360-9fb4-0f096d9d4538,Air Itam,True
+b0055ae2-0ab4-5442-9d67-88cceda71456,Air Itam,False
+54b0ef65-de62-5b2b-b4be-52d6d9344cec,Air Itam,True
+5e3680a1-261d-5ae9-86cd-a04bbc979e5e,George Town,False
+531333c3-65fd-5f67-8371-0b1c5482a5da,George Town,False
+e70081cd-5917-5621-a14e-02c015081f47,Bayan Lepas,False
+8d0cf92b-c0d8-56ed-b424-41cd4f27040f,Air Itam,False
+bc653130-f9a7-54a3-bc28-7fe1c85a985c,Bayan Lepas,False
+e7e56b8b-6dfc-513e-a614-713b67b3f839,Air Itam,False
+958227e9-6ebf-5f09-be85-15d9784a6fe4,George Town,False
+a472eaf1-c753-5793-b1bd-471c0e8ec4fc,George Town,False
+55da18fa-476e-57c2-8b4e-3d9219b919a5,Bayan Lepas,False
+9812fb3b-ef74-53b8-ace9-692a19fde001,Air Itam,True
+2e648722-178e-577d-8ef0-6e1f117e566a,Bayan Lepas,False
+3dd01c60-0f71-5b26-afb5-c5be5220c372,Bayan Lepas,False
+34dc57ac-4129-5ab0-aaab-cfafdf0d02c5,Air Itam,True
+f2ca0027-e97f-5f33-bb4c-d012709ee5ab,Bayan Lepas,False
+0caa05ab-bc2d-564d-a1dd-bcc6a27afa87,Air Itam,True
+05c013cc-764f-56ce-8551-56ec648cc465,George Town,True
+4651de15-ff96-59a2-85cc-f534262a8a8d,Bayan Lepas,False
+05f9e0d4-7054-54df-b19c-887aa2722232,Air Itam,False
+b910a66d-c981-5efb-9cf2-c840f29403a2,Air Itam,True
+3404e7d4-9f82-527a-9e8b-5e7ead3ea698,Air Itam,False
+52f14b0d-d9e5-58f1-9c4e-83fb81e6455c,George Town,False
+6dafc528-cb4d-5375-8b73-54daa95f5835,Bayan Lepas,False
+f90e740d-3e5a-5a68-8d84-cebc777b7084,George Town,True
+daa9dbd7-e2dc-5b02-905f-53a248148594,Bayan Lepas,False
+df747c45-d53d-5b30-94dd-6314eb3a823c,Air Itam,False
+c04666e1-aa2e-54a7-850a-60600ce6d2bb,George Town,False
+5740dd47-7b96-5636-ad55-ac06966734cc,Bayan Lepas,False
+0d95d939-92eb-5783-af28-170b7168a490,George Town,False
+d125834f-7057-5492-96b0-24a69510e085,Air Itam,False
+855e3367-8ac0-5ba1-804e-28d86ff024a0,George Town,True
+e854cf6d-f0b8-5c97-86d8-9e543482afb7,Air Itam,False
+5c181839-cfe3-512c-9f85-8f5efd2364b8,Bayan Lepas,False
+30fe5cdb-7eab-570d-9b84-b25f886f7b85,George Town,False
+cc4d23b9-f6f2-5145-84ef-6a69f2b197c1,Air Itam,False
+c38eddaf-4161-50b8-a6d5-c43abc0925f3,George Town,False
+7ba52085-9f80-5d91-84a1-f4378bee43f6,Air Itam,False
+4fd68494-0d36-5f17-9e3e-e89b0a4f1810,Bayan Lepas,False
+72d31482-dac1-50ad-ba20-a510f6309db3,Bayan Lepas,False
+87a511ba-44df-53c8-bcb7-309b1b2fc86a,George Town,False
+e280748d-308a-583d-b0c5-22d6760911d9,George Town,True
+a689c5cd-c986-5af1-9737-53b94c76b30e,Air Itam,False
+72c84ec0-41a6-5946-93a0-24f65fd3d2ce,Bayan Lepas,True
+bcd166e1-cd3c-586b-8231-5f9041666b84,Bayan Lepas,False
+1ed777e9-021d-5087-bcb4-be2f46a31880,Air Itam,True
+90b1bdcb-937d-5956-b3fc-78399259889b,George Town,False
+326e98a9-48fc-56c8-b11b-de4983965675,George Town,False
+bcc184a3-a741-51d6-b583-f92b749d4cab,George Town,True
+0701d4cd-52e0-5e1f-a618-eb7c56637b2c,Air Itam,False
+c2386478-9d35-5664-ac73-fdb1f6a5c3a1,George Town,False
+16e46a4a-e089-5ffc-8349-4408079a7dda,George Town,True
+a94782a0-d7a1-5615-83ca-be26f893806b,George Town,True
+d7d7038b-fcf8-548d-9619-ca4251cd7667,Bayan Lepas,False
+323cd1e3-146e-5712-85f9-06fc43d36492,George Town,False
+1ea6b84b-c620-5f38-80db-4843bf00811e,George Town,False
+b5caa5c6-1858-5d62-aa88-0ec28fc2641d,Air Itam,False
+7dc9e7c4-a4d6-5ce5-bcc8-45e3648ce060,George Town,False
+b051e55d-b7a7-5065-a5f2-e52bede45c5e,Air Itam,False
+e2a26d4c-47ba-556c-8c37-421e35492e31,George Town,False
+a130deba-5f84-5ecc-b70b-d1b22d8366da,Bayan Lepas,False
+c2fb47df-0932-51cb-8d07-3937e73fc17d,Air Itam,True
+f99d9158-3276-54ac-8293-cb0b8aa0633c,Bayan Lepas,False
+176e029c-4d8e-52bb-adc4-cbfb69b9f347,Air Itam,False
+798e3115-b29e-51f8-8e82-c5b26423df9f,Air Itam,False
+b787a177-4603-535d-aca1-d93e3609299d,Bayan Lepas,False
+9db27956-de13-5481-8947-3585f6394170,George Town,True
+75228348-6a69-53eb-ae31-1cb5dba2ba03,Bayan Lepas,False
+80e1c3b1-2d49-538b-b24c-f700ac2f900a,Air Itam,False
+b221afa0-6598-5478-b03c-8e1b317a121c,George Town,False
+953732c3-de3c-515b-8e61-ec88cc09ad46,Air Itam,False
+7b95c226-4319-5090-a3c0-409c1113dfa9,Air Itam,True
+8f0def23-5aae-5570-a68f-2021a5eb78cf,Air Itam,False
+eeb170a6-310f-5dbe-9277-79619894711e,Bayan Lepas,False
+a25d7f80-d595-55fb-aa58-8dc3591fd165,Bayan Lepas,False
+9cfc82c6-93f3-5185-836f-06078e6e043f,Bayan Lepas,False
+8a1a6041-f530-5260-84a4-dfd628ac4ba2,Bayan Lepas,False
+186b80a4-15b5-5259-a6c3-8a85f9cebf9f,Air Itam,True
+47a13c22-be49-565f-af26-a6b81a048c0b,Air Itam,False
+43c7054a-2ac5-52a0-8bc9-55ac40366083,George Town,False
+28287591-981c-56c3-ba9c-78abb3a880a6,Air Itam,False
+522c17fa-c550-5746-8133-87248c7e0982,George Town,True
+67e11043-fa37-5a70-b4cc-8411a0089383,George Town,False
+e3e29f5c-9260-5746-9ef6-e831eaf5085e,George Town,False
+f5200efc-fd58-5f77-ad12-3ddee76e25d5,Bayan Lepas,False
+6d9bf4a6-4a5e-5cb2-955e-dd598ff2187f,Air Itam,False
+ae91b55d-785a-562c-bea0-d0422d934e07,George Town,False
+b6e72aec-fdbd-5335-abd9-154edb3edb8e,George Town,False
+b4221996-cf37-5022-8df1-be317b1e4350,Air Itam,True
+89bbfdde-6204-504e-8a93-17903338a5ea,George Town,True
+ee916a69-3e62-514b-b813-cedce4c1503f,Bayan Lepas,False
+a25b72cb-d7cb-5805-b616-c2d24362dd3d,Air Itam,False
+94b04edd-f10a-5514-bbe0-edd4435a17f2,George Town,False
+2602fe4f-167a-58b9-8b21-a671a2eb7b05,Bayan Lepas,False
+28ce0df4-cada-5189-92f2-e21aaa961736,George Town,False
+27778f36-f2cc-5f03-973a-2d7f10a5a245,Air Itam,False
+eaaa4e97-692a-5e7e-90b7-31704b629148,George Town,False
+53ccd580-8ea8-5ba8-9078-5830da808d87,Bayan Lepas,False
+98c5cc98-8982-5204-863a-3e66053d97b8,Air Itam,False
+ba9e52e0-87d1-52c8-90cb-0e50ce14fa0f,Air Itam,False
+a1f1f0bb-8531-5872-b056-0bc71bd779be,Bayan Lepas,True
+c7969bbb-1264-5b87-906c-1b07d533d945,George Town,False
+b411666e-0dac-51b6-ae98-44ee21bc031d,George Town,True
+a7586f9d-898f-5d0a-bc97-96f3c58c7d7c,Bayan Lepas,True
+c45b268b-a4dd-586c-9f88-ed837446aef7,Air Itam,False
+54cebe9e-139d-56c6-bc09-26dfd236f599,George Town,False
+7cea989e-a84d-56e5-b39d-bf83c6846730,Air Itam,False
+60126615-9740-532a-8b13-bbd5439bb11c,Bayan Lepas,False
+644f3fba-eceb-5dff-af09-945678b2dcd3,Bayan Lepas,False
+4fcacd73-5417-5c9a-bcbb-04f8de869872,Bayan Lepas,False
+55cda2ea-3c54-5b90-b7ae-e018afea59a4,Air Itam,False
+72006323-5561-5e69-8ab3-5bcff33f3c5c,Air Itam,False
+594cd1e5-5ece-5e3c-84f3-7f5fe7eaac45,George Town,True
+1fb2bf8f-0257-5b65-b69f-56c22046130d,George Town,False
+a178f69c-70c4-51d6-9f42-2e64a5b55643,Bayan Lepas,False
+82f7bded-f878-5bbd-b30b-764b8a7d5e53,George Town,False
+9bca2623-ecf7-5f93-ab22-2c0b08792bb8,Bayan Lepas,False
+5b5a39e2-6b56-5ccb-8962-85b496cea291,George Town,False
+6c486862-6636-55b9-8fad-48a373343185,Air Itam,True
+944fe888-6cca-558b-a06b-2cba42622958,Air Itam,False
+fab75fc3-d4ed-5a8c-b502-faf80cc021da,Air Itam,False
+53a4cc24-1529-51ab-9a1e-b2a05efcf2ab,Air Itam,True
+979ea2b5-0e52-5474-82f3-abf03ae21b7e,Bayan Lepas,False
+60f134a9-1ed7-5dd2-a425-ade4a2cae545,Air Itam,False
+45d97a65-cdc8-5b64-b1e3-cd05446eaea2,Bayan Lepas,False
+aa583969-89d5-5579-aa4e-d26a62cb3c29,George Town,False
+8a8827eb-0e37-568b-9b91-ff1829b64e1a,Air Itam,False
+f91b404c-fcef-54cc-aea7-6e6e2aa770e6,Air Itam,False
+a9be602b-f785-5445-9b0f-d764875bb3d5,Air Itam,False
+546f3664-dc11-54e5-8ad6-38cde0c251ca,George Town,False
+80f07ca0-03de-5670-907f-2e77bdf28fa2,Bayan Lepas,False
+a266f14d-78a2-560a-ada1-3be896524c0a,Air Itam,False
+a64b3ecf-5d99-5220-ac16-16227dc3daf8,George Town,False
+2435ceb6-a65a-52f0-b2f2-03f6574783b5,George Town,False
+7dad4ad2-3969-5869-9ebf-e247473bb239,Air Itam,False
+b373cd6d-2c3d-5c2a-a050-5c38d40a88a6,George Town,False
+c46ecd16-0f92-5578-b170-55137bc3167a,Bayan Lepas,False
+52bd2ff0-357f-5a89-a3fc-24272323d609,George Town,False
+fcd5bea5-7084-5951-806c-489ac815c467,George Town,True
+d37cfdf5-1d64-5d98-bd34-727dde41c12c,Air Itam,False
+eeac382f-1fb6-56fe-a5ea-00ab91fe3116,Bayan Lepas,True
+d65ba8f2-ee91-50fb-b1de-7c7eeec95aa7,Bayan Lepas,False
+8a31af23-9418-5607-ad4a-a9cee242aa4e,Air Itam,False
+6e38ca29-0fbc-5f06-ae4f-4cd326c747f3,George Town,False
+3e1ae956-4ee8-53e6-9208-d5ee4fd2bf55,George Town,False
+9ff5f9e9-82f1-5703-b8c5-d078e98a0127,Bayan Lepas,True
+868fd391-08d4-5c83-a6bb-7c357156f49d,Bayan Lepas,False
+3e3fd335-da29-578e-bd51-ec19077981a8,George Town,True
+9fc744ce-4cc3-508f-9fef-f18acab0f38a,Air Itam,False
+d9e7b832-2d37-5b58-afdb-34f25307dd2d,Bayan Lepas,True
+a9349be6-f91c-5d47-92d0-50c8dc397785,Butterworth,False
+8724c68d-a9d7-51ed-a2a3-175e61f41b4a,Bukit Mertajam,False
+af8b092b-2916-5e27-a3e7-26ca7c0360cc,Nibong Tebal,False
+caf4de8f-80a3-598f-828c-c4380a0f8839,Nibong Tebal,False
+d2f76a90-b954-50e0-972d-570d9d2a33f2,Bukit Mertajam,False
+9cedfe25-543e-5cfa-8eeb-77329aaca0ec,Butterworth,False
+85987ee8-6bae-5991-82fc-0385cba04718,Butterworth,False
+f02fe2c0-5131-5d04-8836-a9e38095aa59,Bukit Mertajam,True
+d13ed804-45fa-5e05-a616-860a4141bbf0,Bukit Mertajam,False
+c20dfb3b-ac82-5dae-a169-59887ce4ee38,Bukit Mertajam,False
+e7ee6d03-b1ed-5761-97db-856b047b7917,Bukit Mertajam,True
+655dfe98-2e3a-5f7a-903c-69f343403f87,Butterworth,False
+5ac502ae-1927-5464-8578-37eb4d0a8bce,Bukit Mertajam,False
+c0936960-a1db-507a-b491-73496d132165,Bukit Mertajam,False
+1b346f0f-8d5f-558d-ac06-39139bda03d4,Bukit Mertajam,True
+49d69d6a-33bd-5a29-8f4e-1f925908b1a2,Butterworth,True
+04bfa66e-551f-5b44-9aa7-a81eb64c3d6c,Bukit Mertajam,True
+eefe2d2f-b26c-5e56-b211-617d479daa59,Butterworth,False
+a3de264d-7f2c-5d24-9ec0-faf8a94f4fe3,Nibong Tebal,False
+1c9e9ec7-0744-5cc0-8ab4-cb07c9c55b6a,Nibong Tebal,False
+25212c65-d2f1-5f0a-bfce-ea236d598dec,Butterworth,False
+98a351fe-637d-57c7-92c4-4347a4b44322,Bukit Mertajam,False
+0fd3b93d-8c52-5247-90f2-11806d4fbdcd,Nibong Tebal,False
+36e1cd02-f836-5795-905d-f383e0693a82,Nibong Tebal,True
+094f0a3d-119e-534a-85c2-2aa3a56ec405,Nibong Tebal,False
+18345e99-5ec5-5509-b48d-8667327d5519,Bukit Mertajam,True
+8531a3f2-f3fd-588d-af66-f0ed2463df21,Nibong Tebal,True
+42e81504-8ffd-57f4-a6c4-13fa39b695bd,Butterworth,True
+3dbfea0a-b65d-5fb7-b574-c507134d52ad,Butterworth,False
+0d07eef2-22e0-50fa-834a-8c250c33df20,Butterworth,False
+b9560ac9-174b-5f0a-95e9-9ccbedbd65cb,Nibong Tebal,False
+28d8befa-52ac-5889-af4a-b5ec8145592f,Bukit Mertajam,False
+0446133a-9601-5a34-8201-06236ce1bd9f,Butterworth,True
+00bcd012-bbf4-5ba8-9c48-55b13a52bf6a,Bukit Mertajam,True
+593e29cb-d6b6-5d34-87a1-f612d18b2bb9,Butterworth,False
+d0e612ae-2289-5ae2-98c0-ad8abaf96ca5,Bukit Mertajam,True
+0fb4c115-277f-5570-8b8b-e095ffc293e1,Nibong Tebal,True
+87e09228-3bc5-5946-a60f-cb8222ff4d8a,Butterworth,False
+f1756390-81b7-53b9-bb09-79ae62b53895,Nibong Tebal,False
+fb264441-5d1f-5737-8d54-f40dcffc98ff,Butterworth,False
+9bad1618-6ccc-537f-b4c8-e474c16ed3b7,Bukit Mertajam,False
+9d3e6f56-6b84-5442-b697-d20239d08d9d,Nibong Tebal,True
+3b747582-8d3c-5388-961b-89a418fce7ea,Bukit Mertajam,False
+8401cf9f-2f00-563d-9b82-7da70d0f0fe2,Butterworth,False
+4fb169bf-4e9e-5a59-b3d3-f41a1b3b8e07,Butterworth,False
+a7b3dc49-fee3-5bb2-ac92-3c7498d39f9b,Bukit Mertajam,False
+fa672335-a67c-50a2-bf8f-6d3adcc41450,Nibong Tebal,True
+585fa119-882e-5872-9917-2ed9c0f49a8a,Butterworth,True
+1b2b5318-6954-50b8-8a6b-1ce755fc7acd,Butterworth,True
+3a41a64d-2e42-5634-b5c0-bb33541d124f,Nibong Tebal,False
+6b74acab-e761-54df-93d8-d11c5a3b4b45,Butterworth,True
+b5162c4d-8111-55ab-a705-2bf58ac803d9,Bukit Mertajam,True
+a3e1aa3c-3408-5e56-8540-9e27f56e33c9,Nibong Tebal,False
+c0281989-1852-58c3-a908-8ddd5350c6de,Bukit Mertajam,False
+aa5e5067-66f8-5442-a0e1-97ab2782b3ca,Bukit Mertajam,False
+e4c6558c-4771-5e8a-917e-02624da42c92,Nibong Tebal,True
+043b7951-d93f-5f38-8636-918bc56b045f,Butterworth,False
+399c9069-95f9-5374-a50d-678aeeddce1c,Bukit Mertajam,False
+f152d5c8-e769-58d1-aadd-0bacd8bb0f4a,Nibong Tebal,False
+495a738e-9f32-5726-8314-bff2a3f5f9a8,Butterworth,True
+796269df-d305-57fa-a4d5-26e1f8464c8c,Bukit Mertajam,True
+e381443c-348b-596f-b8d0-707bb2bedad7,Nibong Tebal,True
+dcf5e14a-81bf-5555-83bf-1a9fcc941b8a,Bukit Mertajam,False
+281813be-d52a-5eb1-8137-a02173bea585,Bukit Mertajam,False
+f12005f2-ce7a-5908-8ffb-74e60e69177c,Bukit Mertajam,True
+108b2a9f-1c86-5f6f-a60f-0f86d2e6c365,Nibong Tebal,False
+781ce079-e7e0-519d-aa04-bc842716b360,Nibong Tebal,True
+aea5bac7-ba41-5b58-966a-b8c1b3e42e26,Bukit Mertajam,False
+9eb94753-31a6-57b4-9d83-5789d7084dce,Butterworth,False
+9b925458-5549-51e6-a492-e3d333df5726,Bukit Mertajam,False
+f4fca0b6-d50b-587a-8ce0-122c3b7c5b5c,Butterworth,True
+637fcc3d-d293-53e8-8dac-e55f323c3f63,Butterworth,False
+83f1b121-0b6a-5205-8c7d-68d2600a4de3,Butterworth,False
+ca6bbb04-8759-5159-969d-d77d4a5d8b1a,Butterworth,True
+b3847551-9e08-52d6-a614-8ebbe8d047ba,Nibong Tebal,False
+032f7dc4-c716-54f1-b6b7-11502b2bb22b,Bukit Mertajam,False
+bed12fb4-6ed5-5e0a-9672-94364a5c0293,Butterworth,False
+50b61dde-0d8b-5857-957a-d3ea2614dd6d,Bukit Mertajam,False
+a0163e4b-3639-5035-b8a1-594a83aa477f,Bukit Mertajam,False
+ac061aa2-d520-5aab-9b31-e87a31e22775,Butterworth,False
+43720a76-a5b1-5b01-a09a-8cd426e0fc31,Butterworth,True
+c0ddf78b-30fa-5c7b-aa31-e5edb1c64144,Butterworth,True
+5693e9ee-8e0e-5354-a700-b93cdeb087a2,Nibong Tebal,False
+ef5b5fbf-ce02-5781-8a63-065f22cb4d3b,Nibong Tebal,False
+e966cdd9-a591-501d-8bf9-840c9875bccf,Nibong Tebal,False
+0a985aea-b108-5011-9c38-a3eecceae94f,Butterworth,False
+1356182d-a136-595a-acb9-01d2fd2c207e,Butterworth,True
+fa1a96e5-7744-51d1-bfbb-55e0c4c910e1,Bukit Mertajam,False
+56f0fbca-6c56-554b-8252-53eefc14bf49,Butterworth,False
+6d10a549-4875-5f7d-9591-355bb966f836,Butterworth,False
+3d294057-a6e0-5e7b-b084-ba1195d8d8de,Bukit Mertajam,False
+649d6164-9be8-5047-8691-9c991d7d8f77,Nibong Tebal,True
+b2ef09ac-fe1b-5bdf-bc94-bc209d1f59ec,Nibong Tebal,False
+3dbf6ec3-d63b-5bde-98bd-81fb2c65e2d3,Nibong Tebal,False
+67ca8491-4951-5112-bc3e-0ffd1fcab3bb,Nibong Tebal,False
+c89e346d-59e5-5e50-bc3b-cbc3c0d18831,Bukit Mertajam,False
+3a88f511-37c1-52f5-ad61-f6c052f64e11,Bukit Mertajam,False
+907b5af9-ec7e-596d-914a-73be18ee313e,Butterworth,True
+740e6694-dfff-569b-8fad-2552a6c91120,Butterworth,False
+0823387d-5cf2-50df-9b57-d236d684a17c,Bukit Mertajam,False
+d9708263-21e7-5d4b-b669-41bc18324596,Bukit Mertajam,False
+128b76db-28a9-56fd-88d6-4aacea653939,Butterworth,False
+8299f53b-4ba8-5da9-ba4f-0ce644abf58e,Bukit Mertajam,False
+f859d761-3323-5aa4-b537-3b207de5191e,Nibong Tebal,True
+72d40020-d521-5e4b-a09d-aeb90f1fdebd,Bukit Mertajam,True
+daf8ed97-dd0b-56a3-8f16-b0db39406241,Butterworth,False
+950e7ae8-2dd6-595d-9c94-a0718da447c3,Nibong Tebal,True
+f7e1d3d9-bd48-55fc-9016-192b11578556,Butterworth,False
+c8ad9d23-ffed-579d-8a4d-db6d2aee75e0,Bukit Mertajam,False
+1623ad4b-0dea-52a6-8bdb-6a9e0b9354bb,Nibong Tebal,False
+fb020711-96ab-54da-9283-f184c4430873,Bukit Mertajam,False
+9b9f1836-9ea7-5744-8242-a14548fa217e,Nibong Tebal,True
+72e425ee-6a68-5280-8101-f6553e3d02ec,Nibong Tebal,False
+a0885d75-bafa-5d68-8509-4a417cffabae,Nibong Tebal,False
+1d7da4f1-beb4-54b8-aad7-765113eb8182,Bukit Mertajam,True
+97157499-acf6-5db6-9b08-f43ad7e65d66,Bukit Mertajam,False
+9e225250-cb24-51a4-9105-20ca6dd485f6,Butterworth,True
+0c3a4b27-f839-5cc1-b79c-65a4e704c7f1,Bukit Mertajam,False
+7e46d8c9-5732-56a5-aa0a-edb5e7086ea5,Butterworth,False
+563fb291-a452-5cbc-aa97-cea6af70dcc9,Nibong Tebal,False
+0513a06b-95bf-5393-b552-0b23a1450711,Butterworth,False
+6de4fdfb-c530-5a08-85f6-456b39298e05,Nibong Tebal,False
+5a85f522-3a53-58b7-95b6-1d866a44df69,Bukit Mertajam,False
+f7eef496-f5db-587e-8d82-6ad0e5026d74,Butterworth,True
+c5090d53-bd76-559a-adc7-1b7f45e5704f,Nibong Tebal,False
+8ef832d5-0c8e-5d4a-a0dd-5dd344b91197,Bukit Mertajam,True
+92f72c3c-8ffd-5e93-86cd-9c68cf675883,Butterworth,False
+7f2d297e-6696-5fd8-8e84-3f585ce314b2,Nibong Tebal,False
+23a9a2af-b5d1-5025-8e2a-61a566778807,Bukit Mertajam,False
+ffd0d5ca-3158-5dd7-a0aa-d2db88851fa2,Butterworth,False
+9b10d53a-f638-50be-a2bd-889cfcfdc49c,Bukit Mertajam,False
+612adb79-41be-5a8e-9853-9bc09b781889,Nibong Tebal,False
+17f26f3c-9072-5946-8c76-12714771a3aa,Bukit Mertajam,False
+c7714c44-d0a3-5614-bea8-09dc644907de,Bukit Mertajam,False
+09c9c811-386e-568b-9216-da21b0698c7b,Bukit Mertajam,False
+c079b364-e6b5-508d-a09d-c1703994a4bd,Bukit Mertajam,True
+a5284e64-112f-5836-9a92-8ab23d18e802,Nibong Tebal,True
+93d0b1de-9c70-59cb-801e-c706b6a5eeae,Nibong Tebal,False
+a73c1d3f-e48a-512b-9bb0-0b5391688574,Bukit Mertajam,False
+ba997c79-5488-5ec2-9814-49c44a448c09,Butterworth,True
+7dd8e9f9-964d-5d02-8d3c-0a391bb1c15e,Butterworth,False
+0772150f-0451-5292-a670-8861d32cf03c,Nibong Tebal,False
+9369206a-5a9f-5885-9a1d-11e149f3117a,Bukit Mertajam,False
+26038985-dd03-5f68-9ec0-466e472a21b4,Bukit Mertajam,True
+e3be3dac-bade-51dc-99ca-a0f228e1f459,Bukit Mertajam,False
+6d2c2e2b-d991-5e4d-b02e-a547f203898b,Nibong Tebal,False
+3847c442-708c-5dfd-b5c5-13bd63c6bea2,Bukit Mertajam,True
+0d9f8f37-ff5a-5977-bca4-530ce721451b,Butterworth,False
+60b929ec-ca05-51dc-a91d-9308f64712b6,Nibong Tebal,False
+f9642404-5023-5689-861d-98d9126830b3,Nibong Tebal,False
+2483aed8-8d9f-558f-beaa-2dded91c3f00,Bukit Mertajam,False
+def20afb-6b0a-5511-8c96-ec1116d4c7d9,Bukit Mertajam,False
+d7676bf6-a6af-5585-9b57-a7cff0679b9b,Nibong Tebal,True
+437c20db-0f8f-5c39-9d88-4e37f16cc493,Butterworth,False
+9a7aa384-beba-5410-af4c-72fda4bb4657,Bukit Mertajam,False
+9992a9dc-c746-53e2-93de-886d4a5dd9ec,Bukit Mertajam,True
+66443321-eaa9-5f44-b541-d0bba171dd23,Butterworth,True
+ce94958f-a320-59d0-b159-dcad0f701470,Bukit Mertajam,True
+f17a0296-1a62-5db7-abc1-fa9b91fea39d,Butterworth,True
+243ecf89-d8ee-5c6d-ab13-bb1bccdc6b91,Nibong Tebal,True
+206c6c8a-b00c-5216-b9e5-6c86e1da9a2c,Bukit Mertajam,False
+a51dc242-8f35-5994-b427-fa89de289f60,Bukit Mertajam,False
+a3fcd417-af4a-56a0-a126-5e7872689a86,Nibong Tebal,False
+941526ac-ea8e-5e91-80a8-f1fb44ce9813,Nibong Tebal,False
+9a0dd3f9-c78a-5cd7-9dbe-103690c51208,Nibong Tebal,True
+4cc2d18d-1d26-514d-8116-539bbf761aff,Nibong Tebal,False
+2f7053c6-669e-5f8e-8946-db825d8c3ef0,Bukit Mertajam,False
+a8e00549-8da9-5cad-b1e7-ffe172007ad4,Nibong Tebal,False
+d83ceaa5-d5e6-5dc1-99c0-e4d689525b18,Nibong Tebal,False
+cd49dbe1-8745-5f13-b826-c6bd44447997,Bukit Mertajam,False
+508108d4-4d0a-5084-b0b0-e10a41b9b9a1,Butterworth,False
+f37bd608-9698-5951-b397-4f4a541df558,Bukit Mertajam,True
+d39a687e-e0ce-5d73-9127-77b49b71df48,Bukit Mertajam,False
+e28a19a1-af0f-58f3-8c9d-6a5abefc92ee,Bukit Mertajam,False
+66ea0de3-52bd-5713-b60f-85e3482f1f52,Bukit Mertajam,True
+82c13c86-5b03-5126-86a0-cd837da6c7d4,Bukit Mertajam,True
+510513f0-9494-5893-baf2-854763fc394f,Bukit Mertajam,False
+e9b122a1-7d78-5d44-b89b-72658c39f466,Nibong Tebal,False
+6b297828-5535-5cc8-96e4-b95e27366651,Butterworth,True
+ac74460d-0531-5fec-811f-59b67c533be3,Bukit Mertajam,True
+cd37154a-43f3-5b43-9632-4b0dc93bf1b5,Bukit Mertajam,False
+114eb7fc-27e2-51d8-9966-7229525aba2b,Bukit Mertajam,False
+fcbecd5f-63ec-5b7e-853e-b826108011c6,Nibong Tebal,False
+fd0f15cf-89a8-5179-9a9a-4f85f513b4e4,Bukit Mertajam,True
+1432629f-ef01-528b-879e-7110f2ef93f1,Butterworth,True
+75281aaa-8af4-5e60-9f0d-a04bd5a48f9b,Nibong Tebal,False
+c2449bea-adf7-5ea5-a03e-de99d3e93fd0,Butterworth,False
+bf364f61-bcaa-59fc-a74e-6f3f2de0b8fa,Bukit Mertajam,False
+f1116c9d-b3ef-5d24-83a2-423c59f0ae90,Butterworth,False
+80ee97a6-e680-514d-b602-2d1239b7fdee,Nibong Tebal,False
+ebeed733-96b2-50d7-8609-629e7de9a88a,Butterworth,True
+5adbbae0-5fdd-52e8-be3f-5871ad4711ec,Bukit Mertajam,True
+ab275858-31be-58b1-a3f6-a17b306d6b2e,Butterworth,False
+1917673b-5847-5310-beec-cda8a43f56b1,Butterworth,True
+af700c77-c94b-5c37-8225-0ff2500d82ba,Butterworth,True
+6ad0b5aa-ffcb-5854-af0a-86dc2d9e9095,Nibong Tebal,False
+f01c222f-ea9c-576a-982b-0918d562cf3f,Bukit Mertajam,False
+6fcae761-5706-54c9-8230-7ce46640eeae,Bukit Mertajam,False
+19b2eb55-697e-5d8a-8d9c-7c6dae71ccdd,Butterworth,False
+020ae2e2-6431-57e4-8517-333ca2817e45,Butterworth,False
+772b41d5-bd32-5ec8-8967-f8de56a6f12d,Bukit Mertajam,False
+ee6655c5-2850-5179-81bb-e8c010bbc5fb,Bukit Mertajam,False
+fbdcd7c3-ad3d-53c7-acb4-e1ae8a37fc67,Nibong Tebal,True
+c2943a0f-ddd7-52d9-a393-c840cb9a9a0e,Butterworth,False
+0c958fef-ef14-5349-b1a9-3982d9db4a82,Bukit Mertajam,False
+c98e680e-e884-555d-8dca-b8f40f6efda5,Nibong Tebal,True
+6a0b3b83-bc36-5d83-a64e-923778993b16,Butterworth,False
+314ded66-6bfe-58e2-803d-15afd9da9c36,Bukit Mertajam,False
+2574cf0d-b8ee-5905-97dd-78ced9165370,Nibong Tebal,True
+03b05a2a-4bf0-533c-bc34-fb8b6b93291d,Nibong Tebal,False
+9620500d-53a8-57fc-98bc-9823e24556e8,Nibong Tebal,False
+e86fa5e3-24cc-5344-86ac-ea804ad9ccd8,Bukit Mertajam,False
+0eccee01-8c17-59ee-9413-66d7d3f48c5f,Bukit Mertajam,False
+f5cfd81f-cc4a-5f97-9fec-c9a9aa59dcb4,Nibong Tebal,False
+f1f56955-77a6-53c6-a837-3164cdad2772,Nibong Tebal,False
+bfd99ddd-a6b3-5dfe-9a5e-cf4f5387927c,Nibong Tebal,False
+e8561063-c482-565b-9d9f-66de01641b9a,Butterworth,False
+f78323eb-ff12-5af1-8f15-f3e6e66b3894,Butterworth,False
+d8799791-3dfc-5c3a-8230-35f4210403bf,Butterworth,False
+64294610-3cd9-5b87-8ec0-3ff925cfb90b,Butterworth,False
+3c8fa967-e1ea-5ed1-8fac-27b80e720dd6,Nibong Tebal,False
+ee68df79-d295-5f01-8381-3de71c9f27cc,Bukit Mertajam,False
+e3aac620-a653-539e-9251-f6fc6f55b363,Bukit Mertajam,False
+65ff0060-27e7-5a64-89b2-f73b1037bc14,Butterworth,False
+85dbb92d-f5e6-5653-9468-b8e9f12e201a,Butterworth,False
+c3d2aeaa-3a5c-5818-a666-5749c7ece2fd,Bukit Mertajam,True
+4fe82d60-52ce-5f49-abbb-d3755fa030e9,Butterworth,False
+2fb511c4-4d3d-5208-8eee-cf91f475219d,Butterworth,False
+f446efae-1349-51a1-9fcf-ea0d9ade16d5,Bukit Mertajam,False
+27fecb19-7995-52a7-9639-109e6b5f1732,Nibong Tebal,True
+90ee418b-5973-547e-b4a8-6cc63bd4faa0,Nibong Tebal,False
+b172d20b-72f0-56f3-b0fb-fc1067d0e280,Butterworth,False
+85a2b8f9-54ad-5db6-8c2b-86e0c80977f4,Butterworth,True
+c8401c9e-bfd8-5dd2-86c2-06d63313626e,Nibong Tebal,False
+5abd15e2-05e4-5b7f-a61b-2fc5daaaa393,Bukit Mertajam,False
+3741a496-9f13-5e98-8f33-5cd92a984163,Nibong Tebal,True
+e3c0c5aa-2608-50b9-b429-3c667774761a,Bukit Mertajam,False
+462015fc-0ea5-552e-bd5f-2587bb8532bd,Nibong Tebal,False
+64a1ab6f-839b-55b1-b905-df3f2cdfac66,Butterworth,True
+9f99fcec-4871-5373-89c1-5a69e34fbdf1,Nibong Tebal,False
+0ca61544-3206-5a52-bc4f-ceefc1869c52,Bukit Mertajam,True
+a6f9c692-cdb9-5e7a-ba25-594744378a96,Nibong Tebal,False
+c0003772-33f2-5c01-b7ae-5dd838b63de3,Nibong Tebal,False
+357f6a45-145d-5ca7-ab6b-958d1c64f7ea,Butterworth,True
+061f17af-9122-5737-b3a1-ba7465e15948,Bukit Mertajam,False
+41222cda-1a05-5c2c-9609-d3443153f07d,Nibong Tebal,True
+a40da2b2-06dc-5586-91d6-aafa9f905ea6,Butterworth,False
+5ef3a43b-2ace-5fc2-96fb-ecc1060a6a52,Butterworth,True
+beba4e39-724f-5ab3-a58f-500554b42c19,Butterworth,False
+de4269c4-1871-5393-8ed3-659103afaf2e,Butterworth,False
+1088cd90-ef0a-5726-83ed-9356a1ba198a,Nibong Tebal,False
+c17a2db7-05d4-5ec1-b9f5-ca8ea81a533c,Bukit Mertajam,False
+7d8198b8-25ae-5706-a179-5759fa58649f,Nibong Tebal,False
+5569ea93-4c2c-5dd1-8b84-9df066bbce4c,Butterworth,False
+b6a735b5-8181-52d6-aeeb-99e4e40660f6,Bukit Mertajam,False
+4a9af337-0dd9-59a9-8303-6c3711e46725,Butterworth,True
+bfd2360e-01a6-5671-bfd3-6d84e03420a8,Butterworth,True
+014efb4a-ba3f-5dc5-b272-f71be507d679,Nibong Tebal,True
+24b47c91-a3bc-5c70-b57f-6c406bc4bc52,Butterworth,False
+49f32499-fe92-500b-9131-778e6e26390e,Nibong Tebal,False
+a2cfcb3f-201d-5881-b33e-c057c85f8487,Butterworth,False
+54fc825e-16cc-551b-8f72-5e23192286a1,Bukit Mertajam,True
+90601dd5-0b32-56a3-b3a2-10cd780a9c9c,Nibong Tebal,False
+52aaaf4c-abc5-5ed3-a885-ba447111bc81,Butterworth,False
+7057a57b-554c-54f1-904d-264a8344630b,Butterworth,False
+6b6587dc-f114-50c7-b311-b63886292d7a,Bukit Mertajam,False
+333e8680-6cf8-5db9-92a6-01043dd1da0b,Butterworth,False
+e6693bc1-cbdd-5726-b0e0-97097dbee456,Butterworth,False
+2b34e914-8047-590b-9dbd-168ac0a9a363,Nibong Tebal,False
+3c92074d-f52f-5631-8dbf-f5780d17c8e4,Nibong Tebal,False
+b1f39651-fe00-5491-a0ea-2fff78e59b64,Bukit Mertajam,False
+6cae61ed-302c-550c-ba30-2e873cebf1ff,Nibong Tebal,False
+471ed472-c135-5c16-81f8-6e9c48bb9578,Nibong Tebal,True
+65241773-b9fc-5d96-ac66-df2d7d91324f,Bukit Mertajam,False
+e197d512-d59e-5580-bc1a-d05b44cddc80,Butterworth,False
+f9e57edd-a256-5268-b630-6411227c1280,Butterworth,False
+8ac79e0a-4649-52c2-b02d-af386c9b9c9f,Bukit Mertajam,False
+4c5a60af-9862-5faf-a1b7-fb11a4173b23,Nibong Tebal,False
+82279d7c-eb80-568c-a773-80c0026ac1fe,Butterworth,False
+97b9b5a2-bfd9-51cf-91bf-942a96e73ade,Nibong Tebal,False
+dcdb227d-ecbd-594c-9b77-1e3e8e2e9e7f,Bukit Mertajam,False
+1963dca8-5c6f-5522-93ce-166569cbce58,Butterworth,False
+35c960fb-489a-51c1-983a-651c513db41d,Butterworth,False
+d72d711b-e680-5972-b218-c278d194d065,Butterworth,True
+35faaafc-c18f-55fb-92d9-d73a36a03c5b,Bukit Mertajam,False
+809d59a3-fe0b-577f-92fe-db0854d85085,Nibong Tebal,False
+045e0a71-0c72-5f3d-8937-ba0d34a4c1ce,Bukit Mertajam,False
+390b18f1-0555-5db0-86ac-17be44b3bb7a,Bukit Mertajam,False
+ec41a9ae-95ad-52d3-872b-5db78383c663,Butterworth,True
+a07bb47c-2426-5ba1-82aa-7b2ba98a54e0,Bukit Mertajam,False
+b4dfeaeb-1a2d-5869-8e12-d8f4e0ca1da3,Bukit Mertajam,False
+70cbb4c1-c6a3-570c-afb1-3885cf9f1e86,Nibong Tebal,False
+7cdc7d2c-2f46-5165-acda-5a3cdb9186b6,Butterworth,False
+86c4856e-30a9-5445-9fc6-668a38690e63,Bukit Mertajam,False
+c8214c84-751c-5b51-ba3f-6cbdaacbdcd2,Bukit Mertajam,False
+8e6584c4-b028-5b8e-a42f-9a40c9c771d2,Butterworth,False
+436329bd-4a9b-5c2f-8168-60f8f0cad304,Butterworth,False
+58377541-5941-5dde-86ac-98e9ffbd6349,Nibong Tebal,False
+ac722ed5-c06d-5d5a-9a0f-1834654d2a20,Butterworth,False
+98fd7152-5cf6-5d3c-90c7-054321ba14c9,Nibong Tebal,False

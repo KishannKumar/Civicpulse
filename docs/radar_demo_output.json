@@ -1,0 +1,598 @@
+{
+  "schema_version": "1.0.0",
+  "algorithm": "DBSCAN_haversine",
+  "as_of": "2026-12-07T16:00:00+00:00",
+  "window_start": "2026-11-07T16:00:00+00:00",
+  "window_days": 30,
+  "eps_m": 250,
+  "min_samples": 3,
+  "eligible_reports": 214,
+  "isolated_reports": 15,
+  "excluded": {
+    "outside_window": 386
+  },
+  "hotspot_count": 12,
+  "hotspots": [
+    {
+      "hotspot_id": "HR-8690e6e6c638",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.1689588,
+        "longitude": 100.4719991
+      },
+      "report_count": 40,
+      "active_count": 8,
+      "recent_count": 16,
+      "category_counts": {
+        "bad_odour": 2,
+        "blocked_drain": 4,
+        "flooding": 3,
+        "illegal_dumping": 13,
+        "pothole": 11,
+        "streetlight_out": 7
+      },
+      "dominant_categories": [
+        "illegal_dumping"
+      ],
+      "attention_score": 82.0,
+      "attention_level": "high",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 24.0,
+        "recent_fraction": 8.0
+      },
+      "complaint_ids": [
+        "014efb4a-ba3f-5dc5-b272-f71be507d679",
+        "0772150f-0451-5292-a670-8861d32cf03c",
+        "1623ad4b-0dea-52a6-8bdb-6a9e0b9354bb",
+        "1c9e9ec7-0744-5cc0-8ab4-cb07c9c55b6a",
+        "243ecf89-d8ee-5c6d-ab13-bb1bccdc6b91",
+        "2574cf0d-b8ee-5905-97dd-78ced9165370",
+        "2b34e914-8047-590b-9dbd-168ac0a9a363",
+        "3c8fa967-e1ea-5ed1-8fac-27b80e720dd6",
+        "41222cda-1a05-5c2c-9609-d3443153f07d",
+        "471ed472-c135-5c16-81f8-6e9c48bb9578",
+        "5693e9ee-8e0e-5354-a700-b93cdeb087a2",
+        "649d6164-9be8-5047-8691-9c991d7d8f77",
+        "6ad0b5aa-ffcb-5854-af0a-86dc2d9e9095",
+        "6cae61ed-302c-550c-ba30-2e873cebf1ff",
+        "6d2c2e2b-d991-5e4d-b02e-a547f203898b",
+        "70cbb4c1-c6a3-570c-afb1-3885cf9f1e86",
+        "8531a3f2-f3fd-588d-af66-f0ed2463df21",
+        "941526ac-ea8e-5e91-80a8-f1fb44ce9813",
+        "950e7ae8-2dd6-595d-9c94-a0718da447c3",
+        "9620500d-53a8-57fc-98bc-9823e24556e8",
+        "97b9b5a2-bfd9-51cf-91bf-942a96e73ade",
+        "9a0dd3f9-c78a-5cd7-9dbe-103690c51208",
+        "9b9f1836-9ea7-5744-8242-a14548fa217e",
+        "9d3e6f56-6b84-5442-b697-d20239d08d9d",
+        "9f99fcec-4871-5373-89c1-5a69e34fbdf1",
+        "a0885d75-bafa-5d68-8509-4a417cffabae",
+        "a3de264d-7f2c-5d24-9ec0-faf8a94f4fe3",
+        "a3e1aa3c-3408-5e56-8540-9e27f56e33c9",
+        "a5284e64-112f-5836-9a92-8ab23d18e802",
+        "a6f9c692-cdb9-5e7a-ba25-594744378a96",
+        "b2ef09ac-fe1b-5bdf-bc94-bc209d1f59ec",
+        "c5090d53-bd76-559a-adc7-1b7f45e5704f",
+        "c98e680e-e884-555d-8dca-b8f40f6efda5",
+        "e381443c-348b-596f-b8d0-707bb2bedad7",
+        "e4c6558c-4771-5e8a-917e-02624da42c92",
+        "e9b122a1-7d78-5d44-b89b-72658c39f466",
+        "f152d5c8-e769-58d1-aadd-0bacd8bb0f4a",
+        "f859d761-3323-5aa4-b537-3b207de5191e",
+        "fa672335-a67c-50a2-bf8f-6d3adcc41450",
+        "fbdcd7c3-ad3d-53c7-acb4-e1ae8a37fc67"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-95730bbd64b2",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.4004524,
+        "longitude": 100.279917
+      },
+      "report_count": 29,
+      "active_count": 5,
+      "recent_count": 6,
+      "category_counts": {
+        "bad_odour": 4,
+        "blocked_drain": 6,
+        "flooding": 2,
+        "illegal_dumping": 4,
+        "pothole": 7,
+        "streetlight_out": 6
+      },
+      "dominant_categories": [
+        "pothole"
+      ],
+      "attention_score": 69.14,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 15.0,
+        "recent_fraction": 4.14
+      },
+      "complaint_ids": [
+        "03da8a63-c181-5c3d-9c67-ebf870c1237c",
+        "0caa05ab-bc2d-564d-a1dd-bcc6a27afa87",
+        "0dd30dfa-f7b4-57c1-890c-a4065a635709",
+        "176e029c-4d8e-52bb-adc4-cbfb69b9f347",
+        "1ed777e9-021d-5087-bcb4-be2f46a31880",
+        "27778f36-f2cc-5f03-973a-2d7f10a5a245",
+        "28287591-981c-56c3-ba9c-78abb3a880a6",
+        "34dc57ac-4129-5ab0-aaab-cfafdf0d02c5",
+        "53a4cc24-1529-51ab-9a1e-b2a05efcf2ab",
+        "54b0ef65-de62-5b2b-b4be-52d6d9344cec",
+        "72006323-5561-5e69-8ab3-5bcff33f3c5c",
+        "779bf5f2-7d84-5d86-9d86-4416b7d81770",
+        "798e3115-b29e-51f8-8e82-c5b26423df9f",
+        "8f0def23-5aae-5570-a68f-2021a5eb78cf",
+        "953732c3-de3c-515b-8e61-ec88cc09ad46",
+        "a9be602b-f785-5445-9b0f-d764875bb3d5",
+        "adce2f91-e4fa-57e1-b8a2-c2a593092425",
+        "b0055ae2-0ab4-5442-9d67-88cceda71456",
+        "b051e55d-b7a7-5065-a5f2-e52bede45c5e",
+        "b2d123f6-34e5-5589-88f0-20555f06a54f",
+        "ba9e52e0-87d1-52c8-90cb-0e50ce14fa0f",
+        "c475974b-f62d-535f-8ba7-7b25107770f1",
+        "c59c2e64-9439-5db3-8c40-9735a10019d8",
+        "cc9abec8-d256-520f-9719-a4641635691a",
+        "d125834f-7057-5492-96b0-24a69510e085",
+        "d37cfdf5-1d64-5d98-bd34-727dde41c12c",
+        "df747c45-d53d-5b30-94dd-6314eb3a823c",
+        "e7e56b8b-6dfc-513e-a614-713b67b3f839",
+        "fee6798e-2491-5952-95d7-07689c23a13e"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-8f4532d19e99",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.3650155,
+        "longitude": 100.4636735
+      },
+      "report_count": 27,
+      "active_count": 5,
+      "recent_count": 2,
+      "category_counts": {
+        "blocked_drain": 2,
+        "flooding": 1,
+        "illegal_dumping": 10,
+        "pothole": 6,
+        "streetlight_out": 8
+      },
+      "dominant_categories": [
+        "illegal_dumping"
+      ],
+      "attention_score": 66.48,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 15.0,
+        "recent_fraction": 1.48
+      },
+      "complaint_ids": [
+        "0ca61544-3206-5a52-bc4f-ceefc1869c52",
+        "0eccee01-8c17-59ee-9413-66d7d3f48c5f",
+        "314ded66-6bfe-58e2-803d-15afd9da9c36",
+        "399c9069-95f9-5374-a50d-678aeeddce1c",
+        "3a88f511-37c1-52f5-ad61-f6c052f64e11",
+        "3b747582-8d3c-5388-961b-89a418fce7ea",
+        "3d294057-a6e0-5e7b-b084-ba1195d8d8de",
+        "5adbbae0-5fdd-52e8-be3f-5871ad4711ec",
+        "65241773-b9fc-5d96-ac66-df2d7d91324f",
+        "66ea0de3-52bd-5713-b60f-85e3482f1f52",
+        "6fcae761-5706-54c9-8230-7ce46640eeae",
+        "72d40020-d521-5e4b-a09d-aeb90f1fdebd",
+        "772b41d5-bd32-5ec8-8967-f8de56a6f12d",
+        "8ac79e0a-4649-52c2-b02d-af386c9b9c9f",
+        "9b10d53a-f638-50be-a2bd-889cfcfdc49c",
+        "a0163e4b-3639-5035-b8a1-594a83aa477f",
+        "a51dc242-8f35-5994-b427-fa89de289f60",
+        "bf364f61-bcaa-59fc-a74e-6f3f2de0b8fa",
+        "c079b364-e6b5-508d-a09d-c1703994a4bd",
+        "c8214c84-751c-5b51-ba3f-6cbdaacbdcd2",
+        "cd49dbe1-8745-5f13-b826-c6bd44447997",
+        "d9708263-21e7-5d4b-b669-41bc18324596",
+        "dcdb227d-ecbd-594c-9b77-1e3e8e2e9e7f",
+        "e3aac620-a653-539e-9251-f6fc6f55b363",
+        "e3c0c5aa-2608-50b9-b429-3c667774761a",
+        "e86fa5e3-24cc-5344-86ac-ea804ad9ccd8",
+        "fa1a96e5-7744-51d1-bfbb-55e0c4c910e1"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-ce150a1c0f04",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.3982343,
+        "longitude": 100.3695321
+      },
+      "report_count": 15,
+      "active_count": 3,
+      "recent_count": 4,
+      "category_counts": {
+        "bad_odour": 2,
+        "flooding": 5,
+        "illegal_dumping": 2,
+        "pothole": 3,
+        "streetlight_out": 3
+      },
+      "dominant_categories": [
+        "flooding"
+      ],
+      "attention_score": 64.33,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 9.0,
+        "recent_fraction": 5.33
+      },
+      "complaint_ids": [
+        "4fb169bf-4e9e-5a59-b3d3-f41a1b3b8e07",
+        "5569ea93-4c2c-5dd1-8b84-9df066bbce4c",
+        "593e29cb-d6b6-5d34-87a1-f612d18b2bb9",
+        "5ef3a43b-2ace-5fc2-96fb-ecc1060a6a52",
+        "655dfe98-2e3a-5f7a-903c-69f343403f87",
+        "6b74acab-e761-54df-93d8-d11c5a3b4b45",
+        "740e6694-dfff-569b-8fad-2552a6c91120",
+        "85dbb92d-f5e6-5653-9468-b8e9f12e201a",
+        "9cedfe25-543e-5cfa-8eeb-77329aaca0ec",
+        "b172d20b-72f0-56f3-b0fb-fc1067d0e280",
+        "beba4e39-724f-5ab3-a58f-500554b42c19",
+        "bed12fb4-6ed5-5e0a-9672-94364a5c0293",
+        "c0ddf78b-30fa-5c7b-aa31-e5edb1c64144",
+        "de4269c4-1871-5393-8ed3-659103afaf2e",
+        "f4fca0b6-d50b-587a-8ce0-122c3b7c5b5c"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-3864fad67335",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.3941299,
+        "longitude": 100.3684605
+      },
+      "report_count": 19,
+      "active_count": 3,
+      "recent_count": 5,
+      "category_counts": {
+        "bad_odour": 9,
+        "blocked_drain": 2,
+        "flooding": 1,
+        "illegal_dumping": 6,
+        "streetlight_out": 1
+      },
+      "dominant_categories": [
+        "bad_odour"
+      ],
+      "attention_score": 64.26,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 9.0,
+        "recent_fraction": 5.26
+      },
+      "complaint_ids": [
+        "020ae2e2-6431-57e4-8517-333ca2817e45",
+        "0d07eef2-22e0-50fa-834a-8c250c33df20",
+        "128b76db-28a9-56fd-88d6-4aacea653939",
+        "495a738e-9f32-5726-8314-bff2a3f5f9a8",
+        "4a9af337-0dd9-59a9-8303-6c3711e46725",
+        "4fe82d60-52ce-5f49-abbb-d3755fa030e9",
+        "52aaaf4c-abc5-5ed3-a885-ba447111bc81",
+        "64294610-3cd9-5b87-8ec0-3ff925cfb90b",
+        "6d10a549-4875-5f7d-9591-355bb966f836",
+        "7cdc7d2c-2f46-5165-acda-5a3cdb9186b6",
+        "9eb94753-31a6-57b4-9d83-5789d7084dce",
+        "a9349be6-f91c-5d47-92d0-50c8dc397785",
+        "ab275858-31be-58b1-a3f6-a17b306d6b2e",
+        "c2943a0f-ddd7-52d9-a393-c840cb9a9a0e",
+        "e8561063-c482-565b-9d9f-66de01641b9a",
+        "ebeed733-96b2-50d7-8609-629e7de9a88a",
+        "ec41a9ae-95ad-52d3-872b-5db78383c663",
+        "eefe2d2f-b26c-5e56-b211-617d479daa59",
+        "f78323eb-ff12-5af1-8f15-f3e6e66b3894"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-1875890320f3",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.4152027,
+        "longitude": 100.3299178
+      },
+      "report_count": 16,
+      "active_count": 3,
+      "recent_count": 4,
+      "category_counts": {
+        "bad_odour": 3,
+        "blocked_drain": 4,
+        "flooding": 1,
+        "illegal_dumping": 1,
+        "pothole": 5,
+        "streetlight_out": 2
+      },
+      "dominant_categories": [
+        "pothole"
+      ],
+      "attention_score": 64.0,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 9.0,
+        "recent_fraction": 5.0
+      },
+      "complaint_ids": [
+        "1fb2bf8f-0257-5b65-b69f-56c22046130d",
+        "30fe5cdb-7eab-570d-9b84-b25f886f7b85",
+        "38cff226-32d2-5b1e-8e0f-58260f8e1baf",
+        "46aa87dc-5fd3-5019-b0c2-62045631d082",
+        "470e5b53-403e-5984-bae6-3912fcce24f6",
+        "52bd2ff0-357f-5a89-a3fc-24272323d609",
+        "685862cd-b775-5ea5-85f6-bf7c79835dee",
+        "7dc9e7c4-a4d6-5ce5-bcc8-45e3648ce060",
+        "9d174f7a-2efb-5049-a0b8-7131c7a7e46c",
+        "b373cd6d-2c3d-5c2a-a050-5c38d40a88a6",
+        "c2386478-9d35-5664-ac73-fdb1f6a5c3a1",
+        "c4032b0b-49cf-5911-bdb1-f379d4458331",
+        "db2f99c7-5e20-5aea-8aec-cd0ee2be15a0",
+        "e2a26d4c-47ba-556c-8c37-421e35492e31",
+        "e3e29f5c-9260-5746-9ef6-e831eaf5085e",
+        "ef846c69-f51b-5956-8cd3-21b2185fe313"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-e403e7570e07",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.2952311,
+        "longitude": 100.2589337
+      },
+      "report_count": 31,
+      "active_count": 3,
+      "recent_count": 5,
+      "category_counts": {
+        "bad_odour": 3,
+        "blocked_drain": 4,
+        "flooding": 2,
+        "illegal_dumping": 10,
+        "pothole": 9,
+        "streetlight_out": 3
+      },
+      "dominant_categories": [
+        "illegal_dumping"
+      ],
+      "attention_score": 62.23,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 50,
+        "active_reports": 9.0,
+        "recent_fraction": 3.23
+      },
+      "complaint_ids": [
+        "1073a624-3b85-5ad2-b5a0-235bb62648bf",
+        "2af9f036-c9ef-537a-bf45-2d75867c6127",
+        "4fd68494-0d36-5f17-9e3e-e89b0a4f1810",
+        "56f985d1-7580-5d7a-8d45-b39bfa63b38f",
+        "6435a03a-5c88-540c-b2ca-bebd9783596b",
+        "644f3fba-eceb-5dff-af09-945678b2dcd3",
+        "664fc1a1-c607-57c5-a965-c45b68f1bfbf",
+        "67e15df0-f13a-558d-9f18-5cd7fa2d069d",
+        "6d2bb983-439e-562d-8fec-6744b8fe8fcd",
+        "6dafc528-cb4d-5375-8b73-54daa95f5835",
+        "7052fcea-5b60-53ec-8469-eb583969c78c",
+        "71045585-9fd2-59b3-be35-aa67af94b7c6",
+        "7bb98b31-7b6a-5e00-abb4-1998346a9077",
+        "92e2fe50-2cb6-569e-9215-7ff0d067a927",
+        "979ea2b5-0e52-5474-82f3-abf03ae21b7e",
+        "9e5ffc51-08be-5aa6-a2d7-0d2399aec949",
+        "a1f1f0bb-8531-5872-b056-0bc71bd779be",
+        "a2964eff-9e3c-5309-9361-22c19aff722b",
+        "a372b1c0-3887-57cd-ad76-4dfed59d6788",
+        "a7586f9d-898f-5d0a-bc97-96f3c58c7d7c",
+        "aeb6a9ad-709d-54b8-a1f8-4695b0175cb4",
+        "c4f45eec-4d24-5225-a237-3eb42607405c",
+        "c66678ea-4086-5a46-bee4-3884859e9de6",
+        "cae264bd-0421-5b28-a452-888948d44193",
+        "d7d7038b-fcf8-548d-9619-ca4251cd7667",
+        "d9e7b832-2d37-5b58-afdb-34f25307dd2d",
+        "eeac382f-1fb6-56fe-a5ea-00ab91fe3116",
+        "efe51356-1f1b-5ace-bc5f-7f6f01fffc34",
+        "f44fdec8-7576-5405-ae84-5b5a5e36b2f0",
+        "f5200efc-fd58-5f77-ad12-3ddee76e25d5",
+        "fa33b435-bbf3-502f-8975-906e212e0bd5"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-c2d07f012989",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.4103183,
+        "longitude": 100.3322122
+      },
+      "report_count": 7,
+      "active_count": 0,
+      "recent_count": 3,
+      "category_counts": {
+        "bad_odour": 2,
+        "illegal_dumping": 4,
+        "streetlight_out": 1
+      },
+      "dominant_categories": [
+        "illegal_dumping"
+      ],
+      "attention_score": 43.57,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 35.0,
+        "active_reports": 0.0,
+        "recent_fraction": 8.57
+      },
+      "complaint_ids": [
+        "2435ceb6-a65a-52f0-b2f2-03f6574783b5",
+        "413d7d3f-9479-5ce3-b481-9bfb7ac8ba3c",
+        "5991c6f1-4185-58d8-b5b2-aa987a808d8d",
+        "5d8f832b-54f4-5ccc-b90a-0888317ebc6b",
+        "9219e51b-d4d1-560e-96d4-0310c7c5016e",
+        "b3b4dcb8-1058-5c0e-835c-7ff41e5e9c4a",
+        "be2165ac-94e3-5fff-8c3c-d0d17f7b5212"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-5805dc450ff9",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.295724,
+        "longitude": 100.2641091
+      },
+      "report_count": 5,
+      "active_count": 1,
+      "recent_count": 3,
+      "category_counts": {
+        "bad_odour": 1,
+        "blocked_drain": 1,
+        "pothole": 1,
+        "streetlight_out": 2
+      },
+      "dominant_categories": [
+        "streetlight_out"
+      ],
+      "attention_score": 40.0,
+      "attention_level": "moderate",
+      "score_components": {
+        "volume": 25.0,
+        "active_reports": 3.0,
+        "recent_fraction": 12.0
+      },
+      "complaint_ids": [
+        "2e648722-178e-577d-8ef0-6e1f117e566a",
+        "776dd4d7-8313-5220-ab99-c0ffeb209cc4",
+        "acd519c6-99ed-5a0a-a1b5-936d3e7fa07d",
+        "b3e93d67-b52e-5da0-8c15-702737627bba",
+        "bc653130-f9a7-54a3-bc28-7fe1c85a985c"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-f8694d1d0970",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.369712,
+        "longitude": 100.461757
+      },
+      "report_count": 3,
+      "active_count": 2,
+      "recent_count": 2,
+      "category_counts": {
+        "streetlight_out": 3
+      },
+      "dominant_categories": [
+        "streetlight_out"
+      ],
+      "attention_score": 34.33,
+      "attention_level": "low",
+      "score_components": {
+        "volume": 15.0,
+        "active_reports": 6.0,
+        "recent_fraction": 13.33
+      },
+      "complaint_ids": [
+        "5a85f522-3a53-58b7-95b6-1d866a44df69",
+        "82c13c86-5b03-5126-86a0-cd837da6c7d4",
+        "fb020711-96ab-54da-9283-f184c4430873"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-69e9927ad97d",
+      "data_origin": "synthetic",
+      "region": "mainland",
+      "center": {
+        "latitude": 5.1725131,
+        "longitude": 100.4757884
+      },
+      "report_count": 4,
+      "active_count": 0,
+      "recent_count": 1,
+      "category_counts": {
+        "illegal_dumping": 3,
+        "pothole": 1
+      },
+      "dominant_categories": [
+        "illegal_dumping"
+      ],
+      "attention_score": 25.0,
+      "attention_level": "low",
+      "score_components": {
+        "volume": 20.0,
+        "active_reports": 0.0,
+        "recent_fraction": 5.0
+      },
+      "complaint_ids": [
+        "27fecb19-7995-52a7-9639-109e6b5f1732",
+        "6de4fdfb-c530-5a08-85f6-456b39298e05",
+        "d7676bf6-a6af-5585-9b57-a7cff0679b9b",
+        "f9642404-5023-5689-861d-98d9126830b3"
+      ],
+      "review_required": true
+    },
+    {
+      "hotspot_id": "HR-f061e48d45c9",
+      "data_origin": "synthetic",
+      "region": "island",
+      "center": {
+        "latitude": 5.4115041,
+        "longitude": 100.3264832
+      },
+      "report_count": 3,
+      "active_count": 0,
+      "recent_count": 0,
+      "category_counts": {
+        "bad_odour": 2,
+        "illegal_dumping": 1
+      },
+      "dominant_categories": [
+        "bad_odour"
+      ],
+      "attention_score": 15.0,
+      "attention_level": "low",
+      "score_components": {
+        "volume": 15.0,
+        "active_reports": 0.0,
+        "recent_fraction": 0.0
+      },
+      "complaint_ids": [
+        "a472eaf1-c753-5793-b1bd-471c0e8ec4fc",
+        "aa583969-89d5-5579-aa4e-d26a62cb3c29",
+        "c7969bbb-1264-5b87-906c-1b07d533d945"
+      ],
+      "review_required": true
+    }
+  ],
+  "limitations": [
+    "Observed complaint concentrations, not verified physical hazards or future forecasts.",
+    "Attention scores are provisional rules, not calibrated probabilities or complaint urgency.",
+    "Council membership must be validated upstream; region unknown is separate.",
+    "Synthetic, resident and municipal records are clustered separately.",
+    "Report count is not unique incident count; DBSCAN clusters may extend beyond eps through density chaining."
+  ]
+}

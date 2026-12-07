@@ -14,6 +14,7 @@ import {
 } from './api';
 
 import './style.css';
+import { ComplaintIntelligence, CivicRiskRadar } from './OfficerIntelligence';
 
 const CATEGORIES = [
   { label: 'Blocked Drain', value: 'blocked_drain' },
@@ -983,6 +984,9 @@ function App() {
               : 'Refresh Complaint Records'}
           </button>
 
+          {/* CIVICPULSE RISK RADAR */}
+          <CivicRiskRadar key={JSON.stringify(records.map(r => [r.complaint_id, r.updated_at, r.latitude, r.longitude, r.region]))} />
+
           {/* FILTER PANEL */}
           <div
             style={{
@@ -1197,6 +1201,11 @@ function App() {
                       )}
                     </div>
 
+                    <ComplaintIntelligence
+                      key={`${record.complaint_id}:${record.updated_at || record.status}:${records.length}`}
+                      record={record}
+                    />
+
                     {/* STATUS MANAGEMENT */}
                     <div
                       style={{
@@ -1289,7 +1298,7 @@ function App() {
             Complaint records are retrieved from PostgreSQL.
             Status changes are saved through the authenticated FastAPI backend.
             Search and filters are applied to the records retrieved by the officer.
-            Map and AI analysis will be integrated as the other team modules become available.
+            AI results are generated on demand and require officer review. Location and photo intelligence are separate integrations.
           </p>
         </section>
       )}

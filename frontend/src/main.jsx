@@ -15,6 +15,7 @@ import {
 
 import './style.css';
 import { ComplaintIntelligence, CivicRiskRadar } from './OfficerIntelligence';
+import {usePriorityWorkspace, PriorityControls, SavedPriorityBadge, OfficerPhoto} from './OfficerWorkspace';
 
 const CATEGORIES = [
   { label: 'Blocked Drain', value: 'blocked_drain' },
@@ -414,8 +415,10 @@ function App() {
     }
   }
 
+  const priorityWorkspace = usePriorityWorkspace(user, records);
+
   // FILTER COMPLAINT RECORDS
-  const filteredRecords = records.filter((record) => {
+  const filteredRecords = priorityWorkspace.order(records.filter((record) => {
     const search = searchTerm.trim().toLowerCase();
 
     const searchableValues = [
@@ -442,7 +445,7 @@ function App() {
       normalizedRegion === regionFilter;
 
     return matchesSearch && matchesStatus && matchesRegion;
-  });
+  }));
 
   function resetFilters() {
     setSearchTerm('');
@@ -987,6 +990,7 @@ function App() {
           {/* CIVICPULSE RISK RADAR */}
           <CivicRiskRadar key={JSON.stringify(records.map(r => [r.complaint_id, r.updated_at, r.latitude, r.longitude, r.region]))} />
 
+          <PriorityControls workspace={priorityWorkspace} records={records}/><br/>
           {/* FILTER PANEL */}
           <div
             style={{
@@ -1201,9 +1205,12 @@ function App() {
                       )}
                     </div>
 
+                    <SavedPriorityBadge saved={priorityWorkspace.saved(record)}/>
+                    <OfficerPhoto key={`${record.complaint_id}:${record.image_path}`} record={record}/>
                     <ComplaintIntelligence
                       key={`${record.complaint_id}:${record.updated_at || record.status}:${records.length}`}
                       record={record}
+                      onSaved={priorityWorkspace.refresh}
                     />
 
                     {/* STATUS MANAGEMENT */}

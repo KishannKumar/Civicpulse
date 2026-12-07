@@ -165,9 +165,24 @@ export async function updateComplaintStatus(complaintId, status) {
 
 // CIVICPULSE OFFICER INTELLIGENCE
 export async function fetchComplaintIntelligence(complaintId, signal) {
-  return apiRequest(`/api/intelligence/complaints/${encodeURIComponent(complaintId)}`, { signal });
+  return apiRequest(`/api/officer-workspace/complaints/${encodeURIComponent(complaintId)}/analysis`, { method: 'POST', signal });
 }
 
 export async function fetchCivicHotspots(windowDays = 30, signal) {
   return apiRequest(`/api/intelligence/hotspots?window_days=${encodeURIComponent(windowDays)}`, { signal });
+}
+
+// Officer workspace (authenticated; no tokens in image URLs).
+export async function fetchSavedComplaintIntelligence(complaintId, signal) {
+  return apiRequest(`/api/officer-workspace/complaints/${encodeURIComponent(complaintId)}/analysis`, { signal });
+}
+export async function fetchSavedPriorityQueue(signal) {
+  return apiRequest('/api/officer-workspace/priority-queue', { signal });
+}
+export async function fetchOfficerPhoto(complaintId, signal) {
+  const token=getToken();
+  if(!token) throw new Error('Please log in as an officer.');
+  const response=await fetch(`${API_BASE_URL}/api/officer-workspace/complaints/${encodeURIComponent(complaintId)}/photo`, {headers:{Authorization:`Bearer ${token}`},signal,cache:'no-store'});
+  if(!response.ok) {if(response.status===401) logout(); const body=await response.json().catch(()=>({}));throw new Error(body.detail||`Photo request failed (${response.status}).`);}
+  return response.blob();
 }

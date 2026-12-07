@@ -1,0 +1,128 @@
+{
+  "dataset": "Selected Brooklyn NYC 311 complaints, corrected mapping v1",
+  "source_url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9",
+  "sha256": "82e16a23ed6bd880200a309ab2fe3113244a25490e467cf92eda7785b9aa7f02",
+  "records": 6941,
+  "created_min": "2025-12-01T00:01:57+00:00",
+  "created_max": "2026-03-03T16:35:56+00:00",
+  "ambiguous_catch_basin_or_flooding": 287,
+  "cutoff": "2026-02-01T00:00:00+00:00",
+  "february_end": "2026-03-01T00:00:00+00:00",
+  "categories": {
+    "bad_odour": {
+      "n": 90,
+      "p50_hours": 2.1667,
+      "p90_hours": 6.0517,
+      "reports": 93,
+      "without_valid_closure": 3,
+      "early_closed_by_cutoff": {
+        "n": 62,
+        "p50_hours": 2.1667,
+        "p90_hours": 5.3867
+      },
+      "february_observed_closed": {
+        "n": 24,
+        "p50_hours": 2.4583,
+        "p90_hours": 49.5726,
+        "within_early_p90_fraction": 0.75
+      }
+    },
+    "blocked_drain": {
+      "n": 331,
+      "p50_hours": 23.3333,
+      "p90_hours": 227.1833,
+      "reports": 337,
+      "without_valid_closure": 6,
+      "early_closed_by_cutoff": {
+        "n": 243,
+        "p50_hours": 23.2833,
+        "p90_hours": 96.07
+      },
+      "february_observed_closed": {
+        "n": 71,
+        "p50_hours": 22.7167,
+        "p90_hours": 268.3333,
+        "within_early_p90_fraction": 0.7606
+      }
+    },
+    "flooding": {
+      "n": 195,
+      "p50_hours": 6.3,
+      "p90_hours": 60.49,
+      "reports": 203,
+      "without_valid_closure": 8,
+      "early_closed_by_cutoff": {
+        "n": 126,
+        "p50_hours": 4.3083,
+        "p90_hours": 65.95
+      },
+      "february_observed_closed": {
+        "n": 54,
+        "p50_hours": 10.9917,
+        "p90_hours": 45.8467,
+        "within_early_p90_fraction": 0.9444
+      }
+    },
+    "illegal_dumping": {
+      "n": 2141,
+      "p50_hours": 73.665,
+      "p90_hours": 239.0306,
+      "reports": 2153,
+      "without_valid_closure": 12,
+      "early_closed_by_cutoff": {
+        "n": 1316,
+        "p50_hours": 70.4807,
+        "p90_hours": 194.9654
+      },
+      "february_observed_closed": {
+        "n": 615,
+        "p50_hours": 73.7639,
+        "p90_hours": 239.8875,
+        "within_early_p90_fraction": 0.8537
+      }
+    },
+    "pothole": {
+      "n": 2231,
+      "p50_hours": 22.6867,
+      "p90_hours": 116.8592,
+      "reports": 2391,
+      "without_valid_closure": 160,
+      "early_closed_by_cutoff": {
+        "n": 1104,
+        "p50_hours": 22.0383,
+        "p90_hours": 50.9098
+      },
+      "february_observed_closed": {
+        "n": 897,
+        "p50_hours": 23.7586,
+        "p90_hours": 146.5232,
+        "within_early_p90_fraction": 0.7035
+      }
+    },
+    "streetlight_out": {
+      "n": 1615,
+      "p50_hours": 236.0167,
+      "p90_hours": 1313.9367,
+      "reports": 1764,
+      "without_valid_closure": 149,
+      "early_closed_by_cutoff": {
+        "n": 890,
+        "p50_hours": 235.4583,
+        "p90_hours": 245.15
+      },
+      "february_observed_closed": {
+        "n": 399,
+        "p50_hours": 233.8833,
+        "p90_hours": 1327.3033,
+        "within_early_p90_fraction": 0.7769
+      }
+    }
+  },
+  "limitations": [
+    "Selected Brooklyn records, not representative Penang service times.",
+    "Closed-only durations have selection/censoring bias; closure is not a verified repair.",
+    "February comparison is descriptive, not urgency validation; later observed closure times may be included.",
+    "No urgency labels or officer-confirmed severity. Full sample quantiles used as descriptive backlog reference, not SLA.",
+    "Source timestamps as supplied; timezone normalization not independently verified."
+  ]
+}

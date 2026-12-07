@@ -1,0 +1,15 @@
+# Smart Priority Assistant — v1.0
+
+## Evidence and scope
+Uses real resident submissions or municipal records, evaluated on demand by the officer API. No synthetic complaints are inserted. The 6,941 selected Brooklyn NYC 311 records (6,603 valid administrative closure intervals) supply descriptive age benchmarks. Source: https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9 . Reproduce with `python -m analytics.priority_evidence` using `datasets/nyc/nyc311_civicpulse_corrected.csv`. JSON includes input SHA-256, per-category counts, percentiles and a temporal comparison (December–January cases closed before February 1 versus February-created cases with observed closure). The latter is a stability diagnostic, not a predictive performance test. Missing closure and selection bias remain; 287 drain/flooding descriptors are ambiguous. No verified urgency labels are present. 
+
+Local context: MBPP lists road damage, drainage, garbage and public utilities among complaints and promises same-day acknowledgment, not a repair deadline: https://www.mbpp.gov.my/en/?catid=12&id=53%3Afaq&view=article . Penang ePINTAS: https://www.penang.gov.my/index.php/pejabat-suk/perkhidmatan/pggov-epintas?lang=ms . NYC closure definition: https://www.nyc.gov/site/311reporting/faq/faq.page . None of these sources validates the heuristic weights or thresholds. No verified Penang complaint-level urgency dataset was obtained.
+
+## Method
+Category baseline 15–30 points, explicit reported safety 0/30/40, reported impact 0/15, waiting 0–25 relative to NYC median and 90th percentile, potential related reports 3 per distinct match capped at 10, potential recurrence 10. High reported hazard raises score to at least 65, explicit critical cues to at least 85. Noncritical cases capped at 84; only explicit critical cues produce critical. Adjustment displayed separately. Low <35, medium 35–64.99, high >=65 without explicit critical cues. This is an unvalidated English-language heuristic; absence of matching terms is not evidence of safety. Negation screening is limited. Officer review mandatory. Resolved/rejected and synthetic records are not prioritised. No automatic dispatch or record changes. Inferred root causes/photo scores are not treated as verified danger. 
+
+## Integration
+Existing `/api/intelligence/complaints/{complaint_id}` returns `smart_priority` alongside the existing modules. The officer's Analyse Complaint button shows the score, urgency, evidence, waiting and explanation. No database migration, new dependencies or demo data. Results are computed when requested; refresh after a status change. No automatic queue-wide ranking or official dispatch. 
+
+## Validation
+`python -m pytest -q tests/test_smart_priority.py` exercises 10 deterministic checks, not real-world accuracy. `priority_evidence.json` records real-data statistics; future officer-labelled Penang validation is required. Test actual browser inference and access controls after installation.

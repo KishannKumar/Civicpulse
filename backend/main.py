@@ -45,6 +45,8 @@ app.include_router(auth_router)
 
 from backend.ai_routes import router as intelligence_router
 app.include_router(intelligence_router)
+from backend.officer_workspace import router as workspace_router
+app.include_router(workspace_router)
 
 app.add_middleware(
     CORSMiddleware,

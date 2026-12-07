@@ -8,6 +8,7 @@ from complaint_intelligence.recurrence import detect_recurrence
 from complaint_intelligence.root_cause import rank_hypotheses
 from complaint_intelligence.comeback_detector.integration import SharedSemanticSimilarity
 from analytics.civic_risk_radar import detect_hotspots
+from analytics.smart_priority import assess_priority
 
 logger = logging.getLogger(__name__)
 LOCK = RLock()
@@ -55,7 +56,8 @@ def analyse(row, candidates):
             p = attempt('Pattern Finder', lambda: find_related_complaints(current, history), {'related_complaints': [], 'nearby_complaints': []})
             c = attempt('Comeback Detector', lambda: detect_recurrence(current, history), {'recurrence_status': 'unavailable', 'history_records': []})
         root = attempt('Root-Cause Detective', lambda: rank_hypotheses(current, similarity=SharedSemanticSimilarity(), nearby_complaints=p.get('nearby_complaints', []), history=c.get('history_records', [])), {'hypotheses': []})
-    return {'schema_version': '1.0.0', 'status': 'review_required', 'complaint_id': current['complaint_id'], 'review_required': True, 'pattern_finder': p, 'comeback_detector': c, 'root_cause': root, 'limitations': ['Uses resident-reported category and description; photo AI not connected in this step.', 'Current database status is not a full historical status audit.', 'No inferred result confirms an incident, cause or recurrence.']}
+    priority = attempt('Smart Priority Assistant', lambda: assess_priority(row, pattern=p, comeback=c))
+    return {'schema_version': '1.0.0', 'status': 'review_required', 'complaint_id': current['complaint_id'], 'review_required': True, 'pattern_finder': p, 'comeback_detector': c, 'root_cause': root, 'smart_priority': priority, 'limitations': ['Uses resident-reported category and description; photo AI not connected in this step.', 'Current database status is not a full historical status audit.', 'No inferred result confirms an incident, cause or recurrence.']}
 
 
 def radar(rows, *, window_days=30, as_of=None):

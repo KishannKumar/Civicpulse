@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { fetchComplaintIntelligence, fetchCivicHotspots } from './api';
+import { fetchComplaintIntelligence, fetchCivicHotspots, fetchSavedComplaintIntelligence } from './api';
 import './officer-intelligence.css';
 
 const asList = value => Array.isArray(value) ? value : [];
@@ -85,18 +85,37 @@ function Comeback({ data }) {
     <p>Potential recurrence is not proof of a failed repair.</p>
   </Panel>;
 }
-export function ComplaintIntelligence({ record }) {
-  const { data, loading, error, run } = useAnalysis(fetchComplaintIntelligence);
+function SmartPriority({ data }) {
+  if (!data) return <Panel title="Smart Priority Assistant"><p>No priority result returned.</p></Panel>;
+  if (data.status !== 'review_required' || !data.level) return <Panel title="Smart Priority Assistant"><Status value={data.status} reason={data.reason}/></Panel>;
+  const colours = {critical:'#991b1b',high:'#9a3412',medium:'#854d0e',low:'#176b68'};
+  return <Panel title="Smart Priority Assistant">
+    <div className="cp-ai-row"><b style={{color:colours[data.level] || '#18313b',textTransform:'uppercase'}}>{data.level} priority</b><span className="cp-ai-score">{score(data.score,100)}</span></div>
+    <p>{data.recommendation}</p><p>Waiting: {number(data.waiting_hours)} hours</p>
+    {data.benchmark && <p>NYC historical closure reference: median {number(data.benchmark.p50_hours)} h · 90th percentile {number(data.benchmark.p90_hours)} h ({data.benchmark.n} closed records). Not a Penang service deadline.</p>}
+    <Advice title="Reported safety signals" value={data.reported_safety_signals}/><Advice title="Reported impact signals" value={data.reported_impact_signals}/>
+    <details><summary>Score breakdown and limitations</summary><ul>{Object.entries(data.score_components || {}).map(([k,v]) => <li key={k}>{label(k)}: {number(v,2)} points</li>)}</ul><Notes values={data.limitations}/></details>
+    <p>Officer verification required. Score is not a probability.</p>
+  </Panel>;
+}
+
+export function ComplaintIntelligence({ record, onSaved }) {
+  const { data, loading, error, run } = useAnalysis(async (id, saved, signal) => {
+    const result = saved ? await fetchSavedComplaintIntelligence(id, signal) : await fetchComplaintIntelligence(id, signal);
+    if (!saved && !signal.aborted && result._snapshot) onSaved?.();
+    return result;
+  });
   const live = ['resident_submission','municipal_record'].includes(record.data_origin);
   const hasLocation = record.latitude != null && record.longitude != null;
   if (!live || record.status === 'rejected') return null;
   return <div className="cp-ai-wrap">
-    <div className="cp-ai-row"><div><h3>Complaint intelligence</h3><p>AI decision support · officer verification required</p></div><button type="button" className="cp-ai-button" disabled={loading} onClick={() => run(record.complaint_id)}>{loading ? 'Analysing…' : data ? 'Analyse again' : 'Analyse Complaint'}</button></div>
+    <div className="cp-ai-row"><div><h3>Complaint intelligence</h3><p>AI decision support · officer verification required</p></div><div className="cp-snapshot-actions"><button type="button" className="cp-ai-button" disabled={loading} onClick={() => run(record.complaint_id, false)}>{loading ? 'Working…' : data ? 'Analyse again' : 'Analyse Complaint'}</button><button type="button" className="nav-button" disabled={loading} onClick={() => run(record.complaint_id, true)}>Load saved analysis</button></div></div>
     {!hasLocation && <p className="cp-ai-notice">Location is missing. Pattern and recurrence matching require coordinates.</p>}
     {loading && <p role="status">Running the AI modules. First analysis may need to load the models.</p>}
     {error && <p role="alert" className="cp-ai-error">{error} Try again or check the backend terminal.</p>}
+    {data?._snapshot && <p className="cp-snapshot-note">Saved {formatTime(data._snapshot.saved_at)} · {data._snapshot.record_changed ? "Complaint changed since analysis; run again." : "Historical snapshot; waiting time and other reports may have changed."}</p>}
     {data && (data.status === 'not_applicable' ? <p>{data.reason}</p> : <>
-      <div className="cp-ai-grid"><Pattern data={data.pattern_finder}/><RootCause data={data.root_cause}/><Comeback data={data.comeback_detector}/></div>
+      <div className="cp-ai-grid"><Pattern data={data.pattern_finder}/><RootCause data={data.root_cause}/><Comeback data={data.comeback_detector}/><SmartPriority data={data.smart_priority}/></div>
       <Notes values={data.limitations}/>
     </>)}
   </div>;

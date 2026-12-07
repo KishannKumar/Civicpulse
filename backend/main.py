@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from backend.database import get_connection
 from backend.auth_routes import router as auth_router
 from backend.auth import get_current_user, require_role
+from backend.ai_routes import router as ai_router
 
 
 # --------------------------------------------------
@@ -42,6 +43,7 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(ai_router)
 
 app.add_middleware(
     CORSMiddleware,

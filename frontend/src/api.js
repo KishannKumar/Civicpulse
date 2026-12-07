@@ -2,9 +2,7 @@
 const API_BASE_URL = 'http://127.0.0.1:8000';
 const TOKEN_KEY = 'civicpulse_access_token';
 
-// --------------------------------------------------
 // TOKEN MANAGEMENT
-// --------------------------------------------------
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -18,9 +16,7 @@ export function logout() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
-// --------------------------------------------------
 // CENTRAL API REQUEST FUNCTION
-// --------------------------------------------------
 
 async function apiRequest(endpoint, options = {}, authenticated = true) {
   const headers = {
@@ -64,9 +60,7 @@ async function apiRequest(endpoint, options = {}, authenticated = true) {
   return result;
 }
 
-// --------------------------------------------------
 // RESIDENT REGISTRATION
-// --------------------------------------------------
 
 export async function registerResident(fullName, email, password) {
   const result = await apiRequest(
@@ -89,9 +83,7 @@ export async function registerResident(fullName, email, password) {
   return result;
 }
 
-// --------------------------------------------------
 // RESIDENT / OFFICER LOGIN
-// --------------------------------------------------
 
 export async function login(email, password) {
   const result = await apiRequest(
@@ -113,17 +105,13 @@ export async function login(email, password) {
   return result;
 }
 
-// --------------------------------------------------
 // GET CURRENT LOGGED-IN USER
-// --------------------------------------------------
 
 export async function fetchCurrentUser() {
   return apiRequest('/api/auth/me');
 }
 
-// --------------------------------------------------
 // COMPLAINT SUBMISSION
-// --------------------------------------------------
 
 export async function submitComplaint(formData) {
   return apiRequest('/api/complaints', {
@@ -132,25 +120,19 @@ export async function submitComplaint(formData) {
   });
 }
 
-// --------------------------------------------------
 // GET COMPLAINTS
-// --------------------------------------------------
 
 export async function fetchComplaints() {
   return apiRequest('/api/complaints');
 }
 
-// --------------------------------------------------
 // GET ONE COMPLAINT
-// --------------------------------------------------
 
 export async function fetchComplaint(complaintId) {
   return apiRequest(`/api/complaints/${complaintId}`);
 }
 
-// --------------------------------------------------
 // UPDATE COMPLAINT STATUS (OFFICER)
-// --------------------------------------------------
 
 export async function updateComplaintStatus(complaintId, status) {
   return apiRequest(
@@ -160,4 +142,45 @@ export async function updateComplaintStatus(complaintId, status) {
       body: { status },
     }
   );
+}
+
+// OFFICER AI ANALYSIS
+
+export async function analyseExistingComplaint(complaintId) {
+  return apiRequest(
+    `/api/ai/complaints/${encodeURIComponent(complaintId)}/analyse`,
+    {
+      method: 'POST',
+    }
+  );
+}
+
+// RETRIEVE SUBMITTED COMPLAINT PHOTOGRAPH
+
+export async function fetchComplaintImage(complaintId) {
+  const token = getToken();
+
+  const response = await fetch(
+    `${API_BASE_URL}/api/ai/complaints/${encodeURIComponent(complaintId)}/image`,
+    {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {},
+    }
+  );
+
+  if (!response.ok) {
+    if (response.status === 401) {
+      logout();
+    }
+
+    const error = await response.json().catch(() => ({}));
+
+    throw new Error(
+      error.detail ||
+      `Unable to load photograph (${response.status}).`
+    );
+  }
+
+  return response.blob();
 }

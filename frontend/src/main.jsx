@@ -14,6 +14,7 @@ import {
 } from './api';
 
 import './style.css';
+import OfficerAiPanel from './OfficerAiPanel';
 
 const CATEGORIES = [
   { label: 'Blocked Drain', value: 'blocked_drain' },
@@ -829,6 +830,7 @@ function App() {
             <div className="form-group">
               <label>Problem Location *</label>
 
+
               <div className="location-placeholder">
                 <div className="location-symbol">⌖</div>
 
@@ -1196,7 +1198,11 @@ function App() {
                         </p>
                       )}
                     </div>
-
+<OfficerAiPanel
+  key={record.complaint_id}
+  record={record}
+  formatCategory={formatCategory}
+/>
                     {/* STATUS MANAGEMENT */}
                     <div
                       style={{

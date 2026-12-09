@@ -11,6 +11,20 @@ LIVE={'resident_submission','municipal_record'}
 CRITICAL={ 'People reportedly trapped':r'\b(?:people|person|child|children|residents?|someone|motorists?)\s+(?:are\s+|is\s+|were\s+|remain\s+)?trapped\b', 'Exposed electrical hazard':r'\b(?:exposed live wires?|live electrical wires?|sparking wires?|electrical sparks?)\b', 'Reported injury':r'\b(?:someone|person|child|pedestrian|motorcyclist|driver|people)\s+(?:was\s+|is\s+|were\s+|are\s+|has been\s+)?(?:injured|electrocuted)\b', 'Rapidly rising water':r'\b(?:rapidly rising water|water (?:is )?rising rapidly)\b'}
 HIGH={'Road access reportedly blocked':r'\b(?:road (?:is )?(?:completely )?blocked|blocked (?:the )?(?:entire road|traffic lane|emergency access)|impassable road)\b','Dangerous roadway condition':r'\b(?:deep pothole|large pothole|pothole on (?:a |the )?highway|pothole - highway|open manhole|collapsed drain cover)\b','Water entering buildings':r'\b(?:water (?:is )?entering|flooding inside) (?:homes?|houses?|buildings?|shops?)\b','Suspected hazardous substance':r'\b(?:chemical spill|chemical fumes|toxic fumes|gas leak|sewage overflowing)\b'}
 IMPACT={'Multiple streetlights affected':r'\b(?:multiple street lights out|multiple streetlights|several street lights|several streetlights)\b','Sensitive public location mentioned':r'\b(?:school entrance|hospital entrance|pedestrian crossing|bus stop|school zone)\b','Multiple households affected':r'\b(?:several houses|multiple households|many residents)\b'}
+# Malay safety rules v1
+CRITICAL.update({
+    'Reported trapped people (Malay)': r'\b(?:orang|mangsa|penduduk|kanak-kanak|pemandu)\s+(?:masih\s+)?terperangkap\b',
+    'Reported electrical danger (Malay)': r'\b(?:wayar elektrik terdedah|wayar hidup terdedah|percikan api elektrik|wayar mengeluarkan percikan api)\b',
+    'Reported injury (Malay)': r'\b(?:orang|mangsa|penduduk|pemandu|penunggang)\s+(?:telah\s+)?(?:cedera|terkena renjatan elektrik)\b',
+    'Reported dangerous flooding (Malay)': r'\b(?:banjir mengancam nyawa|air naik dengan cepat|air naik mendadak)\b',
+})
+HIGH.update({
+    'Reported dangerous road (Malay)': r'\b(?:jalan runtuh|jalan terputus|jalan tidak boleh dilalui|lubang jalan yang dalam|penutup longkang runtuh)\b',
+    'Reported water entering buildings (Malay)': r'\bair (?:telah )?masuk ke (?:dalam )?(?:rumah|kedai|bangunan)\b',
+    'Reported hazardous substance (Malay)': r'\b(?:kebocoran gas|tumpahan bahan kimia|asap toksik)\b',
+})
+IMPACT.update({'Sensitive public location (Malay)': r'\b(?:pintu masuk sekolah|pintu masuk hospital|lintasan pejalan kaki|hentian bas)\b'})
+
 @lru_cache(maxsize=1)
 def evidence():
     return json.loads((ROOT/'docs/priority_evidence.json').read_text(encoding='utf-8'))
@@ -22,9 +36,9 @@ def signals(text,rules):
     found=[]
     for label,pattern in rules.items():
         for m in re.finditer(pattern,text,re.I):
-            prefix=re.split(r'[.!?;\n]|\bbut\b',text[:m.start()],flags=re.I)[-1]
+            prefix=re.split(r'[.!?;\n]|\b(?:but|tetapi|namun)\b',text[:m.start()],flags=re.I)[-1]
             suffix=text[m.end():m.end()+45]
-            if re.search(r'\b(?:no|not|never|without|false alarm|denied|was not|is not)\b', ' '.join(prefix.split()[-8:]),re.I) or re.match(r'\s+(?:is|are|was|were)?\s*(?:not|no longer)\b',suffix,re.I): continue
+            if re.search(r'\b(?:no|not|never|without|false alarm|denied|was not|is not|tiada|tidak|bukan|tanpa|belum)\b', ' '.join(prefix.split()[-8:]),re.I) or re.match(r'\s+(?:is|are|was|were)?\s*(?:not|no longer|tidak lagi|sudah tiada)\b',suffix,re.I): continue
             found.append(label); break
     return found
 
@@ -64,4 +78,4 @@ def assess_priority(row, *, pattern=None, comeback=None, as_of=None, benchmarks=
     if not critical: score=min(score,84)
     factors['triage_adjustment']=round(score-sum(factors.values()),2)
     advice={'critical':'Escalate immediately for human safety assessment; contact appropriate emergency responders if danger is imminent.','high':'Prompt officer review and site assessment.','medium':'Schedule officer assessment and review backlog.','low':'Routine review; verify whether unreported safety risks are present.'}[level]
-    return {'status':'review_required','score':score,'level':level,'score_components':factors,'reported_safety_signals':critical+high,'reported_impact_signals':impact,'waiting_hours':round(age,2) if age is not None and math.isfinite(age) else None,'benchmark':{k:benchmark[k] for k in ('n','p50_hours','p90_hours')} if benchmark else None,'recommendation':advice,'review_required':True,'as_of':now.isoformat(),'limitations':notes+['Reported signs are not verified facts; English phrase rules can miss hazards or misread context.','NYC closure benchmarks are a provisional backlog proxy, not Penang SLA or urgency labels.','Scores and thresholds are project heuristics, not probabilities or official emergency classifications.','No automatic complaint status, category or dispatch change.']}
+    return {'status':'review_required','score':score,'level':level,'score_components':factors,'reported_safety_signals':critical+high,'reported_impact_signals':impact,'waiting_hours':round(age,2) if age is not None and math.isfinite(age) else None,'benchmark':{k:benchmark[k] for k in ('n','p50_hours','p90_hours')} if benchmark else None,'recommendation':advice,'review_required':True,'as_of':now.isoformat(),'limitations':notes+['Reported signs are not verified facts; English and Malay phrase rules can miss hazards or misread context.','NYC closure benchmarks are a provisional backlog proxy, not Penang SLA or urgency labels.','Scores and thresholds are project heuristics, not probabilities or official emergency classifications.','No automatic complaint status, category or dispatch change.']}

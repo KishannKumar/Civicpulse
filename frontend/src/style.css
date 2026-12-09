@@ -399,3 +399,109 @@ textarea {
     flex-direction: column;
   }
 }
+
+
+/* AI COMPLAINT ANALYSIS */
+
+.ai-panel {
+  padding: 24px;
+  background: #f0f8f7;
+  border: 1px solid #b9dcd7;
+  border-radius: 16px;
+  margin: 16px 0;
+}
+
+.ai-panel h3,
+.ai-panel h4 {
+  color: #176967;
+  margin-bottom: 12px;
+}
+
+.ai-panel p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.ai-panel .submit-button {
+  margin-top: 14px;
+}
+
+.ai-results {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #cbdedb;
+}
+
+.ai-result-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(180px, 1fr)
+  );
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ai-result-item {
+  background: white;
+  padding: 16px;
+  border: 1px solid #dbe8e5;
+  border-radius: 10px;
+}
+
+.ai-result-item small {
+  display: block;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.ai-result-item strong {
+  display: block;
+  font-size: 19px;
+  color: #176967;
+}
+
+.ai-evidence-list {
+  display: grid;
+  gap: 12px;
+}
+
+.ai-evidence-item {
+  padding: 14px;
+  border: 1px solid #dbe8e5;
+  background: white;
+  border-radius: 8px;
+}
+
+.ai-evidence-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-transform: capitalize;
+}
+
+.ai-score-track {
+  height: 8px;
+  border-radius: 10px;
+  background: #dbe8e5;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.ai-score-fill {
+  height: 100%;
+  background: #176967;
+  border-radius: 10px;
+}
+
+.ai-warning {
+  background: #fff7e6;
+  border: 1px solid #f1d39c;
+  color: #92400e;
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.ai-warning ul {
+  padding-left: 20px;
+}

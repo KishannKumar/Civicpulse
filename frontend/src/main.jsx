@@ -14,8 +14,11 @@ import {
 } from './api';
 
 import './style.css';
+import LocationPicker from './LocationPicker';
 import { ComplaintIntelligence, CivicRiskRadar } from './OfficerIntelligence';
 import {usePriorityWorkspace, PriorityControls, SavedPriorityBadge, OfficerPhoto} from './OfficerWorkspace';
+
+
 
 const CATEGORIES = [
   { label: 'Blocked Drain', value: 'blocked_drain' },
@@ -83,6 +86,7 @@ function App() {
 
   // COMPLAINT FORM
   const [photo, setPhoto] = useState(null);
+  const [location, setLocation] = useState(null);
   const [photoPreview, setPhotoPreview] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -217,6 +221,7 @@ function App() {
     logout();
 
     setUser(null);
+    setLocation(null);
     setRecords([]);
     setPhoto(null);
 
@@ -326,6 +331,13 @@ function App() {
       formData.append('description', form.description.trim());
       formData.append('category', form.category);
       formData.append('image', photo);
+      if (!location || !location.region || !location.address.trim()) {
+        setMessage('Select a map location, region and address.');
+        return;
+      }
+      for (const key of ['latitude','longitude','address','region','council']) {
+        formData.append(key, location[key]);
+      }
 
       const result = await submitComplaint(formData);
 
@@ -340,6 +352,7 @@ function App() {
       });
 
       setPhoto(null);
+      setLocation(null);
 
       const photoInput = document.getElementById('photo');
       if (photoInput) photoInput.value = '';
@@ -830,29 +843,7 @@ function App() {
               )}
             </div>
 
-            <div className="form-group">
-              <label>Problem Location *</label>
-
-              <div className="location-placeholder">
-                <div className="location-symbol">⌖</div>
-
-                <div>
-                  <strong>Choose your problem location</strong>
-
-                  <p>
-                    Interactive map, address search and current-location
-                    selection will be integrated with the location module.
-                  </p>
-                </div>
-
-                <span className="coming-soon">Coming next</span>
-              </div>
-
-              <small>
-                The system will identify the appropriate council
-                (MBPP or MBSP) from the selected location.
-              </small>
-            </div>
+            <LocationPicker value={location} onChange={setLocation}/>
 
             <button
               type="submit"
@@ -1213,6 +1204,8 @@ function App() {
                       onSaved={priorityWorkspace.refresh}
                     />
 
+
+
                     {/* STATUS MANAGEMENT */}
                     <div
                       style={{
@@ -1305,7 +1298,7 @@ function App() {
             Complaint records are retrieved from PostgreSQL.
             Status changes are saved through the authenticated FastAPI backend.
             Search and filters are applied to the records retrieved by the officer.
-            AI results are generated on demand and require officer review. Location and photo intelligence are separate integrations.
+            AI results are generated on demand and require officer review. Location and AI findings require officer verification.
           </p>
         </section>
       )}

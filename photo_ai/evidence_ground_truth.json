@@ -1,0 +1,58 @@
+
+{
+    "blocked_drain.jpg": {
+        "present": [
+            "rubbish_in_drain",
+            "broken_drain"
+        ],
+        "absent": [
+            "blocked_grate",
+            "clear_inlet",
+            "overflowing_drain"
+        ]
+    },
+    "flooding.jpg": {
+        "present": [
+            "road_floodwater",
+            "standing_road_water",
+            "muddy_water"
+        ],
+        "absent": [
+            "heavy_rain_scene"
+        ]
+    },
+    "illegal_dumping.jpg": {
+        "present": [
+            "waste_pile",
+            "mixed_waste",
+            "household_bags",
+            "bulky_furniture"
+        ],
+        "absent": [
+            "chemical_drums"
+        ]
+    },
+    "pothole.jpg": {
+        "present": [
+            "loose_aggregate",
+            "road_cracks",
+            "road_depression",
+            "rough_asphalt",
+            "water_filled_pothole"
+        ],
+        "absent": [
+            "alligator_cracks"
+        ]
+    },
+    "streetlight_out.jpg": {
+        "present": [
+            "broken_lantern"
+        ],
+        "absent": [
+            "single_dark_lamp",
+            "multiple_dark_lamps",
+            "bent_pole",
+            "fallen_pole"
+        ]
+    }
+}

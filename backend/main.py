@@ -21,6 +21,7 @@ from pydantic import BaseModel
 from backend.database import get_connection
 from backend.auth_routes import router as auth_router
 from backend.auth import get_current_user, require_role
+from backend.ai_routes import router as ai_router
 
 
 # --------------------------------------------------
@@ -42,9 +43,8 @@ app = FastAPI(
 )
 
 app.include_router(auth_router)
+app.include_router(ai_router)
 
-from backend.ai_routes import router as intelligence_router
-app.include_router(intelligence_router)
 from backend.officer_workspace import router as workspace_router
 app.include_router(workspace_router)
 
@@ -325,6 +325,12 @@ async def create_complaint(
             status_code=400,
             detail="Invalid longitude."
         )
+
+    if latitude is not None and not (5.0 <= latitude <= 5.7 and 100.0 <= longitude <= 100.7):
+        raise HTTPException(400, 'Location is outside the supported Penang area.')
+    if region is not None or council is not None:
+        if latitude is None or (region, council) not in {('island', 'MBPP'), ('mainland', 'MBSP')}:
+            raise HTTPException(400, 'Location and region/council must agree.')
 
     complaint_id = uuid4()
 

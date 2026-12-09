@@ -1,0 +1,301 @@
+[
+    {
+        "image": "blocked_drain.jpg",
+        "schema_version": "1.0",
+        "model": "openai/clip-vit-base-patch32",
+        "score_type": "uncalibrated pairwise CLIP matching score",
+        "category_predictions": [
+            {
+                "category": "blocked_drain"
+            }
+        ],
+        "observations": [
+            {
+                "label": "rubbish_in_drain",
+                "score": 0.93614,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "blocked_grate",
+                "score": 0.86604,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "broken_drain",
+                "score": 0.74944,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "stagnant_water",
+                "score": 0.73759,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "sediment_in_drain",
+                "score": 0.70048,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "vegetation_in_drain",
+                "score": 0.46992,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "clear_inlet",
+                "score": 0.199,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "overflowing_drain",
+                "score": 0.05524,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            }
+        ]
+    },
+    {
+        "image": "flooding.jpg",
+        "schema_version": "1.0",
+        "model": "openai/clip-vit-base-patch32",
+        "score_type": "uncalibrated pairwise CLIP matching score",
+        "category_predictions": [
+            {
+                "category": "flooding"
+            }
+        ],
+        "observations": [
+            {
+                "label": "road_floodwater",
+                "score": 0.99997,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "overflowing_manhole",
+                "score": 0.28756,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "heavy_rain_scene",
+                "score": 0.16928,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "river_overbank",
+                "score": 0.14065,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "overflowing_drain",
+                "score": 0.12013,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "standing_road_water",
+                "score": 0.10828,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "muddy_water",
+                "score": 0.09939,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "blocked_grate",
+                "score": 0.00593,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            }
+        ]
+    },
+    {
+        "image": "pothole.jpg",
+        "schema_version": "1.0",
+        "model": "openai/clip-vit-base-patch32",
+        "score_type": "uncalibrated pairwise CLIP matching score",
+        "category_predictions": [
+            {
+                "category": "pothole"
+            }
+        ],
+        "observations": [
+            {
+                "label": "alligator_cracks",
+                "score": 0.9993,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "loose_aggregate",
+                "score": 0.98883,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "failed_patch",
+                "score": 0.94459,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "utility_patch",
+                "score": 0.94167,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "road_cracks",
+                "score": 0.92872,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "road_depression",
+                "score": 0.80037,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "rough_asphalt",
+                "score": 0.66268,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "water_filled_pothole",
+                "score": 0.59941,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            }
+        ]
+    },
+    {
+        "image": "illegal_dumping.jpg",
+        "schema_version": "1.0",
+        "model": "openai/clip-vit-base-patch32",
+        "score_type": "uncalibrated pairwise CLIP matching score",
+        "category_predictions": [
+            {
+                "category": "illegal_dumping"
+            }
+        ],
+        "observations": [
+            {
+                "label": "waste_pile",
+                "score": 0.99444,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "mixed_waste",
+                "score": 0.74496,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "household_bags",
+                "score": 0.57993,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "garden_waste",
+                "score": 0.24405,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "food_waste",
+                "score": 0.21886,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "chemical_drums",
+                "score": 0.10098,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "bulky_furniture",
+                "score": 0.01593,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "construction_debris",
+                "score": 0.00298,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            }
+        ]
+    },
+    {
+        "image": "streetlight_out.jpg",
+        "schema_version": "1.0",
+        "model": "openai/clip-vit-base-patch32",
+        "score_type": "uncalibrated pairwise CLIP matching score",
+        "category_predictions": [
+            {
+                "category": "streetlight_out"
+            }
+        ],
+        "observations": [
+            {
+                "label": "single_dark_lamp",
+                "score": 0.73895,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "broken_lantern",
+                "score": 0.6898,
+                "state": "present",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "multiple_dark_lamps",
+                "score": 0.62709,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "lit_adjacent_lamps",
+                "score": 0.46243,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "bent_pole",
+                "score": 0.4118,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "roadworks_near_pole",
+                "score": 0.35037,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            },
+            {
+                "label": "fallen_pole",
+                "score": 0.10669,
+                "state": "uncertain",
+                "source": "clip_zero_shot"
+            }
+        ]
+    }
+]

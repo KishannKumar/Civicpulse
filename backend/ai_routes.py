@@ -11,7 +11,7 @@ from backend.database import get_connection
 router = APIRouter(prefix='/api/intelligence', tags=['Officer AI'])
 officer = require_role('officer')
 logger = logging.getLogger(__name__)
-FIELDS = 'complaint_id, description, category, latitude, longitude, region, status, data_origin, created_at, resolved_at'
+FIELDS = 'complaint_id, description, category, latitude, longitude, region, status, data_origin, created_at, resolved_at, image_path'
 LIVE = "data_origin IN ('resident_submission', 'municipal_record')"
 
 @router.get('/complaints/{complaint_id}')

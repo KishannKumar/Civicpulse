@@ -99,6 +99,27 @@ function SmartPriority({ data }) {
   </Panel>;
 }
 
+function PhotoIdentifier({data, record}) {
+  return <Panel title="AI Photo Identifier">
+    {!data ? <p>Not included in this saved analysis. Analyse again.</p> : <>
+      <Status value={data.status} reason={data.reason}/>
+      {data.status === 'review_required' && <>
+        <p>Reported category: {label(record.category)}</p>
+        <p>AI suggested category: {label(data.category)}</p>
+        <p>Decision: {data.accepted ? 'Suggested category available' : 'AI abstained'}; officer review required.</p>
+        <p>Image prediction: {label(data.image_prediction?.category)} ({score(data.image_prediction?.matching_score)})</p>
+        <p>Text prediction: {label(data.text_prediction?.category)} ({score(data.text_prediction?.matching_score)})</p>
+        <p>Decision method: {label(data.decision_method)}</p>
+        {data.image_out_of_scope && <p>Image outside supported scope; visual evidence excluded.</p>}
+        <Notes values={data.review_reasons}/>
+        <h5>Visual evidence</h5>
+        {asList(data.visual_evidence).length ? <ul>{asList(data.visual_evidence).map((v,i)=><li key={i}>{label(v.label)}: {label(v.state)} ({score(v.score)})</li>)}</ul> : <p>No visual evidence available.</p>}
+        <p>Matching scores are not calibrated probabilities. No automatic category or status change.</p>
+      </>}
+    </>}
+  </Panel>;
+}
+
 export function ComplaintIntelligence({ record, onSaved }) {
   const { data, loading, error, run } = useAnalysis(async (id, saved, signal) => {
     const result = saved ? await fetchSavedComplaintIntelligence(id, signal) : await fetchComplaintIntelligence(id, signal);
@@ -115,7 +136,7 @@ export function ComplaintIntelligence({ record, onSaved }) {
     {error && <p role="alert" className="cp-ai-error">{error} Try again or check the backend terminal.</p>}
     {data?._snapshot && <p className="cp-snapshot-note">Saved {formatTime(data._snapshot.saved_at)} · {data._snapshot.record_changed ? "Complaint changed since analysis; run again." : "Historical snapshot; waiting time and other reports may have changed."}</p>}
     {data && (data.status === 'not_applicable' ? <p>{data.reason}</p> : <>
-      <div className="cp-ai-grid"><Pattern data={data.pattern_finder}/><RootCause data={data.root_cause}/><Comeback data={data.comeback_detector}/><SmartPriority data={data.smart_priority}/></div>
+      <div className="cp-ai-grid"><PhotoIdentifier data={data.photo_identifier} record={record}/><Pattern data={data.pattern_finder}/><RootCause data={data.root_cause}/><Comeback data={data.comeback_detector}/><SmartPriority data={data.smart_priority}/></div>
       <Notes values={data.limitations}/>
     </>)}
   </div>;

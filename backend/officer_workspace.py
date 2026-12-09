@@ -1,13 +1,17 @@
 """Officer-only analysis snapshots, queue summaries and original complaint photos."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import UUID
+import csv
+import io
+import json
 import logging
+import statistics
 
 import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.encoders import jsonable_encoder
 from backend.auth import require_role
 from backend.database import get_connection
@@ -142,3 +146,271 @@ def complaint_photo(complaint_id: UUID, current_user: dict = Depends(officer)):
         raise HTTPException(503, 'Photograph unavailable.')
     data, media_type = read_photo(complaint_id, row['image_path'])
     return Response(content=data, media_type=media_type, headers=NO_CACHE)
+
+
+def sanitize_csv_cell(value):
+    """Prevent CSV formula injection in spreadsheet applications."""
+    if value is None:
+        return ''
+    text = str(value)
+    if text and text[0] in ('=', '+', '-', '@', '\t', '\r'):
+        return "'" + text
+    return text
+
+
+def _build_filtered_where(region=None, council=None, category=None, status=None, days=None):
+    clauses = [LIVE]
+    params = []
+    if region and region != 'all':
+        clauses.append('c.region = %s')
+        params.append(region)
+    if council and council != 'all':
+        clauses.append('c.council = %s')
+        params.append(council)
+    if category and category != 'all':
+        clauses.append('c.category = %s')
+        params.append(category)
+    if status and status != 'all':
+        clauses.append('c.status = %s')
+        params.append(status)
+    if days is not None:
+        cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+        clauses.append('c.created_at >= %s')
+        params.append(cutoff)
+    return ' AND '.join(clauses), params
+
+
+@router.get('/snapshots')
+def snapshot_summaries(response: Response, current_user: dict = Depends(officer)):
+    response.headers.update(NO_CACHE)
+    try:
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute('''
+                SELECT
+                    s.complaint_id,
+                    s.priority_score,
+                    s.priority_level,
+                    s.saved_at,
+                    s.record_updated_at,
+                    c.updated_at AS current_updated_at,
+                    (s.record_updated_at <> c.updated_at) AS record_changed,
+                    COALESCE((s.result->>'review_required')::boolean, TRUE) AS review_required,
+                    s.result->'photo_identifier'->>'category' AS photo_category,
+                    (s.result->'photo_identifier'->>'accepted')::boolean AS photo_accepted,
+                    s.result->'pattern_finder'->>'status' AS pattern_status,
+                    s.result->'root_cause'->>'status' AS root_cause_status,
+                    s.result->'comeback_detector'->>'recurrence_status' AS comeback_status
+                FROM public.complaint_ai_snapshots s
+                JOIN public.complaints c ON c.complaint_id = s.complaint_id
+                WHERE c.data_origin IN ('resident_submission', 'municipal_record')
+                ORDER BY s.saved_at DESC
+            ''')
+            return cur.fetchall()
+    except psycopg.Error:
+        logger.exception('Snapshot summary retrieval failed')
+        raise HTTPException(503, 'Snapshot summaries unavailable.')
+
+
+@router.get('/analytics')
+def officer_analytics(
+    response: Response,
+    region: str | None = Query(None),
+    council: str | None = Query(None),
+    category: str | None = Query(None),
+    status: str | None = Query(None),
+    days: int | None = Query(None, ge=1, le=3650),
+    current_user: dict = Depends(officer),
+):
+    response.headers.update(NO_CACHE)
+    where_sql, params = _build_filtered_where(region=region, council=council, category=category, status=status, days=days)
+    try:
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(f'''
+                SELECT
+                    c.complaint_id,
+                    c.category,
+                    c.region,
+                    c.council,
+                    c.status,
+                    c.created_at,
+                    c.updated_at,
+                    c.resolved_at,
+                    s.priority_score,
+                    s.priority_level,
+                    s.record_updated_at,
+                    s.result->'comeback_detector'->>'recurrence_status' AS comeback_status
+                FROM public.complaints c
+                LEFT JOIN public.complaint_ai_snapshots s ON s.complaint_id = c.complaint_id
+                WHERE {where_sql}
+                ORDER BY c.created_at ASC
+            ''', params)
+            rows = cur.fetchall()
+    except psycopg.Error:
+        logger.exception('Analytics database query failed')
+        raise HTTPException(503, 'Analytics data unavailable.')
+
+    by_category = {}
+    by_status = {}
+    by_region = {}
+    by_council = {}
+    priority_dist = {'critical': 0, 'high': 0, 'medium': 0, 'low': 0, 'outdated': 0, 'unanalysed': 0}
+    recurrence_dist = {}
+    daily_counts = {}
+    resolution_hours = []
+
+    for r in rows:
+        cat = r['category'] or 'unknown'
+        st = r['status'] or 'unknown'
+        reg = r['region'] or 'unknown'
+        cn = r['council'] or 'unassigned'
+        by_category[cat] = by_category.get(cat, 0) + 1
+        by_status[st] = by_status.get(st, 0) + 1
+        by_region[reg] = by_region.get(reg, 0) + 1
+        by_council[cn] = by_council.get(cn, 0) + 1
+
+        if r['created_at']:
+            day = r['created_at'].astimezone(timezone.utc).date().isoformat()
+            daily_counts[day] = daily_counts.get(day, 0) + 1
+
+        if r['record_updated_at'] is None:
+            priority_dist['unanalysed'] += 1
+        elif r['record_updated_at'] != r['updated_at']:
+            priority_dist['outdated'] += 1
+        elif r['priority_level'] in ('critical', 'high', 'medium', 'low'):
+            priority_dist[r['priority_level']] += 1
+        else:
+            priority_dist['unanalysed'] += 1
+
+        if r['comeback_status']:
+            cs = r['comeback_status']
+            recurrence_dist[cs] = recurrence_dist.get(cs, 0) + 1
+
+        if st == 'resolved' and r['resolved_at'] is not None and r['created_at'] is not None:
+            hrs = (r['resolved_at'] - r['created_at']).total_seconds() / 3600.0
+            if hrs >= 0:
+                resolution_hours.append(hrs)
+
+    resolved_count = by_status.get('resolved', 0)
+    active_count = sum(by_status.get(k, 0) for k in ACTIVE)
+
+    resolution_stats = {
+        'eligible_count': len(resolution_hours),
+        'avg_hours': round(sum(resolution_hours) / len(resolution_hours), 2) if resolution_hours else None,
+        'median_hours': round(statistics.median(resolution_hours), 2) if resolution_hours else None,
+        'min_hours': round(min(resolution_hours), 2) if resolution_hours else None,
+        'max_hours': round(max(resolution_hours), 2) if resolution_hours else None,
+    }
+
+    return {
+        'source': 'Penang Operational Database (live records only)',
+        'filters': {'region': region, 'council': council, 'category': category, 'status': status, 'days': days},
+        'total_complaints': len(rows),
+        'active_complaints': active_count,
+        'resolved_complaints': resolved_count,
+        'unresolved_complaints': len(rows) - resolved_count,
+        'by_category': by_category,
+        'by_status': by_status,
+        'by_region': by_region,
+        'by_council': by_council,
+        'priority_distribution': priority_dist,
+        'recurrence_distribution': recurrence_dist,
+        'timeline': [{'date': d, 'count': c} for d, c in sorted(daily_counts.items())],
+        'resolution_duration': resolution_stats,
+        'generated_at': datetime.now(timezone.utc).isoformat(),
+    }
+
+
+@router.get('/nyc-reference')
+def nyc_reference_statistics(response: Response, current_user: dict = Depends(officer)):
+    response.headers.update(NO_CACHE)
+    nyc_path = ROOT / 'docs' / 'nyc_statistics.json'
+    priority_path = ROOT / 'docs' / 'priority_evidence.json'
+    if not nyc_path.exists() and not priority_path.exists():
+        raise HTTPException(404, 'NYC reference statistics files not found.')
+    nyc_data = json.loads(nyc_path.read_text(encoding='utf-8')) if nyc_path.exists() else None
+    priority_data = json.loads(priority_path.read_text(encoding='utf-8')) if priority_path.exists() else None
+    return {
+        'label': 'External Historical Reference — NYC 311',
+        'nyc_statistics': nyc_data,
+        'priority_evidence': priority_data,
+    }
+
+
+@router.get('/export.csv')
+def export_complaints_csv(
+    region: str | None = Query(None),
+    council: str | None = Query(None),
+    category: str | None = Query(None),
+    status: str | None = Query(None),
+    days: int | None = Query(None, ge=1, le=3650),
+    current_user: dict = Depends(officer),
+):
+    where_sql, params = _build_filtered_where(region=region, council=council, category=category, status=status, days=days)
+    try:
+        with get_connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(f'''
+                SELECT
+                    c.complaint_id,
+                    c.title,
+                    c.description,
+                    c.category,
+                    c.status,
+                    c.region,
+                    c.council,
+                    c.address,
+                    c.latitude,
+                    c.longitude,
+                    c.data_origin,
+                    c.created_at,
+                    c.updated_at,
+                    c.resolved_at,
+                    s.priority_score,
+                    s.priority_level,
+                    s.saved_at AS analysis_saved_at,
+                    (s.record_updated_at IS NOT NULL AND s.record_updated_at <> c.updated_at) AS analysis_outdated
+                FROM public.complaints c
+                LEFT JOIN public.complaint_ai_snapshots s ON s.complaint_id = c.complaint_id
+                WHERE {where_sql}
+                ORDER BY c.created_at DESC
+            ''', params)
+            rows = cur.fetchall()
+    except psycopg.Error:
+        logger.exception('CSV export query failed')
+        raise HTTPException(503, 'Unable to export complaint records.')
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        'complaint_id', 'title', 'description', 'category', 'status',
+        'region', 'council', 'address', 'latitude', 'longitude',
+        'data_origin', 'created_at', 'updated_at', 'resolved_at',
+        'saved_priority_score', 'saved_priority_level', 'analysis_saved_at', 'analysis_outdated',
+    ])
+    for r in rows:
+        writer.writerow([
+            sanitize_csv_cell(r['complaint_id']),
+            sanitize_csv_cell(r['title']),
+            sanitize_csv_cell(r['description']),
+            sanitize_csv_cell(r['category']),
+            sanitize_csv_cell(r['status']),
+            sanitize_csv_cell(r['region']),
+            sanitize_csv_cell(r['council']),
+            sanitize_csv_cell(r['address']),
+            r['latitude'] if r['latitude'] is not None else '',
+            r['longitude'] if r['longitude'] is not None else '',
+            sanitize_csv_cell(r['data_origin']),
+            r['created_at'].isoformat() if r['created_at'] else '',
+            r['updated_at'].isoformat() if r['updated_at'] else '',
+            r['resolved_at'].isoformat() if r['resolved_at'] else '',
+            r['priority_score'] if r['priority_score'] is not None else '',
+            sanitize_csv_cell(r['priority_level']),
+            r['analysis_saved_at'].isoformat() if r['analysis_saved_at'] else '',
+            bool(r['analysis_outdated']) if r['analysis_saved_at'] else '',
+        ])
+
+    stamp = datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')
+    headers = {
+        **NO_CACHE,
+        'Content-Disposition': f'attachment; filename="civicpulse-complaints-{stamp}.csv"',
+    }
+    return Response(content=buf.getvalue(), media_type='text/csv; charset=utf-8', headers=headers)

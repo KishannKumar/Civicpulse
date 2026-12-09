@@ -14,6 +14,7 @@ from fastapi import (
     File,
     Form,
     Depends,
+    Response,
 )
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -22,6 +23,7 @@ from backend.database import get_connection
 from backend.auth_routes import router as auth_router
 from backend.auth import get_current_user, require_role
 from backend.ai_routes import router as ai_router
+from backend.complaint_activity import router as complaint_activity_router
 
 
 # --------------------------------------------------
@@ -44,6 +46,7 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(ai_router)
+app.include_router(complaint_activity_router)
 
 from backend.officer_workspace import router as workspace_router
 app.include_router(workspace_router)
@@ -272,6 +275,48 @@ def get_complaint(
 
 
 # --------------------------------------------------
+# GET COMPLAINT PHOTOGRAPH
+# RESIDENT: OWN COMPLAINT ONLY
+# OFFICER: ANY COMPLAINT
+# --------------------------------------------------
+
+@app.get("/api/complaints/{complaint_id}/photo")
+def get_complaint_photo(
+    complaint_id: UUID,
+    current_user: dict = Depends(
+        require_role("resident", "officer")
+    )
+):
+    from backend import officer_workspace
+
+    try:
+        with get_connection() as connection:
+            with connection.cursor(row_factory=dict_row) as cursor:
+                if current_user["role"] == "officer":
+                    cursor.execute(
+                        "SELECT image_path FROM complaints WHERE complaint_id = %s;",
+                        (complaint_id,)
+                    )
+                else:
+                    cursor.execute(
+                        "SELECT image_path FROM complaints WHERE complaint_id = %s AND user_id = %s;",
+                        (complaint_id, current_user["user_id"])
+                    )
+                row = cursor.fetchone()
+    except psycopg.Error:
+        logger.exception("Unable to retrieve complaint photograph metadata.")
+        raise HTTPException(status_code=500, detail="Unable to retrieve photograph.")
+
+    if row is None:
+        raise HTTPException(status_code=404, detail="Complaint not found.")
+
+    data, media_type = officer_workspace.read_photo(
+        complaint_id, row["image_path"], root=officer_workspace.ROOT
+    )
+    return Response(content=data, media_type=media_type, headers=officer_workspace.NO_CACHE)
+
+
+# --------------------------------------------------
 # SUBMIT A NEW COMPLAINT
 # RESIDENT ONLY
 # --------------------------------------------------
@@ -469,62 +514,62 @@ def update_complaint_status(
 
     try:
         with get_connection() as connection:
-
             with connection.cursor(row_factory=dict_row) as cursor:
-
                 cursor.execute(
-                    """
-                    UPDATE complaints
-                    SET
-                        status = %s,
-                        updated_at = CURRENT_TIMESTAMP,
-                        resolved_at = CASE
-                            WHEN %s = 'resolved'
-                                THEN COALESCE(
-                                    resolved_at,
-                                    CURRENT_TIMESTAMP
-                                )
-                            ELSE NULL
-                        END
-                    WHERE complaint_id = %s
-                    RETURNING *;
-                    """,
-                    (
-                        update.status,
-                        update.status,
-                        complaint_id
-                    )
+                    "SELECT * FROM public.complaints WHERE complaint_id = %s FOR UPDATE;",
+                    (complaint_id,),
                 )
+                current = cursor.fetchone()
+                if current is None:
+                    raise HTTPException(404, "Complaint not found.")
 
-                updated_complaint = cursor.fetchone()
-
-                if updated_complaint is None:
-                    raise HTTPException(
-                        status_code=404,
-                        detail="Complaint not found."
+                changed = current['status'] != update.status
+                updated_complaint = current
+                if changed:
+                    cursor.execute(
+                        """
+                        UPDATE public.complaints AS c
+                        SET status = %s,
+                            updated_at = transition.changed_at,
+                            resolved_at = CASE WHEN %s = 'resolved'
+                                THEN COALESCE(c.resolved_at, transition.changed_at)
+                                ELSE NULL
+                            END
+                        FROM (SELECT clock_timestamp() AS changed_at) AS transition
+                        WHERE c.complaint_id = %s
+                        RETURNING c.*;
+                        """,
+                        (update.status, update.status, complaint_id),
                     )
-
-        logger.info(
-            "Officer %s updated complaint %s to %s",
-            current_user["user_id"],
-            complaint_id,
-            update.status
-        )
+                    updated_complaint = cursor.fetchone()
+                    # Phase 5 deployments can still update status until Phase 6 is applied.
+                    cursor.execute(
+                        "SELECT to_regclass('public.complaint_status_history') IS NOT NULL AS history_enabled;"
+                    )
+                    if cursor.fetchone()['history_enabled']:
+                        cursor.execute(
+                            """
+                            INSERT INTO public.complaint_status_history
+                                (history_id, complaint_id, previous_status, new_status, changed_by, changed_at)
+                            VALUES (%s, %s, %s, %s, %s, %s);
+                            """,
+                            (uuid4(), complaint_id, current['status'], updated_complaint['status'],
+                             current_user['user_id'], updated_complaint['updated_at']),
+                        )
 
         return {
-            "message": "Complaint status updated successfully.",
-            "complaint": updated_complaint
+            "message": "Complaint status updated successfully." if changed else "Complaint status is unchanged.",
+            "complaint": updated_complaint,
+            "changed": changed,
         }
 
     except HTTPException:
         raise
 
-    except psycopg.Error:
-        logger.exception(
-            "Database error while updating complaint status."
-        )
+    except psycopg.errors.UndefinedTable as error:
+        logger.warning("A required table is missing during a complaint status update.")
+        raise HTTPException(503, "Complaint status history is temporarily unavailable.") from error
 
-        raise HTTPException(
-            status_code=500,
-            detail="Unable to update complaint status."
-        )
+    except psycopg.Error as error:
+        logger.warning("Unable to update complaint status (SQLSTATE %s).", error.sqlstate)
+        raise HTTPException(500, "Unable to update complaint status.") from error

@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import logging
+import os
 import statistics
 
 import psycopg
@@ -31,7 +32,12 @@ def snapshot_metadata(saved_at, record_updated_at, current_updated_at):
             'historical_snapshot': True}
 
 
-def read_photo(complaint_id, image_path, root=ROOT):
+def photo_directory():
+    configured = os.getenv('COMPLAINT_UPLOAD_DIR', '').strip()
+    return Path(configured).resolve() if configured else ROOT / 'uploads' / 'complaints'
+
+
+def read_photo(complaint_id, image_path, root=None):
     if not image_path:
         raise HTTPException(404, 'No photograph attached.')
     # Only the exact filename created by Bala's upload endpoint is accepted.
@@ -40,7 +46,7 @@ def read_photo(complaint_id, image_path, root=ROOT):
     ext = next((ext for ext in allowed if image_path == prefix + ext), None)
     if ext is None:
         raise HTTPException(404, 'Photograph unavailable.')
-    folder = (root / 'uploads' / 'complaints').resolve()
+    folder = (root / 'uploads' / 'complaints' if root is not None else photo_directory()).resolve()
     file = folder / (str(complaint_id) + ext)
     try:
         if file.resolve().parent != folder or file.is_symlink():

@@ -1,6 +1,7 @@
 
 import logging
-from pathlib import Path
+import os
+from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 from typing import Literal
 
@@ -48,15 +49,34 @@ app.include_router(auth_router)
 app.include_router(ai_router)
 app.include_router(complaint_activity_router)
 
-from backend.officer_workspace import router as workspace_router
+from backend.officer_workspace import photo_directory, router as workspace_router
 app.include_router(workspace_router)
+
+
+def cors_origins():
+    origins = ['http://localhost:5173', 'http://127.0.0.1:5173']
+    for entry in os.getenv('CORS_ALLOWED_ORIGINS', '').split(','):
+        if not entry.strip():
+            continue
+        origin = entry.strip().rstrip('/')
+        try:
+            url = urlsplit(origin)
+            port = url.port
+            valid = (url.scheme in {'http', 'https'} and url.hostname and '*' not in url.hostname
+                     and url.username is None and not (url.path or url.query or url.fragment)
+                     and not any(character.isspace() for character in origin)
+                     and port != 0)
+        except ValueError:
+            valid = False
+        if not valid:
+            raise RuntimeError('CORS_ALLOWED_ORIGINS must contain comma-separated HTTP(S) origins without paths or wildcards.')
+        origins.append(origin)
+    return list(dict.fromkeys(origins))
+
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
+    allow_origins=cors_origins(),
     allow_methods=["*"],
     allow_headers=["*"]
 )
@@ -66,10 +86,11 @@ app.add_middleware(
 # PROJECT CONFIGURATION
 # --------------------------------------------------
 
-ROOT = Path(__file__).resolve().parents[1]
-
-UPLOAD_DIR = ROOT / "uploads" / "complaints"
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+UPLOAD_DIR = photo_directory()
+try:
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+except OSError as error:
+    raise RuntimeError('Cannot create the complaint photo directory. Check COMPLAINT_UPLOAD_DIR and its permissions.') from error
 
 Category = Literal[
     "blocked_drain",
@@ -126,11 +147,12 @@ def health():
             "ai_ready": False
         }
 
-    except psycopg.Error:
-        logger.exception("Database health check failed.")
+    except psycopg.Error as error:
+        logger.warning("Database health check failed (%s, SQLSTATE %s). Check DATABASE_URL and connectivity.",
+                       type(error).__name__, error.sqlstate)
 
         raise HTTPException(
-            status_code=500,
+            status_code=503,
             detail="Database connection failed."
         )
 
@@ -311,7 +333,7 @@ def get_complaint_photo(
         raise HTTPException(status_code=404, detail="Complaint not found.")
 
     data, media_type = officer_workspace.read_photo(
-        complaint_id, row["image_path"], root=officer_workspace.ROOT
+        complaint_id, row["image_path"]
     )
     return Response(content=data, media_type=media_type, headers=officer_workspace.NO_CACHE)
 

@@ -38,3 +38,5 @@ npm.cmd run build
 ```
 
 The repository includes runtime AI artifacts and supporting datasets. Keep the local environment file, uploaded complaint photos, database backups, virtual environments and generated build files out of Git.
+
+For a fresh cloud demo, see the [cloud deployment guide](docs/CLOUD_DEPLOYMENT.md).
